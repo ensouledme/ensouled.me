@@ -19,10 +19,10 @@ Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme
 | bg     | #0E0E12         | #FFFFD8  | page background |
 | body   | #EDEDD2         | #33332c  | body text |
 | strong | #FFFFD8         | #16161A  | brand name, emphasized sentences |
-| muted  | #9a9aa4         | #8a8a72  | section labels, descriptions, footer |
+| muted  | #9a9aa4         | #6f6f5c  | section labels, descriptions, footer |
 | rule   | #26262e         | #d9d9b4  | 1px hairline separators |
 | link   | #98a8ff         | #2A4BFF  | links |
-| live   | #00C39A         | #00a37f  | "live" status, online count |
+| live   | #00C39A         | #00785d  | "live" status, online count |
 
 Theme switch transition: `background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms ...` on the page root.
 

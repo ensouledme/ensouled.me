@@ -67,7 +67,7 @@ class Component extends DCLogic {
   renderVals() {
     const t = this.state.theme;
     const night = { bg: '#0E0E12', body: '#EDEDD2', strong: '#FFFFD8', muted: '#9a9aa4', rule: '#26262e', link: '#98a8ff', live: '#00C39A' };
-    const paper = { bg: '#FFFFD8', body: '#33332c', strong: '#16161A', muted: '#8a8a72', rule: '#d9d9b4', link: '#2A4BFF', live: '#00a37f' };
+    const paper = { bg: '#FFFFD8', body: '#33332c', strong: '#16161A', muted: '#6f6f5c', rule: '#d9d9b4', link: '#2A4BFF', live: '#00785d' };
     return {
       ...(t === 'paper' ? paper : night),
       themeLabel: t === 'paper' ? '[ night ]' : '[ paper ]',
