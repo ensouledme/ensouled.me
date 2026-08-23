@@ -1,50 +1,183 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: (unversioned template) → 1.0.0
+Bump rationale: Initial ratification. All placeholder tokens replaced with concrete,
+enforceable governance for a Next.js application.
+
+Modified principles:
+- [PRINCIPLE_1_NAME] → I. Code Quality & Type Safety (NON-NEGOTIABLE)
+- [PRINCIPLE_2_NAME] → II. Server-First Architecture
+- [PRINCIPLE_3_NAME] → III. Test-First Development (NON-NEGOTIABLE)
+- [PRINCIPLE_4_NAME] → IV. User Experience Consistency
+- [PRINCIPLE_5_NAME] → V. Performance Budgets
+
+Added sections:
+- Technology & Quality Constraints (was [SECTION_2_NAME])
+- Development Workflow & Quality Gates (was [SECTION_3_NAME])
+
+Removed sections: none
+
+Deferred TODOs: none
+-->
+
+# ensouled.me Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality & Type Safety (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+TypeScript MUST run in `strict` mode; `any`, `@ts-ignore`, and `@ts-expect-error` are forbidden
+except with an adjacent comment naming the external cause and a linked issue. Lint and format
+checks (ESLint + Prettier, or Biome) MUST pass with zero warnings before merge — warnings are
+errors in CI. Every module MUST have a single responsibility and a public surface small enough
+to describe in one sentence; files exceeding ~300 lines or components exceeding ~150 lines MUST
+be justified in review or split. Dead code, commented-out code, and unused exports MUST be
+deleted rather than retained. Runtime input crossing a trust boundary (route handlers, Server
+Actions, form submissions, third-party webhooks, environment variables) MUST be validated by an
+explicit schema (e.g. Zod) — TypeScript types alone are not validation.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: A Next.js codebase mixes server and client execution in the same tree; ambiguous
+types and unvalidated inputs turn into production-only failures that local development never
+surfaces.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Server-First Architecture
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Components MUST default to React Server Components. `"use client"` MUST appear only at the
+leaf-most component that genuinely needs interactivity, browser APIs, or client state, and each
+occurrence MUST be justifiable in review. Data fetching MUST happen on the server (Server
+Components, Server Actions, or route handlers); client-side fetching is reserved for
+user-triggered or real-time updates. Secrets and privileged clients MUST NEVER be imported into
+a client module; server-only code MUST be protected by the `server-only` package. Caching and
+revalidation behavior MUST be explicit at each fetch site (`cache`, `revalidate`, or
+`no-store`) — implicit defaults are not acceptable for data whose freshness matters.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: The server/client boundary is the single largest source of both bundle bloat and
+credential leakage in Next.js apps; making the boundary deliberate keeps both under control.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Test-First Development (NON-NEGOTIABLE)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Tests MUST be written before implementation, MUST fail first, and MUST pass only once the
+feature is implemented — Red-Green-Refactor is enforced, not advisory. Required coverage by
+layer:
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Unit** (Vitest/Jest): pure logic, schema validators, utilities, reducers.
+- **Component** (React Testing Library): every interactive client component, queried by
+  accessible role and name — never by test-id when a role is available.
+- **Integration**: every Server Action and route handler, covering the success path, each
+  validation-failure path, and each authorization-failure path.
+- **End-to-end** (Playwright): every user-facing critical path (authentication, primary
+  conversion flow, payment or data-mutation flows).
+
+Line coverage MUST be at least 80% overall and 100% on schema validators and authorization
+logic. Every fixed bug MUST first be reproduced by a failing regression test. Tests MUST NOT
+mock what they are meant to verify, and MUST NOT depend on execution order or wall-clock time.
+
+**Rationale**: Server Actions and RSC boundaries have no compile-time guarantee of correct
+behavior at runtime; executable tests are the only enforcement mechanism.
+
+### IV. User Experience Consistency
+
+All UI MUST be composed from the shared design-system components and design tokens; ad-hoc
+colors, spacing values, font sizes, and one-off components are forbidden — extend the system
+instead. Every asynchronous interaction MUST define all four states explicitly: loading
+(`loading.tsx` or skeleton), empty, error (`error.tsx` with a recovery action), and success.
+Accessibility is a release gate, not a task: WCAG 2.1 AA compliance is required — semantic HTML,
+keyboard operability for every interactive element, visible focus indicators, labeled form
+controls, 4.5:1 text contrast, and no automated axe violations. Forms MUST work without
+JavaScript via progressive enhancement, MUST report errors adjacent to the offending field, and
+MUST preserve user input on failure. Navigation, terminology, date/number formatting, and error
+message tone MUST be consistent across all routes. Layout MUST be responsive from 320px upward
+with no horizontal scrolling, and MUST honor `prefers-reduced-motion` and `prefers-color-scheme`.
+
+**Rationale**: Inconsistency reads to users as breakage, and accessibility retrofitted after
+launch costs an order of magnitude more than accessibility designed in.
+
+### V. Performance Budgets
+
+The following budgets are enforced in CI and a merge MUST be blocked on regression:
+
+- **Core Web Vitals** (p75, field or Lighthouse CI): LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1.
+- **Client JavaScript**: ≤ 170KB gzipped for the shared bundle; ≤ 100KB gzipped added by any
+  single route.
+- **Server response**: TTFB ≤ 600ms p75 for dynamic routes; ≤ 100ms p75 for static routes.
+- **Lighthouse**: Performance ≥ 90 and Accessibility = 100 on all critical-path routes.
+
+Images MUST use `next/image` with explicit dimensions; fonts MUST use `next/font` with
+`display: swap` to avoid layout shift. Routes MUST be statically rendered unless they require
+per-request data, and dynamic rendering MUST be scoped as narrowly as possible (Suspense
+boundaries over whole-route opt-out). Heavy or below-the-fold client components MUST be loaded
+with `next/dynamic`. Database access MUST NOT produce N+1 query patterns, and any query
+exceeding 100ms MUST be indexed or restructured. Third-party scripts MUST be loaded via
+`next/script` with a non-blocking strategy, and each new third-party dependency MUST be
+justified against its measured bundle cost.
+
+**Rationale**: Performance regresses continuously and invisibly unless it is measured on every
+change; numeric budgets convert a vague goal into a pass/fail gate.
+
+## Technology & Quality Constraints
+
+- **Framework**: Next.js App Router. The Pages Router MUST NOT be used for new routes.
+- **Language**: TypeScript in `strict` mode. Plain `.js`/`.jsx` source files are not permitted.
+- **Validation**: A single schema library (Zod) is the project standard for all runtime
+  validation, shared between client and server.
+- **Styling**: One styling system project-wide, driven by design tokens. Mixing styling
+  paradigms requires an amendment.
+- **Dependencies**: Each new runtime dependency MUST state its purpose, bundle cost, and
+  maintenance status in the PR description. Prefer the platform or an existing dependency.
+- **Environment**: All environment variables MUST be declared in a typed, validated schema that
+  fails fast at startup. Only variables intended to be public may carry the `NEXT_PUBLIC_`
+  prefix, and each MUST be reviewed as a deliberate disclosure.
+- **Errors & observability**: Every route segment MUST have an error boundary. Errors MUST be
+  reported to the observability provider with request correlation. Internal error details MUST
+  NOT reach the client.
+- **Security**: Authorization MUST be re-checked inside every Server Action and route handler —
+  never assumed from UI state or middleware alone. Security headers and a Content Security
+  Policy MUST be configured before production release.
+
+## Development Workflow & Quality Gates
+
+1. **Branching**: Work happens on feature branches. Direct commits to the default branch are
+   prohibited.
+2. **Pre-merge CI gates** — all MUST pass, with no exceptions and no manual overrides:
+   type check, lint (zero warnings), unit and component tests, integration tests, E2E tests on
+   critical paths, bundle-size budget check, Lighthouse CI budget check, and axe accessibility
+   scan.
+3. **Code review**: At least one approving review is required. Reviewers MUST verify compliance
+   with each of the five Core Principles; a PR that violates a principle MUST be rejected or
+   accompanied by an approved amendment.
+4. **Definition of done**: Tests written first and passing, all gates green, accessibility
+   verified by keyboard walkthrough, performance budgets measured on the changed routes, and
+   user-facing behavior documented.
+5. **Deployment**: Every PR gets a preview deployment. Production deploys MUST be reversible
+   within 5 minutes. Post-deploy Core Web Vitals MUST be checked against the budgets in
+   Principle V; a sustained regression triggers a rollback.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices, style preferences, and prior
+conventions. Where any other document conflicts with it, this document controls.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendments**: Any change to this constitution MUST be proposed as a pull request that states
+the motivation, the exact text change, the version bump with its rationale, and a migration plan
+for existing code that the change invalidates. Amendments require approval from a project
+maintainer.
+
+**Versioning policy**: This document follows semantic versioning.
+
+- **MAJOR**: A principle is removed or redefined in a backward-incompatible way, or governance
+  is materially restructured.
+- **MINOR**: A new principle or section is added, or existing guidance is materially expanded.
+- **PATCH**: Clarifications, wording, typo fixes, and other non-semantic refinements.
+
+**Compliance review**: Every pull request review MUST verify compliance with the Core
+Principles. Complexity that violates a principle MUST be justified in writing in the PR, and an
+unjustified violation blocks the merge. A full constitution review occurs quarterly; principles
+that are routinely bypassed MUST be either enforced by tooling or amended to reflect reality.
+Numeric budgets in Principle V MUST be re-evaluated at each quarterly review and MUST NOT be
+relaxed without a recorded amendment.
+
+**Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
+contributors. It elaborates on this constitution and MUST NOT contradict it.
+
+**Version**: 1.0.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
