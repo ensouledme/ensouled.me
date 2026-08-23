@@ -1,6 +1,24 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.0.0 → 1.1.0
+Bump rationale: Added Principle V (Design system), and scoped the observability reporting
+requirement to routes with server-side execution. MINOR: a principle was added and existing
+guidance was materially narrowed, with no backward-incompatible redefinition.
+
+Modified in 1.1.0:
+- Added: V. Design system (renumbering former V. Performance Budgets → VI)
+- Amended: Technology & Quality Constraints → Errors & observability — statically rendered
+  routes with no server-side execution are exempt from error reporting; the error-boundary
+  requirement is unchanged and still universal.
+- Fixed stale cross-references introduced by the Principle V insertion: "five Core Principles"
+  → "six"; two Governance references to "Principle V" for performance budgets → "Principle VI".
+
+Outstanding (tracked as task T062 in specs/001-homepage-two-themes/tasks.md):
+- Principle V still lacks a precedence clause for design/README.md vs
+  design/design-system/SKILL.md, which conflict on typeface and palette.
+
+--- 1.0.0 ---
 Version change: (unversioned template) → 1.0.0
 Bump rationale: Initial ratification. All placeholder tokens replaced with concrete,
 enforceable governance for a Next.js application.
@@ -136,8 +154,10 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
   fails fast at startup. Only variables intended to be public may carry the `NEXT_PUBLIC_`
   prefix, and each MUST be reviewed as a deliberate disclosure.
 - **Errors & observability**: Every route segment MUST have an error boundary. Errors MUST be
-  reported to the observability provider with request correlation. Internal error details MUST
-  NOT reach the client.
+  reported to the observability provider with request correlation **on any route with server-side
+  execution** (Server Actions, route handlers, dynamically rendered routes). Statically rendered
+  routes with no server-side execution are exempt from the reporting requirement — they still MUST
+  have an error boundary. Internal error details MUST NOT reach the client.
 - **Security**: Authorization MUST be re-checked inside every Server Action and route handler —
   never assumed from UI state or middleware alone. Security headers and a Content Security
   Policy MUST be configured before production release.
@@ -151,14 +171,14 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
    critical paths, bundle-size budget check, Lighthouse CI budget check, and axe accessibility
    scan.
 3. **Code review**: At least one approving review is required. Reviewers MUST verify compliance
-   with each of the five Core Principles; a PR that violates a principle MUST be rejected or
+   with each of the six Core Principles; a PR that violates a principle MUST be rejected or
    accompanied by an approved amendment.
 4. **Definition of done**: Tests written first and passing, all gates green, accessibility
    verified by keyboard walkthrough, performance budgets measured on the changed routes, and
    user-facing behavior documented.
 5. **Deployment**: Every PR gets a preview deployment. Production deploys MUST be reversible
    within 5 minutes. Post-deploy Core Web Vitals MUST be checked against the budgets in
-   Principle V; a sustained regression triggers a rollback.
+   Principle VI; a sustained regression triggers a rollback.
 
 ## Governance
 
@@ -181,10 +201,10 @@ maintainer.
 Principles. Complexity that violates a principle MUST be justified in writing in the PR, and an
 unjustified violation blocks the merge. A full constitution review occurs quarterly; principles
 that are routinely bypassed MUST be either enforced by tooling or amended to reflect reality.
-Numeric budgets in Principle V MUST be re-evaluated at each quarterly review and MUST NOT be
+Numeric budgets in Principle VI MUST be re-evaluated at each quarterly review and MUST NOT be
 relaxed without a recorded amendment.
 
 **Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
 contributors. It elaborates on this constitution and MUST NOT contradict it.
 
-**Version**: 1.0.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
+**Version**: 1.1.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
