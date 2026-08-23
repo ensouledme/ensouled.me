@@ -1,0 +1,76 @@
+# Handoff: ensouled community website
+
+## Overview
+Text-only community website for **ensouled** — a community connecting humanity with future and technology. Launch scope: a homepage (intro, projects index, join, footer) and one project subpage ("the commons") that serves as the template for all project subpages. The site is intentionally minimal and will grow into a multilevel site with many community projects.
+
+## About the Design Files
+The two `.dc.html` files in this bundle are **design references created in HTML** — prototypes showing intended look and behavior, not production code to copy directly. Recreate them in the target codebase's environment using its patterns. If no codebase exists yet, a static-first stack is the right fit for a text-only site (e.g. Astro or plain HTML + a tiny JS snippet for the theme toggle). Avoid heavy frameworks; there is almost no client state.
+
+## Fidelity
+**High-fidelity.** Colors, typography, spacing, and copy are final. Recreate pixel-perfectly. All copy is final and must be used **verbatim**.
+
+## Design Tokens
+One font: **JetBrains Mono** (weights 300/400/500 + italic 400), Google Fonts. No other fonts, no images, no icons.
+
+Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme` (values `night` | `paper`; default `night`). Token sets:
+
+| Token  | night (default) | paper    | Used for |
+|--------|-----------------|----------|----------|
+| bg     | #0E0E12         | #FFFFD8  | page background |
+| body   | #EDEDD2         | #33332c  | body text |
+| strong | #FFFFD8         | #16161A  | brand name, emphasized sentences |
+| muted  | #9a9aa4         | #8a8a72  | section labels, descriptions, footer |
+| rule   | #26262e         | #d9d9b4  | 1px hairline separators |
+| link   | #98a8ff         | #2A4BFF  | links |
+| live   | #00C39A         | #00a37f  | "live" status, online count |
+
+Theme switch transition: `background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms ...` on the page root.
+
+Type scale: intro 17px, body/list 16px, page title (subpage h1) 32px weight 400 letter-spacing -0.01em, section labels 12px, footer 12px, theme toggle 12px. Line-height 1.9 on prose, 1.4 on the h1.
+
+Spacing: content column `max-width: 680px`, centered, padding `48px 24px 64px`. Sections separated by `margin-bottom: 64px` and, from the join section down, a `border-top: 1px solid {rule}` with `padding-top: 40px` (footer: 24px). Project list rows: CSS grid, `gap: 14px`. No cards, no shadows, no border-radius anywhere.
+
+## Screens / Views
+
+### 1. Homepage (`Ensouled Site.dc.html`)
+Top to bottom:
+1. **Theme toggle** — right-aligned text button, 12px muted, label `[ paper ]` in night mode / `[ night ]` in paper mode. Underline on hover. Toggles theme + persists to localStorage.
+2. **Intro** — 17px paragraph. Brand name "ensouled" in `strong` color, weight 500. Copy (verbatim): "**ensouled** is an open community contributing to a new era of humanity. Today's world is built by someone else, and it doesn't ask for our feedback. We are building one that does — a world shaped by your views, so it makes sense to the people in it. Step by step, in the open. This site is text. It will grow."
+3. **Projects** (`id="projects"`) — label `/ projects` (12px muted), then 4 rows, each `display:flex; justify-content:space-between; gap:16px`; left: project name + muted "— description", right: status in `live` color ("live") or muted ("soon").
+   - "the commons — a place to meet, no feed, no algorithm" · live · name links to the subpage
+   - "open tools — software we build and share" · live
+   - "night school — learning from each other" · soon
+   - "the archive — what we want to keep" · soon
+4. **Join** (`id="join"`) — label `/ join`; copy: "**The change is possible.** Write to us and tell us how you think things should be. A person reads every message." then link `hello@ensouled.org` (mailto).
+5. **Footer** — flex space-between, baseline-aligned, wraps: "© 2026 ensouled" · social links "x", "linkedin", "discord" (lowercase text links, muted, 20px gap; URLs are placeholders — get real ones) · "42 people online" in `live` color (count optional/configurable; hide if no real data).
+
+### 2. Project subpage (`Project - The Commons.dc.html`) — template for all project pages
+1. **Header** — flex space-between, 12px: left "ensouled" (strong, weight 500, no underline, links home); right: "projects" (links home#projects), "join" (links home#join), theme toggle. `margin-bottom: 80px`.
+2. **Breadcrumb + title** — `/ projects / the commons` (12px muted; "projects" is a link), h1 "the commons" (32px), then a 17px summary paragraph.
+3. **Status list** — hairline-top section; grid `gap:12px`, 16px; rows of `muted 120px fixed-width label` + value: status/live, since/march 2026, people/…, stack/… (subpage body copy is placeholder — replace with real facts per project).
+4. **/ why** — two 16px paragraphs, may contain inline links.
+5. **/ take part** — emphasized lead sentence + mailto link.
+6. **Footer** — "© 2026 ensouled" · "← back to home" link.
+
+## Interactions & Behavior
+- Theme toggle: swaps the token set, persists to `localStorage['ensouled-theme']`, read on load on every page (shared across pages). 220ms transition.
+- Links: default underline, `text-decoration-thickness: 1px; text-underline-offset: 3px`; on hover thickness 2px. No color change on hover, no transforms.
+- No other JS behavior. No animations beyond the theme transition.
+
+## State Management
+Single value: current theme. No data fetching. "42 people online" is static placeholder — wire to real presence data or remove.
+
+## Voice rules for future copy
+lowercase brand name "ensouled" always; sentence case; short plain sentences; no exclamation marks; no emoji; no marketing words (unleash, empower, journey, ecosystem…).
+
+## Assets
+None. Text only. JetBrains Mono from Google Fonts (or self-host for independence — fits the brand).
+
+## Screenshots
+`screenshots/` — homepage-night.png, homepage-paper.png, subpage-night.png, subpage-paper.png (visual reference for both themes).
+
+## Files
+- `Ensouled Site.dc.html` — homepage design reference
+- `Project - The Commons.dc.html` — project subpage design reference
+
+Both are self-contained HTML design files; open in a browser to inspect. Ignore the `support.js` script tag and `{{ token }}` placeholders — they belong to the design tool; the token values are in the table above.

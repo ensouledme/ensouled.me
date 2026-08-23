@@ -93,7 +93,14 @@ with no horizontal scrolling, and MUST honor `prefers-reduced-motion` and `prefe
 **Rationale**: Inconsistency reads to users as breakage, and accessibility retrofitted after
 launch costs an order of magnitude more than accessibility designed in.
 
-### V. Performance Budgets
+### V. Design system
+
+1. Visual style is governed by design/design-system/ (ensouled design system). No colors, fonts, spacing, radii, or components outside it. Read design/design-system/SKILL.md before any UI work.
+2. Page designs are governed by design/README.md. Recreate high-fidelity; all copy is final and used verbatim.
+3. Copy voice follows the design system's content rules: lowercase "ensouled", sentence case, no exclamation marks, no emoji, no marketing words.
+4. Text-only site: no images, no icons, no CSS frameworks, no heavy client JS. The only client state is the theme toggle (localStorage key "ensouled-theme").
+
+### VI. Performance Budgets
 
 The following budgets are enforced in CI and a merge MUST be blocked on regression:
 

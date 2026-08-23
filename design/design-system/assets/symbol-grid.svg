@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+  
+  <circle cx="50" cy="50" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="100" cy="50" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="150" cy="50" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="50" cy="100" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="100" cy="100" r="6" fill="currentColor" stroke="none"></circle>
+  <circle cx="150" cy="100" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="50" cy="150" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="100" cy="150" r="4" fill="currentColor" stroke="none"></circle>
+  <circle cx="150" cy="150" r="4" fill="currentColor" stroke="none"></circle>
+  <line x1="54" y1="50" x2="96" y2="50"></line>
+  <line x1="104" y1="50" x2="146" y2="50"></line>
+  <line x1="54" y1="150" x2="96" y2="150"></line>
+  <line x1="104" y1="150" x2="146" y2="150"></line>
+  <line x1="50" y1="54" x2="50" y2="96"></line>
+  <line x1="50" y1="104" x2="50" y2="146"></line>
+  <line x1="150" y1="54" x2="150" y2="96"></line>
+  <line x1="150" y1="104" x2="150" y2="146"></line>
+  <line x1="56" y1="56" x2="94" y2="94"></line>
+  <line x1="144" y1="56" x2="106" y2="94"></line>
+  <line x1="56" y1="144" x2="94" y2="106"></line>
+  <line x1="144" y1="144" x2="106" y2="106"></line>
+</svg>

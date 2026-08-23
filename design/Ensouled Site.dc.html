@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; background: #0E0E12; }
+    a { color: #7a8dff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+  </style>
+</helmet>
+<div style="min-height: 100vh; background: {{ bg }}; color: {{ body }}; font-family: 'JetBrains Mono', monospace; transition: background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms cubic-bezier(0.2,0.7,0.2,1);">
+  <div style="max-width: 680px; margin: 0 auto; padding: 48px 24px 64px;">
+
+    <div data-screen-label="theme switch" style="display: flex; justify-content: flex-end; margin-bottom: 64px;">
+      <button onClick="{{ toggleTheme }}" style="background: none; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{ muted }}; padding: 0;" style-hover="text-decoration: underline;">{{ themeLabel }}</button>
+    </div>
+
+    <p data-screen-label="intro" style="font-size: 17px; line-height: 1.9; margin: 0 0 64px;">
+      <span style="color: {{ strong }}; font-weight: 500;">ensouled</span> is an open community contributing to a new era of humanity. Today's world is built by someone else, and it doesn't ask for our feedback. We are building one that does — a world shaped by your views, so it makes sense to the people in it. Step by step, in the open. This site is text. It will grow.
+    </p>
+
+    <div data-screen-label="projects" id="projects" style="margin-bottom: 64px;">
+      <div style="font-size: 12px; color: {{ muted }}; margin-bottom: 20px;">/ projects</div>
+      <div style="display: grid; gap: 14px; font-size: 16px;">
+        <div style="display: flex; justify-content: space-between; gap: 16px;"><span><a href="Project - The Commons.dc.html" style="color: {{ link }};">the commons</a> <span style="color: {{ muted }};">— a place to meet, no feed, no algorithm</span></span><span style="color: {{ live }}; flex: none;">live</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px;"><span>open tools <span style="color: {{ muted }};">— software we build and share</span></span><span style="color: {{ live }}; flex: none;">live</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px;"><span>night school <span style="color: {{ muted }};">— learning from each other</span></span><span style="color: {{ muted }}; flex: none;">soon</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px;"><span>the archive <span style="color: {{ muted }};">— what we want to keep</span></span><span style="color: {{ muted }}; flex: none;">soon</span></div>
+      </div>
+    </div>
+
+    <div data-screen-label="join" id="join" style="border-top: 1px solid {{ rule }}; padding-top: 40px; margin-bottom: 96px;">
+      <div style="font-size: 12px; color: {{ muted }}; margin-bottom: 20px;">/ join</div>
+      <p style="font-size: 16px; line-height: 1.9; margin: 0 0 20px;">
+        <span style="color: {{ strong }};">The change is possible.</span> Write to us and tell us how you think things should be. A person reads every message.
+      </p>
+      <p style="font-size: 16px; margin: 0;"><a href="mailto:hello@ensouled.org" style="color: {{ link }};">hello@ensouled.org</a></p>
+    </div>
+
+    <div data-screen-label="footer" style="border-top: 1px solid {{ rule }}; padding-top: 24px; font-size: 12px; color: {{ muted }}; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+      <span>© 2026 ensouled</span>
+      <span style="display: flex; gap: 20px;">
+        <a href="https://x.com/ensouled" style="color: {{ muted }};">x</a>
+        <a href="https://linkedin.com/company/ensouled" style="color: {{ muted }};">linkedin</a>
+        <a href="https://discord.gg/ensouled" style="color: {{ muted }};">discord</a>
+      </span>
+      <sc-if value="{{ showOnline }}" hint-placeholder-val="{{ true }}"><span style="color: {{ live }};">{{ onlineLabel }}</span></sc-if>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showOnline&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Footer&quot;}, &quot;onlineCount&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 42, &quot;min&quot;: 0, &quot;max&quot;: 9999, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Footer&quot;}}">
+class Component extends DCLogic {
+  state = { theme: (typeof localStorage !== 'undefined' && localStorage.getItem('ensouled-theme')) || 'night' };
+  renderVals() {
+    const n = this.props.onlineCount ?? 42;
+    const t = this.state.theme;
+    const night = { bg: '#0E0E12', body: '#EDEDD2', strong: '#FFFFD8', muted: '#9a9aa4', rule: '#26262e', link: '#98a8ff', live: '#00C39A' };
+    const paper = { bg: '#FFFFD8', body: '#33332c', strong: '#16161A', muted: '#8a8a72', rule: '#d9d9b4', link: '#2A4BFF', live: '#00a37f' };
+    const c = t === 'paper' ? paper : night;
+    return {
+      ...c,
+      showOnline: this.props.showOnline ?? true,
+      onlineLabel: n + ' people online',
+      themeLabel: t === 'paper' ? '[ night ]' : '[ paper ]',
+      toggleTheme: () => {
+        const next = t === 'paper' ? 'night' : 'paper';
+        try { localStorage.setItem('ensouled-theme', next); } catch (e) {}
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
