@@ -29,11 +29,12 @@ jobs:
       - name: Lint (warnings are errors)
         run: npm run lint
 
-      - name: Unit tests + coverage thresholds
-        run: npx vitest run --project=unit --coverage
-
-      - name: Component tests
-        run: npm run test:component
+      # One step, both projects. Coverage thresholds are computed across
+      # lib/** and components/**, so running only --project=unit here reports
+      # ~44% and fails: the component suite is what covers the components and
+      # writeStoredTheme. Splitting the run splits the coverage.
+      - name: Unit and component tests + coverage thresholds
+        run: npx vitest run --coverage
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -41,13 +42,16 @@ jobs:
       - name: End-to-end tests (includes the axe accessibility scan)
         run: npm run test:e2e
 
+      # Explicit build: the bundle check reads .next/, and relying on the
+      # Playwright webServer to have produced it is an invisible dependency.
+      - name: Production build
+        run: npm run build
+
       - name: Bundle size budget
         run: node scripts/check-bundle-size.mjs
 
       - name: Lighthouse CI budgets
-        run: |
-          npm run build
-          npx lhci autorun
+        run: npx lhci autorun
 
       - name: Upload Playwright report on failure
         if: failure()
