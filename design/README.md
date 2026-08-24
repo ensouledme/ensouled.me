@@ -12,21 +12,28 @@ The two `.dc.html` files in this bundle are **design references created in HTML*
 ## Design Tokens
 One font: **JetBrains Mono** (weights 300/400/500 + italic 400), Google Fonts. No other fonts, no images, no icons.
 
-Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme` (values `night` | `paper`; default `night`). Token sets:
+Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme` (values `night` | `paper`; default `night`).
 
-| Token  | night (default) | paper    | Used for |
-|--------|-----------------|----------|----------|
-| bg     | #0E0E12         | #FFFFD8  | page background |
-| body   | #EDEDD2         | #33332c  | body text |
-| strong | #FFFFD8         | #16161A  | brand name, emphasized sentences |
-| muted  | #9a9aa4         | #6f6f5c  | section labels, descriptions, footer |
-| rule   | #26262e         | #d9d9b4  | 1px hairline separators |
-| link   | #98a8ff         | #2A4BFF  | links |
-| live   | #00C39A         | #00785d  | "live" status, online count |
+Token values are **not listed here**. They live in `design-system/colors_and_type.css`, in the
+`--theme-*` block marked CANONICAL — one source of truth, so this file and the design system can no
+longer disagree. Which token is used where:
+
+| Token  | Used for |
+|--------|----------|
+| bg     | page background |
+| body   | body text |
+| strong | brand name, emphasized sentences |
+| muted  | section labels, descriptions, footer |
+| rule   | 1px hairline separators |
+| link   | links |
+| live   | "live" status |
+
+Every text token clears WCAG AA (4.5:1) against its own background; the paper `muted` and `live`
+values were darkened for that reason. A unit test in the web repo enforces it.
 
 Theme switch transition: `background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms ...` on the page root.
 
-Type scale: intro 17px, body/list 16px, page title (subpage h1) 32px weight 400 letter-spacing -0.01em, section labels 12px, footer 12px, theme toggle 12px. Line-height 1.9 on prose, 1.4 on the h1.
+Type scale: intro 17px, body/list 16px, page title (subpage h1) 32px weight 400 letter-spacing -0.01em, section labels 12px, footer 12px, theme toggle 12px. Line-height 1.9 on the intro paragraph and the join paragraph only — **not** a global default. Project rows, section labels, the footer, and the toggle use the browser default (~1.3); setting 1.9 globally inflates the project-row pitch from 35px to 44px and breaks the reference screenshots. The subpage h1 uses 1.4.
 
 Spacing: content column `max-width: 680px`, centered, padding `48px 24px 64px`. Sections separated by `margin-bottom: 64px` and, from the join section down, a `border-top: 1px solid {rule}` with `padding-top: 40px` (footer: 24px). Project list rows: CSS grid, `gap: 14px`. No cards, no shadows, no border-radius anywhere.
 

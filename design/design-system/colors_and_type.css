@@ -5,6 +5,46 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=JetBrains+Mono:wght@400&display=swap');
 
+/* ============================================================
+   Web theme tokens — CANONICAL
+   ------------------------------------------------------------
+   The authoritative palette for ensouled.me. Two themes, seven
+   tokens each, applied via `data-theme` on <html>; night is the
+   bare default so an absent attribute renders correctly.
+
+   These are the values the site ships. `lib/tokens.ts` in the
+   web repo mirrors this block and generates styles/tokens.css
+   from it; a unit test asserts every text token clears WCAG AA
+   4.5:1 against its own background. Change a value here first,
+   then mirror it — and expect the contrast test to have an
+   opinion.
+
+   The paper `muted` and `live` values were darkened from an
+   earlier #8a8a72 / #00a37f, which measured 3.45:1 and 3.14:1
+   and failed AA for normal-size text.
+   ============================================================ */
+
+:root {
+  /* night (default) */
+  --theme-bg:     #0e0e12;
+  --theme-body:   #ededd2;
+  --theme-strong: #ffffd8;
+  --theme-muted:  #9a9aa4;   /* 6.91:1 */
+  --theme-rule:   #26262e;
+  --theme-link:   #98a8ff;   /* 8.60:1 */
+  --theme-live:   #00c39a;   /* 8.51:1 */
+}
+
+[data-theme='paper'] {
+  --theme-bg:     #ffffd8;
+  --theme-body:   #33332c;   /* 12.45:1 */
+  --theme-strong: #16161a;   /* 17.66:1 */
+  --theme-muted:  #6f6f5c;   /* 5.01:1 */
+  --theme-rule:   #d9d9b4;
+  --theme-link:   #2a4bff;   /* 5.79:1 */
+  --theme-live:   #00785d;   /* 5.34:1 */
+}
+
 /* ---------- Tokens ---------- */
 :root {
   /* Neutrals — paper is a playful pale yellow, cooler than cream */
@@ -40,6 +80,9 @@
   --font-accent:  "Fraunces", "Times New Roman", serif;   /* serif italic for stressed words */
   --font-body:    "Inter", system-ui, -apple-system, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+  /* Note: the website is text-only and uses --font-mono exclusively.
+     Display, accent, and body faces remain available for print,
+     slides, and any future non-text surface. */
 
   /* Type scale — fluid, editorial */
   --fs-2xs:   0.625rem;    /* 10 — micro / engraved labels */

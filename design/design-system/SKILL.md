@@ -14,8 +14,10 @@ If the user invokes this skill without any other guidance, ask them what they wa
 
 - **Brand name** is always lowercase: `ensouled` (never Ensouled, never ENSOULED).
 - **Voice:** plainspoken and honest. Short sentences. No exclamation marks. No emoji.
-- **Type:** Fraunces (display, 300–400 weight) + Inter (body) + JetBrains Mono (mono). Tight letter-spacing on display.
-- **Color:** warm paper `#FAF7F1` + ink `#1A1714`. Accents: ochre, terracotta, moss. No pure white, no pure black, no gradients.
+- **Type:** Space Grotesk (display) + Fraunces (accent, serif italic for stressed words) + Inter (body) + JetBrains Mono (mono). Tight letter-spacing on display.
+- **The website is text-only** and uses JetBrains Mono exclusively. The other faces are for print, slides, and future non-text surfaces.
+- **Color:** paper `#FFFFD8` (pale lemon) + ink `#16161A` (graphite). Accents: signal blue `#2A4BFF`, coral `#FF5A4E`, pulse `#00C39A`. No pure white, no pure black, no gradients.
+- **Web theme:** the site ships two themes, night (default) and paper, defined by the seven `--theme-*` tokens in `colors_and_type.css`. That block is canonical — it is where a colour change starts.
 - **Spacing:** generous. 64–192px section padding. White space is a design element.
 - **Borders:** hairline rules over cards and shadows. 0–4px corner radii.
 - **Motion:** 220ms base, soft ease, no bounces, no scale, no springs.
