@@ -47,6 +47,21 @@ canonical `--theme-*` block in the design system. `scripts/generate-tokens.mjs` 
 on every dev and build run, and `tests/unit/contrast.test.ts` reads the same source, so the shipped
 colours and the accessibility gate cannot drift.
 
+**`design/` is read-only — never hand-edit it.** The handoff is unzipped over the whole directory,
+so a re-export replaces every file and silently reverts anything written there. This has already
+happened: an export removed a token block added downstream and restored a stale palette in
+`design-system/SKILL.md`. Corrections go to the exporter; repo-side notes go here.
+
+**When a new handoff lands**, run the tests first — `tests/unit/design-sync.test.ts` parses the
+token table in `design/README.md` and asserts it matches `lib/tokens.ts`, and that the handoff's own
+values meet WCAG AA. If it fails, the export changed something. Decide which side is right, then
+update `lib/tokens.ts` to match; never edit `design/`, and never weaken the test. Then diff the rest
+of `design/` by hand for copy and layout changes the tests cannot see.
+
+**`design-system/SKILL.md`'s quick reference is not reliable.** It has shipped `#FAF7F1`/`#1A1714`
+and the wrong type stack while `colors_and_type.css` beside it said `#FFFFD8`/`#16161A`. Trust the
+CSS and the token table in `design/README.md`.
+
 **Copy is frozen.** Every visible string comes verbatim from `design/README.md` and lives in
 `lib/content.ts`. The lowercase brand name, em dashes, and straight apostrophes are intentional.
 `tests/unit/content.test.ts` checks the strings against the design source and enforces the voice

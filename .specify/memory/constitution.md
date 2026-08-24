@@ -1,6 +1,21 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.2.0 → 1.3.0
+Bump rationale: Principle V restructured around how the design handoff actually
+arrives. MINOR: guidance materially expanded; no principle removed or redefined
+incompatibly.
+
+Modified in 1.3.0:
+- Amended: V. Design system — `design/` is read-only input, because the handoff is unzipped
+  over the whole directory and a re-export silently reverts anything written there (observed
+  2026-08-24: an export removed a downstream-added token block and restored a stale palette).
+  `lib/tokens.ts` becomes the enforced mirror and the definition of what ships, with
+  tests/unit/design-sync.test.ts asserting the handoff and the code agree and that the
+  handoff's own values meet WCAG AA. Replaces 1.2.0's "design system is the single authority"
+  wording, which assumed a source the repo could rely on not to regress.
+
+--- 1.2.0 ---
 Version change: 1.1.0 → 1.2.0
 Bump rationale: Resolved the Principle V dual-authority conflict, and added two scoped
 conditions. MINOR: guidance materially expanded and narrowed, nothing redefined
@@ -131,16 +146,22 @@ launch costs an order of magnitude more than accessibility designed in.
 
 ### V. Design system
 
-1. Visual style is governed by design/design-system/ (ensouled design system), which is the **single
-   authority** for colors, typography, spacing, and radii. Nothing outside it. Read
-   design/design-system/SKILL.md before any UI work. The site's two themes are the seven `--theme-*`
-   tokens in design-system/colors_and_type.css, marked CANONICAL; a colour change starts there and is
-   mirrored into code, never the reverse.
-2. Page designs — layout, structure, and copy — are governed by design/README.md. Recreate
-   high-fidelity; all copy is final and used verbatim. Page designs MUST NOT restate token values;
-   they reference the design system so the two cannot diverge.
-3. Copy voice follows the design system's content rules: lowercase "ensouled", sentence case, no exclamation marks, no emoji, no marketing words.
-4. Text-only site: no images, no icons, no CSS frameworks, no heavy client JS. The only client state is the theme toggle (localStorage key "ensouled-theme").
+1. `design/` is **read-only input**. The handoff is unzipped over the whole directory, so a
+   re-export replaces every file in it and silently reverts anything written there. Nothing in
+   `design/` may be hand-edited: corrections go to the exporter, and repo-side notes live in
+   repo-owned files. Read design/design-system/SKILL.md before any UI work, but treat its
+   quick-reference summary as advisory — it has shipped values contradicting the CSS beside it.
+2. Visual style is governed by `design/`: `design/design-system/` for the system, `design/README.md`
+   for page layout, structure, and copy. Recreate high-fidelity; all copy is final and used verbatim.
+   No colors, fonts, spacing, radii, or components outside it.
+3. **`lib/tokens.ts` is the enforced mirror** and defines what ships. The design source states
+   intent; the code states fact; automated tests arbitrate. `tests/unit/design-sync.test.ts` MUST
+   assert that the handoff's token table and `lib/tokens.ts` agree and that the handoff's own values
+   meet WCAG AA, and `tests/unit/contrast.test.ts` MUST assert the same of what ships. A design
+   change reaches production by updating `lib/tokens.ts` to match the handoff — never by editing
+   `design/`, and never by weakening either test.
+4. Copy voice follows the design system's content rules: lowercase "ensouled", sentence case, no exclamation marks, no emoji, no marketing words.
+5. Text-only site: no images, no icons, no CSS frameworks, no heavy client JS. The only client state is the theme toggle (localStorage key "ensouled-theme").
 
 ### VI. Performance Budgets
 
@@ -237,4 +258,4 @@ relaxed without a recorded amendment.
 **Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
 contributors. It elaborates on this constitution and MUST NOT contradict it.
 
-**Version**: 1.2.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
+**Version**: 1.3.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-24

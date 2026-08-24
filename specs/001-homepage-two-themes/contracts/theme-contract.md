@@ -153,6 +153,16 @@ accessibility tree.
 
 ---
 
+## C10 — Token source of truth
+
+`lib/tokens.ts` defines what ships. `design/` states intent but is read-only input, regenerated
+wholesale by the exporter, so it cannot be edited to record a decision.
+`tests/unit/design-sync.test.ts` asserts the two agree and that the handoff's own values meet
+WCAG AA; `styles/tokens.css` is generated from `lib/tokens.ts`. A palette change therefore lands in
+exactly one file, and any drift from the design source fails CI.
+
+---
+
 ## Verification map
 
 | Contract | Verified by |
@@ -164,3 +174,4 @@ accessibility tree.
 | C7 | `tests/e2e/theme-nojs.spec.ts` (JS-disabled context) |
 | C8 | `tests/e2e/theme-switch.spec.ts` (reduced-motion emulation) |
 | C9 | `tests/e2e/theme-layout-stability.spec.ts`, Lighthouse CLS budget |
+| C10 | `tests/unit/design-sync.test.ts`, `tests/unit/contrast.test.ts` |

@@ -14,22 +14,22 @@ One font: **JetBrains Mono** (weights 300/400/500 + italic 400), Google Fonts. N
 
 Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme` (values `night` | `paper`; default `night`).
 
-Token values are **not listed here**. They live in `design-system/colors_and_type.css`, in the
-`--theme-*` block marked CANONICAL — one source of truth, per Constitution Principle V. Which token
-is used where:
+Token sets:
 
-| Token  | Used for |
-|--------|----------|
-| bg     | page background |
-| body   | body text |
-| strong | brand name, emphasized sentences, member names |
-| muted  | section labels, descriptions, footer |
-| rule   | 1px hairline separators |
-| link   | links, including member links |
-| live   | "live" status, online count |
+| Token  | night (default) | paper    | Used for |
+|--------|-----------------|----------|----------|
+| bg     | #0E0E12         | #FFFFD8  | page background |
+| body   | #EDEDD2         | #33332c  | body text |
+| strong | #FFFFD8         | #16161A  | brand name, emphasized sentences, member names |
+| muted  | #9a9aa4         | #6f6f5c  | section labels, descriptions, footer |
+| rule   | #26262e         | #d9d9b4  | 1px hairline separators |
+| link   | #98a8ff         | #2A4BFF  | links, including member links |
+| live   | #00C39A         | #00785d  | "live" status, online count |
 
-Every text token clears WCAG AA (4.5:1) against its own background; the paper `muted` and `live`
-values were darkened for that reason. A unit test in the web repo enforces it.
+This table is the machine-checked contract between design and code:
+`tests/unit/design-sync.test.ts` parses it and asserts it matches `lib/tokens.ts`, and that every
+text token clears WCAG AA. If a re-export changes a value, that test fails rather than the change
+landing silently.
 
 Theme switch transition: `background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms ...` on the page root.
 
