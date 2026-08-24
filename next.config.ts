@@ -16,10 +16,18 @@ import type { NextConfig } from 'next'
  * directive stays strict, and `connect-src 'self'` still blocks exfiltration.
  *
  * Revisit if the page ever renders untrusted input. See research R3.
+ *
+ * 'unsafe-eval' is added in development only. React's dev build uses eval() for
+ * debugging features such as reconstructing callstacks across environments; the
+ * production build never does. Guarding on NODE_ENV keeps the shipped policy
+ * strict while `next dev` stays usable — tests/e2e/csp.spec.ts asserts the
+ * production header does not contain it.
  */
+const isDev = process.env.NODE_ENV !== 'production'
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   // next/font emits its @font-face rules inline, and the <noscript> block that
   // hides the toggle is an inline <style> too.
   "style-src 'self' 'unsafe-inline'",

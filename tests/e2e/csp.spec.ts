@@ -14,6 +14,15 @@ test('the response carries a Content-Security-Policy', async ({ page }) => {
   expect(csp).toContain("connect-src 'self'")
 })
 
+test("the production policy does not permit 'unsafe-eval'", async ({ page }) => {
+  // React's dev build needs eval() for debugging; its production build never
+  // does, so next.config.ts adds 'unsafe-eval' only when NODE_ENV is not
+  // production. This suite runs against a production build, so it is the guard
+  // that stops that development exception from ever shipping.
+  const csp = (await page.request.get('/')).headers()['content-security-policy']
+  expect(csp).not.toContain('unsafe-eval')
+})
+
 test('no CSP violations are reported, and theming still works', async ({ page }) => {
   const violations: string[] = []
   page.on('console', (msg) => {
