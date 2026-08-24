@@ -1,6 +1,24 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.1.0 → 1.2.0
+Bump rationale: Resolved the Principle V dual-authority conflict, and added two scoped
+conditions. MINOR: guidance materially expanded and narrowed, nothing redefined
+incompatibly.
+
+Modified in 1.2.0:
+- Amended: V. Design system — design/design-system/ is now the single authority for colors,
+  typography, spacing, and radii; the site's two themes are the `--theme-*` block in
+  colors_and_type.css, marked CANONICAL. Page designs govern layout, structure, and copy, and
+  MUST NOT restate token values. This closes the conflict formerly tracked as T062: the two
+  sources no longer overlap, so no precedence clause is needed.
+- Amended: Technology & Quality Constraints → Security — `script-src` may permit
+  'unsafe-inline' only while no route renders user input; the first route that does MUST move
+  to a nonce-based policy.
+- Amended: Technology & Quality Constraints → Errors & observability — choosing a provider is
+  a blocking prerequisite for the first route with server-side execution.
+
+--- 1.1.0 ---
 Version change: 1.0.0 → 1.1.0
 Bump rationale: Added Principle V (Design system), and scoped the observability reporting
 requirement to routes with server-side execution. MINOR: a principle was added and existing
@@ -113,8 +131,14 @@ launch costs an order of magnitude more than accessibility designed in.
 
 ### V. Design system
 
-1. Visual style is governed by design/design-system/ (ensouled design system). No colors, fonts, spacing, radii, or components outside it. Read design/design-system/SKILL.md before any UI work.
-2. Page designs are governed by design/README.md. Recreate high-fidelity; all copy is final and used verbatim.
+1. Visual style is governed by design/design-system/ (ensouled design system), which is the **single
+   authority** for colors, typography, spacing, and radii. Nothing outside it. Read
+   design/design-system/SKILL.md before any UI work. The site's two themes are the seven `--theme-*`
+   tokens in design-system/colors_and_type.css, marked CANONICAL; a colour change starts there and is
+   mirrored into code, never the reverse.
+2. Page designs — layout, structure, and copy — are governed by design/README.md. Recreate
+   high-fidelity; all copy is final and used verbatim. Page designs MUST NOT restate token values;
+   they reference the design system so the two cannot diverge.
 3. Copy voice follows the design system's content rules: lowercase "ensouled", sentence case, no exclamation marks, no emoji, no marketing words.
 4. Text-only site: no images, no icons, no CSS frameworks, no heavy client JS. The only client state is the theme toggle (localStorage key "ensouled-theme").
 
@@ -157,9 +181,15 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
   reported to the observability provider with request correlation **on any route with server-side
   execution** (Server Actions, route handlers, dynamically rendered routes). Statically rendered
   routes with no server-side execution are exempt from the reporting requirement — they still MUST
-  have an error boundary. Internal error details MUST NOT reach the client.
+  have an error boundary. No provider has been chosen yet; choosing one is a **blocking prerequisite
+  for the first route with server-side execution**, not for the static site. Internal error details
+  MUST NOT reach the client.
 - **Security**: Authorization MUST be re-checked inside every Server Action and route handler —
-  never assumed from UI state or middleware alone. Security headers and a Content Security
+  never assumed from UI state or middleware alone. `script-src` MAY permit `'unsafe-inline'` only
+  while no route renders user input — the framework emits inline scripts whose hashes change with
+  page content, and a nonce would force dynamic rendering. The first route that renders user input
+  (a form, a query parameter, user-generated content) MUST move to a nonce-based policy; that route
+  is dynamic anyway, so the objection no longer applies. Security headers and a Content Security
   Policy MUST be configured before production release.
 
 ## Development Workflow & Quality Gates
@@ -207,4 +237,4 @@ relaxed without a recorded amendment.
 **Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
 contributors. It elaborates on this constitution and MUST NOT contradict it.
 
-**Version**: 1.1.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
+**Version**: 1.2.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
