@@ -82,7 +82,7 @@ Every user story depends on all of it.
 in the default night theme, readable and usable with scripts disabled.
 
 **Independent Test**: Load the homepage on a clean profile and confirm a reader can state what
-ensouled is, name the four projects and which are live, and reach `hello@ensouled.org` — without
+ensouled is, name the four projects and which are live, and reach `vlad@kahoun.info` — without
 following any link off the page. No toggle needed; the page ships in night.
 
 ### Tests for User Story 1 ⚠️ Write first, confirm they FAIL
@@ -183,7 +183,7 @@ night-theme frame is painted.
 
 - [X] T061 [P] ~~Update the paper palette in `design/README.md` and `design/design-system/` to the accessible values.~~ **Done upstream on 2026-08-23**: `design/README.md`, both `.dc.html` reference files, and the two paper screenshots now carry `muted: #6f6f5c` and `live: #00785d`. `design/design-system/` needed no change — it defines a different token set (`--paper`/`--ink`) and never carried the failing pair
 - [X] T062 [P] **Resolved by reconciliation, not a precedence clause** (constitution v1.2.0). `design-system/colors_and_type.css` gained a canonical `--theme-*` block carrying both themes and is now the single authority for tokens and typography; `design/README.md` governs layout, structure, and copy, and no longer restates token values. `SKILL.md`'s quick reference was itself stale — it claimed `#FAF7F1`/`#1A1714` and the wrong type stack, contradicting the CSS beside it — and is corrected. Also recorded: the CSP `unsafe-inline` trigger, and that choosing an observability provider blocks the first route with server-side execution
-- [ ] T063 Obtain the real `x`, `linkedin`, and `discord` URLs and replace the placeholders in `lib/content.ts`. **Enforced by `scripts/check-launch-ready.mjs`**, wired into CI as a deploy-path job (push to `main` only, not pull requests) so a content dependency blocks launch without blocking development. Currently failing by design: 3 of 3 links are placeholders
+- [X] T063 **Closed 2026-08-24.** Real destinations wired in `lib/content.ts`: `x` → https://x.com/ensouledme, `linkedin` → https://www.linkedin.com/company/ensouled/. Discord is **omitted** rather than pointed at a placeholder — the server does not exist yet; add it back as a third link when it does. Contact address changed to `vlad@kahoun.info` and the join copy moved to first person. `scripts/check-launch-ready.mjs` now passes
 
 ---
 

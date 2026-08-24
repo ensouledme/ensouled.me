@@ -148,8 +148,8 @@ Four entries, in this fixed order:
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `label` | `string` | `'x'`, `'linkedin'`, `'discord'` — lowercase |
-| `href` | `string` | **Placeholder.** Real URLs are an unmet dependency (FR-027). |
+| `label` | `string` | `'x'`, `'linkedin'` — lowercase. Discord omitted until it exists |
+| `href` | `string` | A real destination, never a bare platform homepage (FR-027). |
 
 ### Content invariants
 
@@ -157,7 +157,7 @@ Four entries, in this fixed order:
   em dashes, and the lowercase brand name.
 - **CI-2**: No online-visitor count is rendered (spec Assumptions).
 - **CI-3**: The copyright line reads `© 2026 ensouled`.
-- **CI-4**: The contact address is `hello@ensouled.org`, rendered as a `mailto:` link.
+- **CI-4**: The contact address is `vlad@kahoun.info`, rendered as a `mailto:` link.
 
 ---
 

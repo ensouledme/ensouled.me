@@ -15,7 +15,17 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const PLACEHOLDERS = new Set(['https://x.com/', 'https://www.linkedin.com/', 'https://discord.com/'])
+/**
+ * Bare platform homepages. A social link pointing at one of these is a
+ * placeholder, not a destination. Kept as a guard even now that all links are
+ * real, so a future addition cannot ship half-finished.
+ */
+const PLACEHOLDERS = new Set([
+  'https://x.com/',
+  'https://www.linkedin.com/',
+  'https://discord.com/',
+  'https://www.discord.com/',
+])
 
 const source = readFileSync(join(process.cwd(), 'lib', 'content.ts'), 'utf8')
 const links = [...source.matchAll(/\{\s*label:\s*'([^']+)',\s*href:\s*'([^']+)'\s*\}/g)].map(

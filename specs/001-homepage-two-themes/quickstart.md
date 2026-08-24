@@ -173,7 +173,7 @@ These are expected and are **not** test failures:
 
 | Item | Status |
 |------|--------|
-| Social link URLs | Placeholders. Real destinations are an unmet dependency (FR-027) — **the page is not launch-ready until supplied.** |
+| ~~Social link URLs~~ | **Resolved 2026-08-24** — x and linkedin wired; discord omitted until the server exists. |
 | ~~`design/README.md` palette~~ | **Resolved 2026-08-23** — corrected upstream to `#6f6f5c` / `#00785d`. |
 | Screenshots | Stale in one respect: they show "the commons" as a link. The paper screenshots were regenerated with the corrected colours. Authoritative for everything else. |
 | Constitution Principle V | Still lacks a precedence clause for the `design/README.md` vs `design/design-system/SKILL.md` conflict. Will recur on the next page. |

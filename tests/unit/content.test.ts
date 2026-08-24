@@ -100,15 +100,15 @@ describe('structure', () => {
     }
   })
 
-  it('has exactly three social links (CI-2: no online count)', () => {
-    expect(SOCIAL_LINKS.map((s) => s.label)).toEqual(['x', 'linkedin', 'discord'])
+  it('has exactly two social links — discord is omitted until it exists', () => {
+    expect(SOCIAL_LINKS.map((s) => s.label)).toEqual(['x', 'linkedin'])
   })
 
   it('CI-3 — the copyright line reads exactly "© 2026 ensouled"', () => {
     expect(COPYRIGHT).toBe('© 2026 ensouled')
   })
 
-  it('CI-4 — the contact address is hello@ensouled.org', () => {
-    expect(CONTACT_EMAIL).toBe('hello@ensouled.org')
+  it('CI-4 — the contact address is vlad@kahoun.info', () => {
+    expect(CONTACT_EMAIL).toBe('vlad@kahoun.info')
   })
 })
