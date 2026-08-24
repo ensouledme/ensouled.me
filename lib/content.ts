@@ -35,23 +35,26 @@ export const PROJECTS: readonly Project[] = [
 
 export const JOIN = {
   lead: 'The change is possible.',
-  rest: ' Write to us and tell us how you think things should be. A person reads every message.',
+  rest: ' Write to me and tell me how you think things should be. I read every message.',
 } as const
 
-export const CONTACT_EMAIL = 'hello@ensouled.org'
+export const CONTACT_EMAIL = 'vlad@kahoun.info'
 
 export const COPYRIGHT = '© 2026 ensouled'
 
 export interface SocialLink {
   readonly label: string
-  /** PLACEHOLDER. Real destinations are an unmet launch dependency (FR-027). */
   readonly href: string
 }
 
+/**
+ * Discord is deliberately absent: the server does not exist yet, and a link to
+ * discord.com's homepage would be worse than no link. Add it back as a third
+ * entry when there is somewhere real to point at.
+ */
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: 'x', href: 'https://x.com/' },
-  { label: 'linkedin', href: 'https://www.linkedin.com/' },
-  { label: 'discord', href: 'https://discord.com/' },
+  { label: 'x', href: 'https://x.com/ensouledme' },
+  { label: 'linkedin', href: 'https://www.linkedin.com/company/ensouled/' },
 ] as const
 
 export const LABELS = {

@@ -90,14 +90,14 @@ Label: `/ join` — 12px, `muted`. Separated from the section above by a 1px `ru
 
 Body paragraph, 16px, with the lead sentence emphasised in `strong` at weight 500:
 
-> **The change is possible.** Write to us and tell us how you think things should be. A person reads every message.
+> **The change is possible.** Write to me and tell me how you think things should be. I read every message.
 
 Then the contact link on its own:
 
 | Property | Value |
 |----------|-------|
-| Text | `hello@ensouled.org` |
-| Target | `mailto:hello@ensouled.org` |
+| Text | `vlad@kahoun.info` |
+| Target | `mailto:vlad@kahoun.info` |
 | Colour | `link` token |
 
 ---
@@ -110,7 +110,7 @@ space-between row, baseline-aligned, wrapping on narrow viewports.
 | Position | Content |
 |----------|---------|
 | Start | `© 2026 ensouled` |
-| Middle | Three links: `x`, `linkedin`, `discord` — lowercase, 20px gap |
+| Middle | Two links: `x`, `linkedin` — lowercase, 20px gap. Discord omitted until it exists |
 | End | *(nothing)* |
 
 **Requirements**
@@ -118,8 +118,9 @@ space-between row, baseline-aligned, wrapping on narrow viewports.
 - **No online-visitor count.** `design/README.md` shows "42 people online"; it is a placeholder
   with no data source, and rendering a fabricated number would misstate the community's size. The
   slot is omitted entirely (spec Assumptions, data-model CI-2).
-- Social `href`s are **placeholders**. Real URLs are an unmet launch dependency (FR-027). Each link
-  must still be a real `<a>` with a distinguishable accessible name.
+- Social `href`s point at real destinations (FR-027). A link to a bare platform homepage is a
+  placeholder and fails the deploy gate. Each link is a real `<a>` with a distinguishable
+  accessible name.
 
 ---
 

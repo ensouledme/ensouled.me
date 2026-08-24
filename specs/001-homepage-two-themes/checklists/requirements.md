@@ -45,8 +45,8 @@ Consequences to carry into planning:
 - The homepage screenshots are **stale in one respect** — they show "the commons" underlined. The
   paper screenshots were regenerated with the corrected colours on 2026-08-23. They remain the
   acceptance reference for everything else.
-- **FR-027** — real social URLs for "x", "linkedin", and "discord" are a content dependency
-  required before public launch. Does not block planning.
+- ~~**FR-027** — real social URLs~~ **Resolved 2026-08-24**: "x" and "linkedin" wired; discord
+  omitted until the server exists.
 - The `design/README.md` vs `design/design-system/SKILL.md` conflict on typeface and palette still
   needs a precedence clause in the constitution; this spec follows `design/README.md`.
 

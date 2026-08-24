@@ -48,8 +48,11 @@ Top to bottom:
    - "open tools — software we build and share" · live
    - "night school — learning from each other" · soon
    - "the archive — what we want to keep" · soon
-4. **Join** (`id="join"`) — label `/ join`; copy: "**The change is possible.** Write to us and tell us how you think things should be. A person reads every message." then link `hello@ensouled.org` (mailto).
-5. **Footer** — flex space-between, baseline-aligned, wraps: "© 2026 ensouled" · social links "x", "linkedin", "discord" (lowercase text links, muted, 20px gap; URLs are placeholders — get real ones) · "42 people online" in `live` color (count optional/configurable; hide if no real data).
+4. **Join** (`id="join"`) — label `/ join`; copy: "**The change is possible.** Write to me and tell me how you think things should be. I read every message." then link `vlad@kahoun.info` (mailto).
+5. **Footer** — flex space-between, baseline-aligned, wraps: "© 2026 ensouled" · social links "x" (https://x.com/ensouledme) and "linkedin" (https://www.linkedin.com/company/ensouled/) — lowercase text links, muted, 20px gap · "42 people online" in `live` color (count optional/configurable; hide if no real data).
+
+   Discord is not launched yet; its link is omitted rather than pointed at a placeholder. Add it
+   back as a third link when the server exists.
 
 ### 2. Project subpage (`Project - The Commons.dc.html`) — template for all project pages
 1. **Header** — flex space-between, 12px: left "ensouled" (strong, weight 500, no underline, links home); right: "projects" (links home#projects), "join" (links home#join), theme toggle. `margin-bottom: 80px`.

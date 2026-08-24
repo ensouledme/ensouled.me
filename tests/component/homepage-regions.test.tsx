@@ -59,7 +59,7 @@ describe('Join (D5)', () => {
 })
 
 describe('SiteFooter (D6)', () => {
-  it('renders the copyright and three social links', () => {
+  it('renders the copyright and every social link', () => {
     render(<SiteFooter />)
     const footer = screen.getByRole('contentinfo')
     expect(footer).toHaveTextContent(COPYRIGHT)
