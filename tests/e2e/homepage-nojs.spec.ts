@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { CONTACT_EMAIL, COPYRIGHT, PROJECTS } from '../../lib/content'
+import { COPYRIGHT, MEMBERS, PROJECTS } from '../../lib/content'
 import { PALETTES } from '../../lib/tokens'
 
 /** Runs in the `nojs` Playwright project — JavaScript is disabled. */
@@ -21,11 +21,10 @@ test('renders all content without JavaScript (SC-006)', async ({ page }) => {
   await expect(page.locator('footer')).toContainText(COPYRIGHT)
 })
 
-test('links remain usable without JavaScript', async ({ page }) => {
-  await expect(page.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute(
-    'href',
-    `mailto:${CONTACT_EMAIL}`,
-  )
+test('member links remain usable without JavaScript', async ({ page }) => {
+  for (const link of MEMBERS[0]!.links) {
+    await expect(page.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)
+  }
 })
 
 test('falls back to the night theme (FR-010)', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, JOIN, LABELS } from '@/lib/content'
+import { JOIN, LABELS, MEMBERS } from '@/lib/content'
 import styles from './homepage.module.css'
 
 export function Join() {
@@ -11,9 +11,24 @@ export function Join() {
         <span className="strong">{JOIN.lead}</span>
         {JOIN.rest}
       </p>
-      <p className={styles.joinContact}>
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
+      {/* The community has no official accounts; contact is the people in it.
+          Adding a member is adding an entry to MEMBERS. */}
+      <div className={styles.members}>
+        {MEMBERS.map((member) => (
+          <div className={styles.member} key={member.name} data-member>
+            <span className="strong" data-member-name>
+              {member.name}
+            </span>
+            <span className={styles.memberLinks}>
+              {member.links.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

@@ -35,26 +35,39 @@ export const PROJECTS: readonly Project[] = [
 
 export const JOIN = {
   lead: 'The change is possible.',
-  rest: ' Write to me and tell me how you think things should be. I read every message.',
+  rest:
+    ' There is no headquarters and no official account — ensouled is independent people talking' +
+    ' to each other. Write to one of us and tell us how you think things should be.',
 } as const
-
-export const CONTACT_EMAIL = 'vlad@kahoun.info'
 
 export const COPYRIGHT = '© 2026 ensouled'
 
-export interface SocialLink {
+export interface MemberLink {
   readonly label: string
   readonly href: string
 }
 
+export interface Member {
+  readonly name: string
+  readonly links: readonly MemberLink[]
+}
+
 /**
- * Discord is deliberately absent: the server does not exist yet, and a link to
- * discord.com's homepage would be worse than no link. Add it back as a third
- * entry when there is somewhere real to point at.
+ * The community has no official accounts. Contact is a list of the people in
+ * it, each with their own links — which is the point the join copy makes.
+ *
+ * Shaped so that adding a member is adding content and nothing else: append an
+ * entry here and the section renders it.
  */
-export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: 'x', href: 'https://x.com/ensouledme' },
-  { label: 'linkedin', href: 'https://www.linkedin.com/company/ensouled/' },
+export const MEMBERS: readonly Member[] = [
+  {
+    name: 'Vlad',
+    links: [
+      { label: 'vlad@kahoun.info', href: 'mailto:vlad@kahoun.info' },
+      { label: 'x', href: 'https://x.com/vlad_kahoun' },
+      { label: 'linkedin', href: 'https://www.linkedin.com/in/kahoun/' },
+    ],
+  },
 ] as const
 
 export const LABELS = {

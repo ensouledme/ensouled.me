@@ -15,25 +15,25 @@ One font: **JetBrains Mono** (weights 300/400/500 + italic 400), Google Fonts. N
 Two themes, toggled by the user, persisted in `localStorage` key `ensouled-theme` (values `night` | `paper`; default `night`).
 
 Token values are **not listed here**. They live in `design-system/colors_and_type.css`, in the
-`--theme-*` block marked CANONICAL — one source of truth, so this file and the design system can no
-longer disagree. Which token is used where:
+`--theme-*` block marked CANONICAL — one source of truth, per Constitution Principle V. Which token
+is used where:
 
 | Token  | Used for |
 |--------|----------|
 | bg     | page background |
 | body   | body text |
-| strong | brand name, emphasized sentences |
+| strong | brand name, emphasized sentences, member names |
 | muted  | section labels, descriptions, footer |
 | rule   | 1px hairline separators |
-| link   | links |
-| live   | "live" status |
+| link   | links, including member links |
+| live   | "live" status, online count |
 
 Every text token clears WCAG AA (4.5:1) against its own background; the paper `muted` and `live`
 values were darkened for that reason. A unit test in the web repo enforces it.
 
 Theme switch transition: `background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms ...` on the page root.
 
-Type scale: intro 17px, body/list 16px, page title (subpage h1) 32px weight 400 letter-spacing -0.01em, section labels 12px, footer 12px, theme toggle 12px. Line-height 1.9 on the intro paragraph and the join paragraph only — **not** a global default. Project rows, section labels, the footer, and the toggle use the browser default (~1.3); setting 1.9 globally inflates the project-row pitch from 35px to 44px and breaks the reference screenshots. The subpage h1 uses 1.4.
+Type scale: intro 17px, body/list 16px, page title (subpage h1) 32px weight 400 letter-spacing -0.01em, section labels 12px, footer 12px, theme toggle 12px. Line-height 1.9 on the intro paragraph and the join paragraph only — **not** a global default. Project rows, section labels, the member list, the footer, and the toggle use the browser default (~1.3); setting 1.9 globally inflates the project-row pitch from 35px to 44px and breaks the reference screenshots. The subpage h1 uses 1.4.
 
 Spacing: content column `max-width: 680px`, centered, padding `48px 24px 64px`. Sections separated by `margin-bottom: 64px` and, from the join section down, a `border-top: 1px solid {rule}` with `padding-top: 40px` (footer: 24px). Project list rows: CSS grid, `gap: 14px`. No cards, no shadows, no border-radius anywhere.
 
@@ -48,18 +48,15 @@ Top to bottom:
    - "open tools — software we build and share" · live
    - "night school — learning from each other" · soon
    - "the archive — what we want to keep" · soon
-4. **Join** (`id="join"`) — label `/ join`; copy: "**The change is possible.** Write to me and tell me how you think things should be. I read every message." then link `vlad@kahoun.info` (mailto).
-5. **Footer** — flex space-between, baseline-aligned, wraps: "© 2026 ensouled" · social links "x" (https://x.com/ensouledme) and "linkedin" (https://www.linkedin.com/company/ensouled/) — lowercase text links, muted, 20px gap · "42 people online" in `live` color (count optional/configurable; hide if no real data).
-
-   Discord is not launched yet; its link is omitted rather than pointed at a placeholder. Add it
-   back as a third link when the server exists.
+4. **Join** (`id="join"`) — label `/ join`; copy (verbatim): "**The change is possible.** There is no headquarters and no official account — ensouled is independent people talking to each other. Write to one of us and tell us how you think things should be." Then a member list (grid, gap 8px, 16px): each member is a name in `strong` color followed by a row of links (flex, gap 20px, wraps). Current members: **Vlad** — `vlad@kahoun.info` (mailto), "x" → https://x.com/vlad_kahoun, "linkedin" → https://www.linkedin.com/in/kahoun/. Member links use `link` color. Structure so adding a member is adding content.
+5. **Footer** — flex space-between, baseline-aligned: "© 2026 ensouled" · "42 people online" in `live` color (count optional/configurable; hide if no real data). **No social links** — the community has no official accounts; personal contacts live in /join.
 
 ### 2. Project subpage (`Project - The Commons.dc.html`) — template for all project pages
 1. **Header** — flex space-between, 12px: left "ensouled" (strong, weight 500, no underline, links home); right: "projects" (links home#projects), "join" (links home#join), theme toggle. `margin-bottom: 80px`.
 2. **Breadcrumb + title** — `/ projects / the commons` (12px muted; "projects" is a link), h1 "the commons" (32px), then a 17px summary paragraph.
 3. **Status list** — hairline-top section; grid `gap:12px`, 16px; rows of `muted 120px fixed-width label` + value: status/live, since/march 2026, people/…, stack/… (subpage body copy is placeholder — replace with real facts per project).
 4. **/ why** — two 16px paragraphs, may contain inline links.
-5. **/ take part** — emphasized lead sentence + mailto link.
+5. **/ take part** — emphasized lead sentence + mailto link to a member ("Write to Vlad" → vlad@kahoun.info).
 6. **Footer** — "© 2026 ensouled" · "← back to home" link.
 
 ## Interactions & Behavior

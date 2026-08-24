@@ -38,10 +38,10 @@ reach the contact address — without following any link off the page.
    label `/ projects` and lists exactly four projects — "the commons", "open tools", "night
    school", "the archive" — each with its description and a status of "live" (the first two) or
    "soon" (the last two), with "live" visually distinguished from "soon".
-4. **Given** the join section, **When** the visitor selects the contact address
-   `vlad@kahoun.info`, **Then** their email client opens a new message addressed to it.
+4. **Given** the join section, **When** the visitor selects a member's email address, **Then**
+   their email client opens a new message addressed to that member.
 5. **Given** the footer, **When** the visitor reads it, **Then** they see the copyright line
-   "© 2026 ensouled" and the social links labelled "x" and "linkedin".
+   "© 2026 ensouled" and no links — the community has no official accounts.
 6. **Given** a visitor whose browser blocks scripts, **When** the page loads, **Then** all content
    and links remain readable and usable in the default theme.
 7. **Given** any viewport from 320px wide upward, **When** the page loads, **Then** all content
@@ -145,11 +145,11 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
   and its status at the end, with a "live" status visually distinguished from a "soon" status by
   colour.
 - **FR-006**: The join section MUST be labelled `/ join`, MUST present its lead sentence with
-  visual emphasis, and MUST offer `vlad@kahoun.info` as a link that opens the visitor's email
-  client.
-- **FR-007**: The footer MUST show the copyright line and the social links labelled "x" and
-  "linkedin" in lowercase. Discord is omitted until the server exists — a link to a platform
-  homepage is worse than no link.
+  visual emphasis, and MUST list the community's members. Each member is a name followed by their
+  own contact links; at least one member MUST offer a `mailto:` address. The list MUST be
+  structured so that adding a member is adding content and nothing else.
+- **FR-007**: The footer MUST show the copyright line and MUST NOT contain any links. The community
+  has no official accounts; personal contacts belong in the join section.
 - **FR-008**: The homepage MUST NOT contain images, icons, or decorative graphics of any kind.
 - **FR-028**: The page MUST declare a document title and a meta description. Both follow the voice
   rules (lowercase "ensouled", sentence case, no marketing words). These two strings are the only
@@ -207,8 +207,8 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
 - **FR-026**: The project name "the commons" MUST render as plain text, styled identically to the
   other three project names. It MUST NOT be a link while its subpage is out of scope. This is a
   deliberate departure from the screenshots, which show it underlined and in the link colour.
-- **FR-027**: Every footer social link MUST point to a real destination, never a platform homepage.
-  Enforced by `scripts/check-launch-ready.mjs` on the deploy path.
+- **FR-027**: Every member contact link MUST point to a real destination, never a bare platform
+  homepage. Enforced by `scripts/check-launch-ready.mjs` on the deploy path.
 
 ### Key Entities
 
@@ -270,7 +270,7 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
   and `live` colours, so they now match FR-024. Where the screenshots and FR-026 disagree, the
   requirement governs; the screenshots are authoritative for everything else they cover.
 - **Copy is final and frozen, with one exception.** All visible strings, including the 2026
-  copyright year and the `vlad@kahoun.info` address, are taken verbatim from `design/README.md`
+  copyright year and the member contact details, are taken verbatim from `design/README.md`
   and are not subject to editorial change in this feature. The exception is FR-028's document title
   and meta description, which have no source in `design/README.md` because the design covers only
   visible page content. They are authored here as `ensouled` and "an open community contributing to

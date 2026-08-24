@@ -54,13 +54,25 @@
   line-height: 1.9;
 }
 
-.joinContact {
-  margin: 0;
+.members {
+  display: grid;
+  gap: 8px;
   font-size: 16px;
 }
 
-/* D6 — footer: space-between, baseline-aligned, wrapping. Links are muted
-   here, not link-coloured. */
+.member {
+  display: grid;
+  gap: 8px;
+}
+
+.memberLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* D6 — footer: space-between, baseline-aligned, wrapping. No social links —
+   the community has no official accounts. */
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -71,13 +83,4 @@
   padding-top: 24px;
   color: var(--muted);
   font-size: 12px;
-}
-
-.footer a {
-  color: var(--muted);
-}
-
-.socials {
-  display: flex;
-  gap: 20px;
 }

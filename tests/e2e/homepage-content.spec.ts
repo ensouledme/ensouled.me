@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { CONTACT_EMAIL, COPYRIGHT, INTRO, JOIN, PROJECTS, SOCIAL_LINKS } from '../../lib/content'
+import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS } from '../../lib/content'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -74,22 +74,30 @@ test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
 
   test('join copy matches and the lead sentence is emphasised', async ({ page }) => {
     const join = page.locator('[data-region="join"]')
-    await expect(join.locator('.strong')).toHaveText(JOIN.lead)
+    // Scoped to the paragraph: member names also carry .strong.
+    await expect(join.locator('p .strong')).toHaveText(JOIN.lead)
     expect((await join.innerText()).replace(/\s+/g, ' ')).toContain(JOIN.rest.trim())
   })
 
-  test('the contact address is a mailto link', async ({ page }) => {
-    const link = page.getByRole('link', { name: CONTACT_EMAIL })
-    await expect(link).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`)
+  test('each member is listed with their name and links', async ({ page }) => {
+    const rows = page.locator('[data-member]')
+    await expect(rows).toHaveCount(MEMBERS.length)
+    for (const [i, member] of MEMBERS.entries()) {
+      await expect(rows.nth(i).locator('[data-member-name]')).toHaveText(member.name)
+      for (const link of member.links) {
+        await expect(rows.nth(i).getByRole('link', { name: link.label })).toHaveAttribute(
+          'href',
+          link.href,
+        )
+      }
+    }
   })
 
-  test('footer shows the copyright and three lowercase social links', async ({ page }) => {
+  test('footer shows the copyright and no links at all', async ({ page }) => {
     const footer = page.locator('footer')
     await expect(footer).toContainText(COPYRIGHT)
-    for (const social of SOCIAL_LINKS) {
-      await expect(footer.getByRole('link', { name: social.label })).toBeVisible()
-      expect(social.label).toBe(social.label.toLowerCase())
-    }
+    // The community has no official accounts; personal contacts live in /join.
+    await expect(footer.locator('a')).toHaveCount(0)
   })
 
   test('does not render an online-visitor count (CI-2)', async ({ page }) => {
@@ -108,7 +116,7 @@ test.describe('FR-026 — the commons is plain text', () => {
 
 test.describe('D8 — link styling', () => {
   test('underlined 1px at 3px offset, thickening to 2px on hover', async ({ page }) => {
-    const link = page.getByRole('link', { name: CONTACT_EMAIL })
+    const link = page.getByRole('link', { name: MEMBERS[0]!.links[0]!.label })
     const style = async () =>
       link.evaluate((el) => {
         const s = getComputedStyle(el)

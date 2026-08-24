@@ -90,15 +90,17 @@ Label: `/ join` — 12px, `muted`. Separated from the section above by a 1px `ru
 
 Body paragraph, 16px, with the lead sentence emphasised in `strong` at weight 500:
 
-> **The change is possible.** Write to me and tell me how you think things should be. I read every message.
+> **The change is possible.** There is no headquarters and no official account — ensouled is independent people talking to each other. Write to one of us and tell us how you think things should be.
 
-Then the contact link on its own:
+Then the member list — a grid at `gap: 8px`, 16px. Each member is a name in `strong`, followed by a
+row of their links (`flex`, `gap: 20px`, wrapping) in the `link` colour.
 
-| Property | Value |
-|----------|-------|
-| Text | `vlad@kahoun.info` |
-| Target | `mailto:vlad@kahoun.info` |
-| Colour | `link` token |
+| Member | Links |
+|--------|-------|
+| Vlad | `vlad@kahoun.info` (`mailto:`), `x` → https://x.com/vlad_kahoun, `linkedin` → https://www.linkedin.com/in/kahoun/ |
+
+Structured so that adding a member is adding an entry to `MEMBERS` in `lib/content.ts` — no markup
+change.
 
 ---
 
@@ -110,7 +112,6 @@ space-between row, baseline-aligned, wrapping on narrow viewports.
 | Position | Content |
 |----------|---------|
 | Start | `© 2026 ensouled` |
-| Middle | Two links: `x`, `linkedin` — lowercase, 20px gap. Discord omitted until it exists |
 | End | *(nothing)* |
 
 **Requirements**
@@ -118,9 +119,8 @@ space-between row, baseline-aligned, wrapping on narrow viewports.
 - **No online-visitor count.** `design/README.md` shows "42 people online"; it is a placeholder
   with no data source, and rendering a fabricated number would misstate the community's size. The
   slot is omitted entirely (spec Assumptions, data-model CI-2).
-- Social `href`s point at real destinations (FR-027). A link to a bare platform homepage is a
-  placeholder and fails the deploy gate. Each link is a real `<a>` with a distinguishable
-  accessible name.
+- **No links in the footer at all.** The community has no official accounts; personal contacts live
+  in the join section (FR-007).
 
 ---
 
