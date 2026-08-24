@@ -56,7 +56,7 @@ value. No traffic-driven scaling concerns — the page is static and CDN-cacheab
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Evaluated against Constitution v1.1.0.
+Evaluated against Constitution v1.2.0.
 
 | Principle | Status | Notes |
 |-----------|--------|-------|
@@ -64,17 +64,18 @@ Evaluated against Constitution v1.1.0.
 | **II. Server-First Architecture** | PASS | The page and every content region are Server Components. `"use client"` appears exactly once, on the toggle — the only element that needs interactivity. No data fetching, no secrets, no privileged clients. Caching is moot: the route is statically rendered at build time. |
 | **III. Test-First Development** | PASS | Tests precede implementation at every layer. The theme resolver is a validator and therefore requires 100% line coverage; overall target 80%. E2E covers the pre-paint guarantee, which no lower layer can prove. |
 | **IV. User Experience Consistency** | **VIOLATION** | `prefers-color-scheme` is deliberately not honoured — see Complexity Tracking #2. Everything else passes: WCAG AA (via the palette correction recorded as #3, now resolved upstream), keyboard operability, visible focus, 320px responsive, `prefers-reduced-motion` respected. The four async states and the forms clause are N/A — the page has neither. |
-| **V. Design system** | **VIOLATION ×1** | The two design sources conflict with no tiebreaker (#4). The paper-token correction (#3) was a violation when this plan was written; `design/README.md` adopted both corrected values on 2026-08-23, so the palette and the design source now agree and #3 is resolved. |
+| **V. Design system** | PASS | Both former violations are resolved. #3: `design/README.md` adopted the corrected paper tokens on 2026-08-23. #4: constitution v1.2.0 made `design-system/colors_and_type.css` the single authority for tokens, so the dual-authority conflict no longer exists. |
 | **VI. Performance Budgets** | PASS | Static route, no images, one small client component. `next/font` with `display: swap` and metric-adjusted fallback. Budgets enforced in CI. |
 | **Errors & observability** | PASS | Every route segment gets an error boundary. Error *reporting* to an observability provider does not apply: constitution v1.1.0 exempts statically rendered routes with no server-side execution, which is this whole feature. |
-| **Environment variables** | N/A | The feature declares none, so the typed env schema the constitution mandates has nothing to validate. Recorded rather than silently skipped. |
+| **Environment variables** | N/A *(for now)* | This feature declares none, so the typed env schema the constitution mandates has nothing to validate. Recorded rather than silently skipped — and it stops being N/A with the planned backend. |
 | **Tech constraints** | PASS w/ note | Next.js App Router and TypeScript strict as mandated — though heavier than this page needs; see Complexity Tracking #1. Zod is the validation standard. One styling system: CSS Modules over CSS custom properties, no CSS framework. |
 | **Workflow & gates** | PASS | Feature branch `001-homepage-two-themes`. All Constitution §2 gates apply and are enforced by `.github/workflows/ci.yml` (task T064) — not by local runs alone. |
 
-**Gate result**: PROCEED. Three live violations (#1, #2, #4) are recorded and justified in
-Complexity Tracking; two of them (#2, #4) originate in the specification and its source documents
-rather than in this plan's technical choices. A fourth (#3) was live when this plan was written and
-has since been resolved upstream — it is kept in the table as a record, marked resolved.
+**Gate result**: PROCEED. Two live violations remain (#1, #2), both recorded and justified in
+Complexity Tracking. #2 originates in the specification rather than in this plan's technical
+choices, and #1 is now positively justified by planned backend growth rather than merely tolerated.
+Two further entries (#3, #4) were live when this plan was written and have since been resolved; they
+are kept in the table as a record, marked resolved.
 
 **Post-Phase 1 re-check**: Unchanged — see [Post-Design Constitution Re-Check](#post-design-constitution-re-check).
 
@@ -202,7 +203,7 @@ Phase 1 did surface three things worth recording, none of which changes the gate
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| **#1** Next.js App Router + React + full test matrix for one static text page | Constitution "Technology & Quality Constraints" mandates Next.js App Router and forbids non-TypeScript sources; Governance states the constitution supersedes conflicting documents. | `design/README.md` explicitly advises "a static-first stack… Astro or plain HTML + a tiny JS snippet… Avoid heavy frameworks", which is the better engineering fit for one page of text. Rejected only because the constitution controls. **Recommend revisiting**: if the site stays text-only, an amendment permitting a static generator would cut the toolchain by an order of magnitude. |
+| **#1** Next.js App Router + React + full test matrix for one static text page | Constitution "Technology & Quality Constraints" mandates Next.js App Router and forbids non-TypeScript sources; Governance states the constitution supersedes conflicting documents. | `design/README.md` explicitly advises "a static-first stack… Astro or plain HTML + a tiny JS snippet… Avoid heavy frameworks", which is the better engineering fit for one page of text. Rejected because the constitution controls — and, as of 2026-08-23, because it is also the wrong call on the merits: the site is planned to grow a substantial backend. **The earlier recommendation to revisit this with a static generator is withdrawn.** Next.js App Router is proportionate to what is coming, not to the single page shipped first. |
 | **#2** `prefers-color-scheme` is not honoured; night is the default for every first-time visitor | Principle IV requires honouring it, but `design/README.md` and the feature description both fix night as the default. A visitor requesting light mode still receives night. | Honouring the OS preference on first visit would contradict an explicit, twice-stated product decision. Mitigated by the toggle being the first element on the page and the choice persisting. |
 | **#3** ~~Paper `muted` and `live` differ from the `design/README.md` palette~~ — **RESOLVED 2026-08-23** | Principle V forbids colours outside the design system, but Principles IV and VI make 4.5:1 contrast and Accessibility = 100 release gates. The shipped values fail at 3.45:1 and 3.14:1. Two principles collide; accessibility wins. | Keeping the exact palette fails a hard CI gate and harms readability for the visitors most likely to choose paper. Enlarging the text to reach the large-text threshold would break the design's type scale. Resolved per the spec's Q2 decision. **Upstream fix applied 2026-08-23**: `design/README.md` and the design reference files now carry `#6f6f5c` and `#00785d`, so the design source and this plan agree and the next page inherits the accessible values. |
-| **#4** This plan treats `design/README.md` as authoritative over `design/design-system/SKILL.md` | Principle V makes both authoritative over typography and colour, and they disagree (Fraunces + Inter on `#FAF7F1`/`#1A1714` vs JetBrains Mono alone on `#FFFFD8`/`#0E0E12`). A choice is unavoidable. | Following the design system instead would contradict the screenshots the feature description names as the acceptance reference. **Constitution amendment needed**: Principle V requires a precedence clause; this conflict will recur on every subsequent page. |
+| **#4** ~~This plan treats `design/README.md` as authoritative over `design/design-system/SKILL.md`~~ — **RESOLVED 2026-08-23** | Principle V makes both authoritative over typography and colour, and they disagree (Fraunces + Inter on `#FAF7F1`/`#1A1714` vs JetBrains Mono alone on `#FFFFD8`/`#0E0E12`). A choice is unavoidable. | Following the design system instead would contradict the screenshots the feature description names as the acceptance reference. **Resolved by reconciliation, not precedence** (constitution v1.2.0): `design-system/colors_and_type.css` now carries the canonical `--theme-*` block and is the single authority for tokens and typography; `design/README.md` governs layout, structure, and copy, and no longer restates token values. The two sources no longer overlap, so no precedence clause is needed and the conflict cannot recur. |
