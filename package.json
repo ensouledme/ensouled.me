@@ -1,0 +1,49 @@
+{
+  "name": "ensouled-me",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ensouled community website",
+  "scripts": {
+    "predev": "node scripts/generate-tokens.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-tokens.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test:unit": "vitest run --project=unit",
+    "test:component": "vitest run --project=component",
+    "test:e2e": "playwright test",
+    "lighthouse": "lhci autorun",
+    "check:launch-ready": "node scripts/check-launch-ready.mjs"
+  },
+  "//typescript": "PINNED to 6.x on purpose. typescript-eslint peer-requires <6.1.0; TypeScript 7.x puts type-aware linting outside its supported range and breaks the zero-warning lint gate. See specs/001-homepage-two-themes/research.md R7.",
+  "dependencies": {
+    "next": "16.3.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@lhci/cli": "^0.15.0",
+    "@playwright/test": "1.62.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@vitest/coverage-v8": "4.1.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.3.2",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.4.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "4.1.11"
+  },
+  "//eslint": "PINNED to 9.x on purpose. eslint-config-next 16.3.2 bundles an eslint-plugin-react that calls context.getFilename(), removed in ESLint 10 \u2014 linting crashes with 'contextOrFilename.getFilename is not a function' despite the peer range claiming >=9.0.0. Revisit when eslint-config-next ships an ESLint 10 compatible react plugin."
+}
