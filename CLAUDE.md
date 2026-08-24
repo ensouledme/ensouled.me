@@ -92,6 +92,20 @@ Tests are written before implementation and must fail first (Principle III, non-
 CSP, static rendering, and performance only behave correctly in a production build. Validating any
 of them against `npm run dev` will mislead you.
 
+## Workflow while this is a solo repo
+
+Constitution §3 suspends the approving-review requirement and §1's ban on direct commits to `main`
+while the repository has one contributor. **The §2 CI gates are not suspended** — with no CI runner
+configured yet, run them locally before every merge:
+
+```
+npm run typecheck && npm run lint && npx vitest run --coverage && npm run test:e2e && node scripts/check-bundle-size.mjs && npm run lighthouse
+```
+
+Still work on a feature branch and land it with `git merge --no-ff`, so the history reads the same
+once review switches back on. That happens automatically the first time a second person
+contributes — at which point branch protection on `main` becomes mandatory.
+
 ## Known open items
 
 - **Social links are placeholders** (FR-027). `scripts/check-launch-ready.mjs` blocks the deploy path
