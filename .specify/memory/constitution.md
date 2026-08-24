@@ -1,6 +1,26 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.3.0 → 1.4.0
+Bump rationale: Scoped the code-review requirement to repositories with more than one
+contributor, so the document stops asserting a control that cannot exist yet. MINOR:
+guidance narrowed with an explicit, self-expiring condition; nothing removed.
+
+Modified in 1.4.0:
+- Amended: Development Workflow & Quality Gates §3 — an approving review is required once
+  the repository has more than one contributor. During the solo period §1 (no direct commits
+  to the default branch) and the review requirement are suspended; the §2 CI gates are not,
+  and remain the only standing check. The clause expires by itself when a second person
+  contributes, at which point branch protection MUST be enabled.
+- Amended: §1 — cross-reference to the solo-period suspension.
+
+Rationale for scoping rather than deleting: the Compliance review section requires that
+principles which are routinely bypassed be either enforced by tooling or amended to reflect
+reality. Every merge during feature 001 bypassed §1 and §3 because the repository has one
+contributor and no CI runner. This records that honestly instead of leaving an untrue
+requirement in force.
+
+--- 1.3.0 ---
 Version change: 1.2.0 → 1.3.0
 Bump rationale: Principle V restructured around how the design handoff actually
 arrives. MINOR: guidance materially expanded; no principle removed or redefined
@@ -216,14 +236,25 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
 ## Development Workflow & Quality Gates
 
 1. **Branching**: Work happens on feature branches. Direct commits to the default branch are
-   prohibited.
+   prohibited (suspended during the solo period — see §3).
 2. **Pre-merge CI gates** — all MUST pass, with no exceptions and no manual overrides:
    type check, lint (zero warnings), unit and component tests, integration tests, E2E tests on
    critical paths, bundle-size budget check, Lighthouse CI budget check, and axe accessibility
    scan.
-3. **Code review**: At least one approving review is required. Reviewers MUST verify compliance
-   with each of the six Core Principles; a PR that violates a principle MUST be rejected or
-   accompanied by an approved amendment.
+3. **Code review**: At least one approving review is required **once the repository has more than
+   one contributor**. Reviewers MUST verify compliance with each of the six Core Principles; a PR
+   that violates a principle MUST be rejected or accompanied by an approved amendment.
+
+   **Solo period.** While the repository has a single contributor there is no one to review, so
+   §1's prohibition on direct commits to the default branch and this review requirement are both
+   suspended. The pre-merge CI gates in §2 are NOT suspended — they are the only standing check
+   during this period and MUST pass before every merge, run locally if no CI runner is configured.
+   Work SHOULD still happen on feature branches and land as merge commits, so the history reads the
+   same before and after.
+
+   **This clause expires on its own.** The first time a second person contributes, §1 and the
+   review requirement apply in full and branch protection MUST be enabled on the default branch.
+   No amendment is needed to switch them back on; leaving them off past that point is a violation.
 4. **Definition of done**: Tests written first and passing, all gates green, accessibility
    verified by keyboard walkthrough, performance budgets measured on the changed routes, and
    user-facing behavior documented.
@@ -258,4 +289,4 @@ relaxed without a recorded amendment.
 **Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
 contributors. It elaborates on this constitution and MUST NOT contradict it.
 
-**Version**: 1.3.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-24
+**Version**: 1.4.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-24
