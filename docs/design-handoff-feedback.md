@@ -1,9 +1,15 @@
 # Feedback for the design handoff exporter
 
-Send this upstream. Kept in the repo because `design/` is regenerated wholesale and cannot hold
-notes of its own — see Constitution Principle V.
+What was sent upstream, kept in the repo because `design/` is regenerated wholesale and cannot hold
+notes of its own — see Constitution Principle V. It is the record of what was asked for, so the
+next handoff can be checked against it.
 
-Status: **not yet sent** · Raised 2026-08-24 against the handoff of the same date.
+Status: **sent 2026-08-24**, awaiting a response. Raised against the handoff of the same date.
+
+Nothing to do until the next handoff arrives. When it does, `tests/unit/design-sync.test.ts` will
+say whether items 1–3 were acted on: if the token table is still parseable and still matches
+`lib/tokens.ts`, item 2 held. Items 1 and 4 are prose and need a read of
+`design-system/SKILL.md` and `design/README.md`'s stack advice — the tests cannot see those.
 
 ---
 
