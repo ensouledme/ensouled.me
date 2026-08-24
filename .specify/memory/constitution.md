@@ -1,6 +1,42 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.1.0 → 1.2.0
+Bump rationale: Resolved the Principle V dual-authority conflict, and added two scoped
+conditions. MINOR: guidance materially expanded and narrowed, nothing redefined
+incompatibly.
+
+Modified in 1.2.0:
+- Amended: V. Design system — design/design-system/ is now the single authority for colors,
+  typography, spacing, and radii; the site's two themes are the `--theme-*` block in
+  colors_and_type.css, marked CANONICAL. Page designs govern layout, structure, and copy, and
+  MUST NOT restate token values. This closes the conflict formerly tracked as T062: the two
+  sources no longer overlap, so no precedence clause is needed.
+- Amended: Technology & Quality Constraints → Security — `script-src` may permit
+  'unsafe-inline' only while no route renders user input; the first route that does MUST move
+  to a nonce-based policy.
+- Amended: Technology & Quality Constraints → Errors & observability — choosing a provider is
+  a blocking prerequisite for the first route with server-side execution.
+
+--- 1.1.0 ---
+Version change: 1.0.0 → 1.1.0
+Bump rationale: Added Principle V (Design system), and scoped the observability reporting
+requirement to routes with server-side execution. MINOR: a principle was added and existing
+guidance was materially narrowed, with no backward-incompatible redefinition.
+
+Modified in 1.1.0:
+- Added: V. Design system (renumbering former V. Performance Budgets → VI)
+- Amended: Technology & Quality Constraints → Errors & observability — statically rendered
+  routes with no server-side execution are exempt from error reporting; the error-boundary
+  requirement is unchanged and still universal.
+- Fixed stale cross-references introduced by the Principle V insertion: "five Core Principles"
+  → "six"; two Governance references to "Principle V" for performance budgets → "Principle VI".
+
+Outstanding (tracked as task T062 in specs/001-homepage-two-themes/tasks.md):
+- Principle V still lacks a precedence clause for design/README.md vs
+  design/design-system/SKILL.md, which conflict on typeface and palette.
+
+--- 1.0.0 ---
 Version change: (unversioned template) → 1.0.0
 Bump rationale: Initial ratification. All placeholder tokens replaced with concrete,
 enforceable governance for a Next.js application.
@@ -95,8 +131,14 @@ launch costs an order of magnitude more than accessibility designed in.
 
 ### V. Design system
 
-1. Visual style is governed by design/design-system/ (ensouled design system). No colors, fonts, spacing, radii, or components outside it. Read design/design-system/SKILL.md before any UI work.
-2. Page designs are governed by design/README.md. Recreate high-fidelity; all copy is final and used verbatim.
+1. Visual style is governed by design/design-system/ (ensouled design system), which is the **single
+   authority** for colors, typography, spacing, and radii. Nothing outside it. Read
+   design/design-system/SKILL.md before any UI work. The site's two themes are the seven `--theme-*`
+   tokens in design-system/colors_and_type.css, marked CANONICAL; a colour change starts there and is
+   mirrored into code, never the reverse.
+2. Page designs — layout, structure, and copy — are governed by design/README.md. Recreate
+   high-fidelity; all copy is final and used verbatim. Page designs MUST NOT restate token values;
+   they reference the design system so the two cannot diverge.
 3. Copy voice follows the design system's content rules: lowercase "ensouled", sentence case, no exclamation marks, no emoji, no marketing words.
 4. Text-only site: no images, no icons, no CSS frameworks, no heavy client JS. The only client state is the theme toggle (localStorage key "ensouled-theme").
 
@@ -136,10 +178,18 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
   fails fast at startup. Only variables intended to be public may carry the `NEXT_PUBLIC_`
   prefix, and each MUST be reviewed as a deliberate disclosure.
 - **Errors & observability**: Every route segment MUST have an error boundary. Errors MUST be
-  reported to the observability provider with request correlation. Internal error details MUST
-  NOT reach the client.
+  reported to the observability provider with request correlation **on any route with server-side
+  execution** (Server Actions, route handlers, dynamically rendered routes). Statically rendered
+  routes with no server-side execution are exempt from the reporting requirement — they still MUST
+  have an error boundary. No provider has been chosen yet; choosing one is a **blocking prerequisite
+  for the first route with server-side execution**, not for the static site. Internal error details
+  MUST NOT reach the client.
 - **Security**: Authorization MUST be re-checked inside every Server Action and route handler —
-  never assumed from UI state or middleware alone. Security headers and a Content Security
+  never assumed from UI state or middleware alone. `script-src` MAY permit `'unsafe-inline'` only
+  while no route renders user input — the framework emits inline scripts whose hashes change with
+  page content, and a nonce would force dynamic rendering. The first route that renders user input
+  (a form, a query parameter, user-generated content) MUST move to a nonce-based policy; that route
+  is dynamic anyway, so the objection no longer applies. Security headers and a Content Security
   Policy MUST be configured before production release.
 
 ## Development Workflow & Quality Gates
@@ -151,14 +201,14 @@ change; numeric budgets convert a vague goal into a pass/fail gate.
    critical paths, bundle-size budget check, Lighthouse CI budget check, and axe accessibility
    scan.
 3. **Code review**: At least one approving review is required. Reviewers MUST verify compliance
-   with each of the five Core Principles; a PR that violates a principle MUST be rejected or
+   with each of the six Core Principles; a PR that violates a principle MUST be rejected or
    accompanied by an approved amendment.
 4. **Definition of done**: Tests written first and passing, all gates green, accessibility
    verified by keyboard walkthrough, performance budgets measured on the changed routes, and
    user-facing behavior documented.
 5. **Deployment**: Every PR gets a preview deployment. Production deploys MUST be reversible
    within 5 minutes. Post-deploy Core Web Vitals MUST be checked against the budgets in
-   Principle V; a sustained regression triggers a rollback.
+   Principle VI; a sustained regression triggers a rollback.
 
 ## Governance
 
@@ -181,10 +231,10 @@ maintainer.
 Principles. Complexity that violates a principle MUST be justified in writing in the PR, and an
 unjustified violation blocks the merge. A full constitution review occurs quarterly; principles
 that are routinely bypassed MUST be either enforced by tooling or amended to reflect reality.
-Numeric budgets in Principle V MUST be re-evaluated at each quarterly review and MUST NOT be
+Numeric budgets in Principle VI MUST be re-evaluated at each quarterly review and MUST NOT be
 relaxed without a recorded amendment.
 
 **Runtime guidance**: `CLAUDE.md` holds day-to-day development guidance for AI agents and
 contributors. It elaborates on this constitution and MUST NOT contradict it.
 
-**Version**: 1.0.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23
+**Version**: 1.2.0 | **Ratified**: 2026-08-23 | **Last Amended**: 2026-08-23

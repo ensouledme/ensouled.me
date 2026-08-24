@@ -1,0 +1,154 @@
+import { expect, test } from '@playwright/test'
+import { CONTACT_EMAIL, COPYRIGHT, INTRO, JOIN, PROJECTS, SOCIAL_LINKS } from '../../lib/content'
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+
+test.describe('D1 — document structure', () => {
+  test('has exactly one main landmark and one footer', async ({ page }) => {
+    await expect(page.locator('main')).toHaveCount(1)
+    await expect(page.locator('footer')).toHaveCount(1)
+  })
+
+  test('exposes the #projects and #join anchor targets', async ({ page }) => {
+    await expect(page.locator('#projects')).toHaveCount(1)
+    await expect(page.locator('#join')).toHaveCount(1)
+  })
+
+  test('section labels are real headings, not styled divs (FR-025)', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: '/ projects' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '/ join' })).toBeVisible()
+  })
+
+  test('the four content regions appear in source order', async ({ page }) => {
+    // The toggle is delivered by US2 and is deliberately excluded here, so this
+    // holds both at the US1 checkpoint and once US2 mounts the toggle above the
+    // intro. tests/e2e/theme-switch.spec.ts asserts the full FR-002 five-region
+    // order once the toggle exists.
+    const regions = await page
+      .locator('[data-region]')
+      .evaluateAll((els) =>
+        els
+          .map((el) => el.getAttribute('data-region'))
+          .filter((name) => name !== 'theme-toggle'),
+      )
+    expect(regions).toEqual(['intro', 'projects', 'join', 'site-footer'])
+  })
+
+  test('contains no images, svg, or icon graphics (FR-008)', async ({ page }) => {
+    await expect(page.locator('img')).toHaveCount(0)
+    await expect(page.locator('svg')).toHaveCount(0)
+    await expect(page.locator('picture, video, canvas')).toHaveCount(0)
+  })
+})
+
+test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
+  test('intro matches character for character', async ({ page }) => {
+    const text = await page.locator('[data-region="intro"]').innerText()
+    const expected = `${INTRO.brand}${INTRO.rest}`
+    expect(text.replace(/\s+/g, ' ').trim()).toBe(expected.replace(/\s+/g, ' ').trim())
+  })
+
+  test('the brand name is emphasised and lowercase', async ({ page }) => {
+    const brand = page.locator('[data-region="intro"] .strong')
+    await expect(brand).toHaveText(INTRO.brand)
+    expect(INTRO.brand).toBe(INTRO.brand.toLowerCase())
+  })
+
+  test('lists four projects with correct names, descriptions, statuses', async ({ page }) => {
+    const rows = page.locator('[data-project-row]')
+    await expect(rows).toHaveCount(4)
+    for (const [i, project] of PROJECTS.entries()) {
+      const row = rows.nth(i)
+      await expect(row.locator('[data-project-name]')).toHaveText(project.name)
+      await expect(row.locator('[data-project-description]')).toContainText(project.description)
+      await expect(row.locator('[data-project-status]')).toHaveText(project.status)
+    }
+  })
+
+  test('live and soon are distinguishable by text, not colour alone', async ({ page }) => {
+    const statuses = await page.locator('[data-project-status]').allInnerTexts()
+    expect(statuses).toEqual(['live', 'live', 'soon', 'soon'])
+  })
+
+  test('join copy matches and the lead sentence is emphasised', async ({ page }) => {
+    const join = page.locator('[data-region="join"]')
+    await expect(join.locator('.strong')).toHaveText(JOIN.lead)
+    expect((await join.innerText()).replace(/\s+/g, ' ')).toContain(JOIN.rest.trim())
+  })
+
+  test('the contact address is a mailto link', async ({ page }) => {
+    const link = page.getByRole('link', { name: CONTACT_EMAIL })
+    await expect(link).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`)
+  })
+
+  test('footer shows the copyright and three lowercase social links', async ({ page }) => {
+    const footer = page.locator('footer')
+    await expect(footer).toContainText(COPYRIGHT)
+    for (const social of SOCIAL_LINKS) {
+      await expect(footer.getByRole('link', { name: social.label })).toBeVisible()
+      expect(social.label).toBe(social.label.toLowerCase())
+    }
+  })
+
+  test('does not render an online-visitor count (CI-2)', async ({ page }) => {
+    await expect(page.locator('body')).not.toContainText('people online')
+  })
+})
+
+test.describe('FR-026 — the commons is plain text', () => {
+  test('no project name is a link', async ({ page }) => {
+    await expect(page.locator('[data-project-name] a')).toHaveCount(0)
+    for (const project of PROJECTS) {
+      await expect(page.getByRole('link', { name: project.name, exact: true })).toHaveCount(0)
+    }
+  })
+})
+
+test.describe('D8 — link styling', () => {
+  test('underlined 1px at 3px offset, thickening to 2px on hover', async ({ page }) => {
+    const link = page.getByRole('link', { name: CONTACT_EMAIL })
+    const style = async () =>
+      link.evaluate((el) => {
+        const s = getComputedStyle(el)
+        return {
+          decoration: s.textDecorationLine,
+          thickness: s.textDecorationThickness,
+          offset: s.textUnderlineOffset,
+          color: s.color,
+        }
+      })
+    const before = await style()
+    expect(before.decoration).toContain('underline')
+    expect(before.thickness).toBe('1px')
+    expect(before.offset).toBe('3px')
+
+    await link.hover()
+    const after = await style()
+    expect(after.thickness).toBe('2px')
+    expect(after.color).toBe(before.color)
+  })
+})
+
+test.describe('FR-019 — no cards, shadows, or rounded corners', () => {
+  test('no element has a non-zero border-radius or a box-shadow', async ({ page }) => {
+    const offenders = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('*'))
+        .map((el) => {
+          const s = getComputedStyle(el)
+          const radii = [
+            s.borderTopLeftRadius,
+            s.borderTopRightRadius,
+            s.borderBottomLeftRadius,
+            s.borderBottomRightRadius,
+          ]
+          const hasRadius = radii.some((r) => r !== '0px' && r !== '')
+          const hasShadow = s.boxShadow !== 'none' && s.boxShadow !== ''
+          return hasRadius || hasShadow ? el.tagName.toLowerCase() : null
+        })
+        .filter(Boolean),
+    )
+    expect(offenders).toEqual([])
+  })
+})

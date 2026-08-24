@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 64px;
+}
+
+.toggle {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
