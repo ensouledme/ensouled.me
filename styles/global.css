@@ -1,0 +1,83 @@
+/*
+ * Base styles. All colour comes from the custom properties in tokens.css.
+ *
+ * Note: there is deliberately NO global line-height. The design applies
+ * line-height 1.9 only to the intro and the join paragraph; everything else
+ * (project rows, labels, footer) uses the browser default. Setting 1.9 globally
+ * inflates the project-row pitch from 35px to 44px and breaks the reference.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--body);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* D7 — the content column. */
+.column {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.label {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Emphasised text: brighter, and bolder only where the design says so. */
+.strong {
+  color: var(--strong);
+}
+
+.brand {
+  font-weight: 500;
+}
+
+/* D8 — links. Underline thickens on hover; no colour change, no movement. */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/*
+ * C8 — the theme transition. Declared ONLY inside the positive-preference
+ * query, so the calmer behaviour is the default for an unknown or unsupported
+ * preference and there is no specificity race with a `reduce` override.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition:
+      background-color 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}

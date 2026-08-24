@@ -1,0 +1,83 @@
+/* D4–D7 layout, matching design/Ensouled Site.dc.html exactly. */
+
+.intro {
+  margin: 0 0 64px;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.projects {
+  margin-bottom: 64px;
+}
+
+/* D4 — 14px between rows; rows inherit the default line-height, giving the
+   35px row pitch the reference screenshots show. */
+.rows {
+  display: grid;
+  gap: 14px;
+  font-size: 16px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rowStart {
+  min-width: 0;
+}
+
+.description {
+  color: var(--muted);
+}
+
+.live {
+  flex: none;
+  color: var(--live);
+}
+
+.soon {
+  flex: none;
+  color: var(--muted);
+}
+
+.join {
+  border-top: 1px solid var(--rule);
+  padding-top: 40px;
+  margin-bottom: 96px;
+}
+
+.joinBody {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.joinContact {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* D6 — footer: space-between, baseline-aligned, wrapping. Links are muted
+   here, not link-coloured. */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer a {
+  color: var(--muted);
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+}
