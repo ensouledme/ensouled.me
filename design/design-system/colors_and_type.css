@@ -12,12 +12,15 @@
    tokens each, applied via `data-theme` on <html>; night is the
    bare default so an absent attribute renders correctly.
 
-   These are the values the site ships. `lib/tokens.ts` in the
-   web repo mirrors this block and generates styles/tokens.css
-   from it; a unit test asserts every text token clears WCAG AA
-   4.5:1 against its own background. Change a value here first,
-   then mirror it — and expect the contrast test to have an
-   opinion.
+   NOTE: this block has been removed once by a design-tool
+   re-export. If it goes missing again, that is the export
+   overwriting it — restore it rather than assuming it was
+   deliberately dropped. Constitution Principle V requires the
+   design system to be the single authority for tokens.
+
+   `lib/tokens.ts` in the web repo mirrors this block and
+   generates styles/tokens.css from it; a unit test asserts every
+   text token clears WCAG AA 4.5:1 against its own background.
 
    The paper `muted` and `live` values were darkened from an
    earlier #8a8a72 / #00a37f, which measured 3.45:1 and 3.14:1
@@ -80,9 +83,6 @@
   --font-accent:  "Fraunces", "Times New Roman", serif;   /* serif italic for stressed words */
   --font-body:    "Inter", system-ui, -apple-system, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
-  /* Note: the website is text-only and uses --font-mono exclusively.
-     Display, accent, and body faces remain available for print,
-     slides, and any future non-text surface. */
 
   /* Type scale — fluid, editorial */
   --fs-2xs:   0.625rem;    /* 10 — micro / engraved labels */

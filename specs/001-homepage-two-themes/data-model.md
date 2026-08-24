@@ -144,12 +144,21 @@ Four entries, in this fixed order:
 > "the commons" has **no link** in this feature (FR-026), unlike the screenshots. All four names
 > render identically.
 
-### Social link
+### Member
+
+The community has no official accounts, so contact is a list of people.
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `label` | `string` | `'x'`, `'linkedin'` — lowercase. Discord omitted until it exists |
-| `href` | `string` | A real destination, never a bare platform homepage (FR-027). |
+| `name` | `string` | Rendered in the `strong` token |
+| `links` | `MemberLink[]` | At least one; rendered in the `link` token |
+
+| MemberLink | Type | Notes |
+|------------|------|-------|
+| `label` | `string` | The visible text — an address, or a lowercase platform name |
+| `href` | `string` | `mailto:` or a real destination, never a bare platform homepage (FR-027) |
+
+Adding a member is appending an entry; no markup changes.
 
 ### Content invariants
 
@@ -157,7 +166,7 @@ Four entries, in this fixed order:
   em dashes, and the lowercase brand name.
 - **CI-2**: No online-visitor count is rendered (spec Assumptions).
 - **CI-3**: The copyright line reads `© 2026 ensouled`.
-- **CI-4**: The contact address is `vlad@kahoun.info`, rendered as a `mailto:` link.
+- **CI-4**: At least one member offers a `mailto:` address. The footer contains no links.
 
 ---
 

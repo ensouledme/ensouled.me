@@ -1,16 +1,13 @@
 /**
  * Launch gate — FR-027.
  *
- * The three footer social links ship as placeholders by design: the markup
- * matches design/README.md D6, but the destinations are not real yet. The page
- * must not reach production in that state.
+ * Every contact link on the page must point at a real destination. A link to a
+ * bare platform homepage is a placeholder, not a contact, and must not reach
+ * production.
  *
  * This is deliberately NOT part of the PR test suite. Failing every run would
  * block ordinary development on a content dependency; failing the deploy path
  * blocks exactly what needs blocking.
- *
- * To close it: replace the hrefs in lib/content.ts with the community's real
- * destinations.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -33,7 +30,7 @@ const links = [...source.matchAll(/\{\s*label:\s*'([^']+)',\s*href:\s*'([^']+)'\
 )
 
 if (links.length === 0) {
-  console.error('FAIL: could not parse SOCIAL_LINKS from lib/content.ts')
+  console.error('FAIL: could not parse member links from lib/content.ts')
   process.exit(1)
 }
 
@@ -45,10 +42,10 @@ for (const { label, href } of links) {
 
 if (unresolved.length > 0) {
   console.error(
-    `\nNOT LAUNCH READY: ${unresolved.length} of ${links.length} social links are still placeholders.` +
-      `\nReplace them in lib/content.ts with the real destinations (FR-027).`,
+    `\nNOT LAUNCH READY: ${unresolved.length} of ${links.length} contact links are placeholders.` +
+      `\nReplace them in lib/content.ts with real destinations (FR-027).`,
   )
   process.exit(1)
 }
 
-console.log('\nLaunch ready: all social links point at real destinations.')
+console.log('\nLaunch ready: all contact links point at real destinations.')

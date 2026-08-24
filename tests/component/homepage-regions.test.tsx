@@ -5,7 +5,7 @@ import { Join } from '@/components/homepage/join'
 import { Projects } from '@/components/homepage/projects'
 import { SiteFooter } from '@/components/homepage/site-footer'
 import { ThemeInitScript } from '@/components/theme-init-script'
-import { CONTACT_EMAIL, COPYRIGHT, INTRO, JOIN, PROJECTS, SOCIAL_LINKS } from '@/lib/content'
+import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS } from '@/lib/content'
 import { THEME_INIT_SCRIPT } from '@/lib/theme-init'
 
 describe('Intro (D3)', () => {
@@ -42,14 +42,30 @@ describe('Projects (D4)', () => {
 })
 
 describe('Join (D5)', () => {
-  it('renders the emphasised lead and a mailto link', () => {
+  it('renders the emphasised lead', () => {
     const { container } = render(<Join />)
     expect(screen.getByRole('heading', { name: '/ join' })).toBeInTheDocument()
     expect(container.querySelector('.strong')?.textContent).toBe(JOIN.lead)
-    expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute(
-      'href',
-      `mailto:${CONTACT_EMAIL}`,
+  })
+
+  it('renders every member with their name and links', () => {
+    render(<Join />)
+    const rows = document.querySelectorAll('[data-member]')
+    expect(rows).toHaveLength(MEMBERS.length)
+    for (const member of MEMBERS) {
+      expect(screen.getByText(member.name)).toBeInTheDocument()
+      for (const link of member.links) {
+        expect(screen.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)
+      }
+    }
+  })
+
+  it('adding a member is adding content — the section renders whatever is in MEMBERS', () => {
+    render(<Join />)
+    const names = Array.from(document.querySelectorAll('[data-member-name]')).map(
+      (el) => el.textContent,
     )
+    expect(names).toEqual(MEMBERS.map((m) => m.name))
   })
 
   it('is exposed under the #join anchor', () => {
@@ -59,16 +75,14 @@ describe('Join (D5)', () => {
 })
 
 describe('SiteFooter (D6)', () => {
-  it('renders the copyright and every social link', () => {
+  it('renders the copyright', () => {
     render(<SiteFooter />)
-    const footer = screen.getByRole('contentinfo')
-    expect(footer).toHaveTextContent(COPYRIGHT)
-    for (const social of SOCIAL_LINKS) {
-      expect(within(footer).getByRole('link', { name: social.label })).toHaveAttribute(
-        'href',
-        social.href,
-      )
-    }
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(COPYRIGHT)
+  })
+
+  it('renders no links — the community has no official accounts', () => {
+    render(<SiteFooter />)
+    expect(within(screen.getByRole('contentinfo')).queryAllByRole('link')).toHaveLength(0)
   })
 
   it('renders no online-visitor count (CI-2)', () => {

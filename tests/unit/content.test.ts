@@ -1,15 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  CONTACT_EMAIL,
-  COPYRIGHT,
-  INTRO,
-  JOIN,
-  LABELS,
-  PROJECTS,
-  SOCIAL_LINKS,
-} from '@/lib/content'
+import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS } from '@/lib/content'
 
 /**
  * FR-003 / CI-1..CI-4 — the copy is frozen and verbatim from design/README.md.
@@ -34,9 +26,15 @@ describe('CI-1 — every string appears verbatim in the design source', () => {
     expect(designReadme).toContain(JOIN.rest.trim())
   })
 
-  it('the contact address and copyright are present', () => {
-    expect(designReadme).toContain(CONTACT_EMAIL)
+  it('every member name, link label and destination is in the design source', () => {
     expect(designReadme).toContain(COPYRIGHT)
+    for (const member of MEMBERS) {
+      expect(designReadme).toContain(member.name)
+      for (const link of member.links) {
+        expect(designReadme).toContain(link.label)
+        expect(designReadme).toContain(link.href.replace('mailto:', ''))
+      }
+    }
   })
 })
 
@@ -48,7 +46,7 @@ describe('voice rules (Constitution Principle V.3)', () => {
     JOIN.lead,
     JOIN.rest,
     COPYRIGHT,
-    ...SOCIAL_LINKS.map((s) => s.label),
+    ...MEMBERS.flatMap((m) => [m.name, ...m.links.map((l) => l.label)]),
     LABELS.projects,
     LABELS.join,
   ].join(' ')
@@ -75,9 +73,8 @@ describe('voice rules (Constitution Principle V.3)', () => {
     }
   })
 
-  it('project names and social labels are lowercase', () => {
-    for (const p of PROJECTS) expect(p.name).toBe(p.name.toLowerCase())
-    for (const s of SOCIAL_LINKS) expect(s.label).toBe(s.label.toLowerCase())
+  it('project names are lowercase', () => {
+    for (const project of PROJECTS) expect(project.name).toBe(project.name.toLowerCase())
   })
 })
 
@@ -92,23 +89,28 @@ describe('structure', () => {
     expect(PROJECTS.map((p) => p.status)).toEqual(['live', 'live', 'soon', 'soon'])
   })
 
-  it('every social href is an absolute https URL', () => {
+  it('every member link is an absolute https or mailto URL', () => {
     // The *placeholder* check is a deploy gate, not a PR gate — see
     // scripts/check-launch-ready.mjs. This only guards the shape.
-    for (const social of SOCIAL_LINKS) {
-      expect(social.href).toMatch(/^https:\/\//)
+    for (const member of MEMBERS) {
+      expect(member.links.length).toBeGreaterThan(0)
+      for (const link of member.links) {
+        expect(link.href).toMatch(/^(https:\/\/|mailto:)/)
+      }
     }
   })
 
-  it('has exactly two social links — discord is omitted until it exists', () => {
-    expect(SOCIAL_LINKS.map((s) => s.label)).toEqual(['x', 'linkedin'])
+  it('has at least one member to write to', () => {
+    expect(MEMBERS.length).toBeGreaterThan(0)
   })
 
   it('CI-3 — the copyright line reads exactly "© 2026 ensouled"', () => {
     expect(COPYRIGHT).toBe('© 2026 ensouled')
   })
 
-  it('CI-4 — the contact address is vlad@kahoun.info', () => {
-    expect(CONTACT_EMAIL).toBe('vlad@kahoun.info')
+  it('CI-4 — at least one member offers a mailto address', () => {
+    const mailtos = MEMBERS.flatMap((m) => m.links.filter((l) => l.href.startsWith('mailto:')))
+    expect(mailtos.length).toBeGreaterThan(0)
+    expect(mailtos[0]?.href).toBe('mailto:vlad@kahoun.info')
   })
 })
