@@ -22,11 +22,11 @@ test('no horizontal scrolling at 200% zoom (FR-023)', async ({ page }) => {
   expect(await hasHorizontalScroll(page)).toBe(false)
 })
 
-test('project names are never truncated', async ({ page }) => {
+test('the projects note is never truncated', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto('/')
   const clipped = await page
-    .locator('[data-project-name]')
+    .locator('[data-projects-note]')
     .evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent))
   expect(clipped).toEqual([])
 })

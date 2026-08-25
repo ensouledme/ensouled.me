@@ -122,17 +122,25 @@ constants rather than inline JSX so that the E2E "copy matches character for cha
 (SC-002) has something to compare against, and so a typo cannot be introduced in one place and
 missed in another.
 
-### Project entry
+### Projects note
 
-The only repeated structure on the page.
+**Amended 2026-08-25 (FR-004).** There is no longer a project entity. The projects section is a
+single string, `PROJECTS_NOTE`, rendered as one `muted` paragraph under the `/ projects` heading:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `PROJECTS_NOTE` | `string` | `'Projects are coming soon.'` — authored here, not taken from `design/README.md` |
+
+The section contains no links (FR-026) and no `live`/`soon` status.
+
+<details>
+<summary>The withdrawn four-entry list, kept for whenever the projects are ready</summary>
 
 | Field | Type | Notes |
 |-------|------|-------|
 | `name` | `string` | Lowercase, verbatim |
 | `description` | `string` | Rendered after an em dash, in `muted` |
 | `status` | `'live' \| 'soon'` | `live` renders in the `live` token; `soon` in `muted` |
-
-Four entries, in this fixed order:
 
 | # | name | description | status |
 |---|------|-------------|--------|
@@ -141,8 +149,10 @@ Four entries, in this fixed order:
 | 3 | night school | learning from each other | soon |
 | 4 | the archive | what we want to keep | soon |
 
-> "the commons" has **no link** in this feature (FR-026), unlike the screenshots. All four names
-> render identically.
+These are still the copy of record in `design/README.md` D4; restoring the list means restoring
+this shape, not re-deciding it.
+
+</details>
 
 ### Member
 

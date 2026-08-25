@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { COPYRIGHT, MEMBERS, PROJECTS } from '../../lib/content'
+import { COPYRIGHT, MEMBERS, PROJECTS_NOTE } from '../../lib/content'
 import { PALETTES } from '../../lib/tokens'
 
 /** Runs in the `nojs` Playwright project — JavaScript is disabled. */
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 test('renders all content without JavaScript (SC-006)', async ({ page }) => {
   await expect(page.locator('main')).toBeVisible()
   await expect(page.locator('[data-region="intro"]')).toContainText('open community')
-  await expect(page.locator('[data-project-row]')).toHaveCount(PROJECTS.length)
+  await expect(page.locator('[data-projects-note]')).toHaveText(PROJECTS_NOTE)
   await expect(page.locator('footer')).toContainText(COPYRIGHT)
 })
 

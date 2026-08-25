@@ -5,7 +5,7 @@ import { Join } from '@/components/homepage/join'
 import { Projects } from '@/components/homepage/projects'
 import { SiteFooter } from '@/components/homepage/site-footer'
 import { ThemeInitScript } from '@/components/theme-init-script'
-import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS } from '@/lib/content'
+import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS_NOTE } from '@/lib/content'
 import { THEME_INIT_SCRIPT } from '@/lib/theme-init'
 
 describe('Intro (D3)', () => {
@@ -17,22 +17,16 @@ describe('Intro (D3)', () => {
 })
 
 describe('Projects (D4)', () => {
-  it('renders the /projects heading and four rows in order', () => {
+  it('renders the /projects heading and the coming-soon line', () => {
     render(<Projects />)
     expect(screen.getByRole('heading', { name: '/ projects' })).toBeInTheDocument()
-    const names = Array.from(document.querySelectorAll('[data-project-name]')).map(
-      (el) => el.textContent,
-    )
-    expect(names).toEqual(PROJECTS.map((p) => p.name))
+    expect(screen.getByText(PROJECTS_NOTE)).toBeInTheDocument()
   })
 
-  it('renders each status, and no project name is a link (FR-026)', () => {
-    render(<Projects />)
-    const statuses = Array.from(document.querySelectorAll('[data-project-status]')).map(
-      (el) => el.textContent,
-    )
-    expect(statuses).toEqual(['live', 'live', 'soon', 'soon'])
-    expect(document.querySelectorAll('[data-project-name] a')).toHaveLength(0)
+  it('lists no projects and no links', () => {
+    const { container } = render(<Projects />)
+    expect(container.querySelectorAll('[data-project-row]')).toHaveLength(0)
+    expect(container.querySelectorAll('a')).toHaveLength(0)
   })
 
   it('is exposed under the #projects anchor', () => {

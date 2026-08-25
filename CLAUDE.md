@@ -62,10 +62,19 @@ of `design/` by hand for copy and layout changes the tests cannot see.
 and the wrong type stack while `colors_and_type.css` beside it said `#FFFFD8`/`#16161A`. Trust the
 CSS and the token table in `design/README.md`.
 
-**Copy is frozen.** Every visible string comes verbatim from `design/README.md` and lives in
-`lib/content.ts`. The lowercase brand name, em dashes, and straight apostrophes are intentional.
-`tests/unit/content.test.ts` checks the strings against the design source and enforces the voice
-rules.
+**Copy is frozen, except the projects section.** Every visible string comes verbatim from
+`design/README.md` and lives in `lib/content.ts`. The lowercase brand name, em dashes, and straight
+apostrophes are intentional. `tests/unit/content.test.ts` checks the strings against the design
+source and enforces the voice rules.
+
+The one exception is the projects section. `design/README.md` D4 lists four projects with
+`live`/`soon` statuses; since 2026-08-25 the page renders `PROJECTS_NOTE` — "Projects are coming
+soon." — instead, because naming projects with no subpage behind them promises more than exists
+(spec FR-004). A re-export will keep asserting the list: that is expected, not a regression, and
+the correction belongs with the exporter. Do not restore the rows from a handoff diff without
+asking. Restoring them deliberately means re-adding the entity in `data-model.md`, the row layout
+in `contracts/homepage-content.md` D4, and the `.row`/`.live`/`.soon` rules removed from
+`components/homepage/homepage.module.css`.
 
 **Do not set a global `line-height`.** The design applies `1.9` to the intro and join paragraphs
 only. Setting it on `body` inflates the project-row pitch from 35px to 44px and breaks the reference

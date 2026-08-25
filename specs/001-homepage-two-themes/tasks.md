@@ -16,6 +16,12 @@ implementation they cover.
 **Organization**: Grouped by user story so each can be implemented, tested, and shipped
 independently.
 
+**Amended after completion — 2026-08-25**: the projects section no longer lists the four projects;
+it states that projects are coming soon (spec FR-004/FR-005/FR-026, `data-model.md`,
+`contracts/homepage-content.md` D4). The task descriptions below are left as they were executed —
+they record what was built at the time, not what the page shows now. T021, T024, T026, and T057 are
+the ones the amendment touches.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on incomplete work)

@@ -49,7 +49,7 @@ budget ≤ 170KB gzipped shared (expected actual: well under 10KB, since the pag
 client component); full content and link usability with scripts disabled; WCAG 2.1 AA on every text
 element in both themes
 
-**Scale/Scope**: 1 route, 5 page regions, 4 project rows, 2 themes, 7 colour tokens each, 1 stored
+**Scale/Scope**: 1 route, 5 page regions, 2 themes, 7 colour tokens each, 1 stored
 value. No traffic-driven scaling concerns — the page is static and CDN-cacheable indefinitely.
 
 ## Constitution Check

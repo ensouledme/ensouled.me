@@ -13,8 +13,8 @@
 ### User Story 1 - Understand ensouled and make contact (Priority: P1)
 
 A first-time visitor arrives at the homepage. They read a short intro explaining what ensouled
-is and why it exists, scan a list of four community projects with their current status, and find
-a single obvious way to get in touch. Nothing competes for their attention: no images, no
+is and why it exists, learn that the community's projects are not yet ready to be read about, and
+find a single obvious way to get in touch. Nothing competes for their attention: no images, no
 navigation menu, no calls to action beyond writing an email.
 
 **Why this priority**: This is the entire public face of the community at launch. If only this
@@ -22,8 +22,8 @@ story ships, ensouled has a working website that explains itself and collects in
 Every other story is an enhancement on top of it.
 
 **Independent Test**: Load the homepage on a clean browser profile in the default theme and
-confirm a reader can state what ensouled is, name the four projects and which are live, and
-reach the contact address — without following any link off the page.
+confirm a reader can state what ensouled is, tell that projects are coming but not yet listed,
+and reach the contact address — without following any link off the page.
 
 **Acceptance Scenarios**:
 
@@ -35,9 +35,8 @@ reach the contact address — without following any link off the page.
    `design/README.md` verbatim and the brand name "ensouled" is visually emphasized relative to
    the surrounding sentence.
 3. **Given** the projects section, **When** the visitor reads it, **Then** it is preceded by the
-   label `/ projects` and lists exactly four projects — "the commons", "open tools", "night
-   school", "the archive" — each with its description and a status of "live" (the first two) or
-   "soon" (the last two), with "live" visually distinguished from "soon".
+   label `/ projects` and states that projects are coming soon. It lists no projects and offers
+   nothing to click. (Amended 2026-08-25 — see FR-004.)
 4. **Given** the join section, **When** the visitor selects a member's email address, **Then**
    their email client opens a new message addressed to that member.
 5. **Given** the footer, **When** the visitor reads it, **Then** they see the copyright line
@@ -138,12 +137,20 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
   join, footer. The theme toggle region is delivered by FR-011; the four content regions and their
   relative order are independently satisfiable without it.
 - **FR-003**: All visible copy MUST match `design/README.md` verbatim, including the brand name
-  rendered in lowercase as "ensouled" in every occurrence.
-- **FR-004**: The projects section MUST be labelled `/ projects` and MUST list the four projects
-  with the names, descriptions, and statuses given in `design/README.md`, in that order.
-- **FR-005**: Each project row MUST place the project name and description at the start of the row
+  rendered in lowercase as "ensouled" in every occurrence. **Exception, 2026-08-25**: the projects
+  section, whose copy is authored here per FR-004 because the design's four-row index is held back.
+  Every other string remains frozen and machine-checked against the design source.
+- **FR-004**: ~~The projects section MUST be labelled `/ projects` and MUST list the four projects
+  with the names, descriptions, and statuses given in `design/README.md`, in that order.~~
+  **Amended 2026-08-25.** The projects section MUST be labelled `/ projects` and MUST state that
+  projects are coming soon. It MUST NOT name or list any project. The four-row index in
+  `design/README.md` D4 is held back until the projects themselves are ready to be read about; this
+  is the one place where the page departs from the frozen design copy (see FR-003 and Assumptions).
+- **FR-005**: ~~Each project row MUST place the project name and description at the start of the row
   and its status at the end, with a "live" status visually distinguished from a "soon" status by
-  colour.
+  colour.~~ **Withdrawn 2026-08-25** along with FR-004's list. There are no project rows, so there
+  is no row layout and no `live`/`soon` status to distinguish. The `live` token remains specified by
+  FR-024 and contrast-gated, so restoring the list restores this requirement unchanged.
 - **FR-006**: The join section MUST be labelled `/ join`, MUST present its lead sentence with
   visual emphasis, and MUST list the community's members. Each member is a name followed by their
   own contact links; at least one member MUST offer a `mailto:` address. The list MUST be
@@ -204,9 +211,10 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
 
 #### Content dependencies
 
-- **FR-026**: The project name "the commons" MUST render as plain text, styled identically to the
-  other three project names. It MUST NOT be a link while its subpage is out of scope. This is a
-  deliberate departure from the screenshots, which show it underlined and in the link colour.
+- **FR-026**: The projects section MUST contain no links while no project subpage is in scope.
+  **Amended 2026-08-25**: originally this required the name "the commons" to render as plain text
+  rather than the link the screenshots show. With the list itself withdrawn (FR-004) the section has
+  no names to link, and the requirement now governs the section as a whole.
 - **FR-027**: Every member contact link MUST point to a real destination, never a bare platform
   homepage. Enforced by `scripts/check-launch-ready.mjs` on the deploy path.
 
@@ -220,10 +228,10 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
 
 ### Measurable Outcomes
 
-- **SC-001**: A first-time reader can state what ensouled is, name which of the four projects are
-  live, and locate the contact address within 60 seconds of the page loading.
+- **SC-001**: A first-time reader can state what ensouled is, tell that its projects are coming
+  but not yet listed, and locate the contact address within 60 seconds of the page loading.
 - **SC-002**: 100% of the page's visible copy matches the source copy in `design/README.md`
-  character for character.
+  character for character, excluding the projects section authored under FR-004.
 - **SC-003**: Both themes render with zero automated accessibility violations, and every text
   element measures at least 4.5:1 contrast against its background in both themes.
 - **SC-004**: A returning visitor with a stored paper preference sees zero frames in the night
@@ -265,13 +273,22 @@ frame-by-frame capture or a paint-time assertion — that no night-theme frame i
   was chosen over exact palette fidelity. `design/README.md` and the design reference files have
   since adopted the corrected values, so the design source no longer carries the failing pair and
   the next page inherits the accessible ones automatically.
-- **The screenshots are stale in one respect.** They show "the commons" as a link, which FR-026
-  makes plain text. The paper screenshots were regenerated on 2026-08-23 with the corrected `muted`
-  and `live` colours, so they now match FR-024. Where the screenshots and FR-026 disagree, the
-  requirement governs; the screenshots are authoritative for everything else they cover.
-- **Copy is final and frozen, with one exception.** All visible strings, including the 2026
+- **The projects index is held back (2026-08-25).** `design/README.md` D4 lists four projects with
+  descriptions and `live`/`soon` statuses, and calls all copy final. The page now says only that
+  projects are coming soon: the projects are not ready to be read about, and naming them with no
+  subpage behind them promises more than exists. This is a content decision taken after the design
+  handoff, not an error in it — the correction belongs with the exporter, and `design/` is never
+  hand-edited. Restoring the list is re-adding content: the design source, the token, and the row
+  layout it needs are all still specified here.
+- **The screenshots are stale in two respects.** They show the four-row projects list withdrawn by
+  FR-004, and they show "the commons" as a link, which FR-026 forbids. The paper screenshots were regenerated on 2026-08-23 with the corrected `muted`
+  and `live` colours, so they now match FR-024. Where the screenshots and FR-004 or FR-026
+  disagree, the requirements govern; the screenshots are authoritative for everything else they
+  cover.
+- **Copy is final and frozen, with two exceptions.** All visible strings, including the 2026
   copyright year and the member contact details, are taken verbatim from `design/README.md`
-  and are not subject to editorial change in this feature. The exception is FR-028's document title
+  and are not subject to editorial change in this feature. The first exception is the projects
+  section (FR-004, amended 2026-08-25). The second is FR-028's document title
   and meta description, which have no source in `design/README.md` because the design covers only
   visible page content. They are authored here as `ensouled` and "an open community contributing to
   a new era of humanity." — the latter lifted from the intro's opening clause so the two stay
