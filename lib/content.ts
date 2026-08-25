@@ -18,20 +18,12 @@ export const INTRO = {
     ' This site is text. It will grow.',
 } as const
 
-export type ProjectStatus = 'live' | 'soon'
-
-export interface Project {
-  readonly name: string
-  readonly description: string
-  readonly status: ProjectStatus
-}
-
-export const PROJECTS: readonly Project[] = [
-  { name: 'the commons', description: 'a place to meet, no feed, no algorithm', status: 'live' },
-  { name: 'open tools', description: 'software we build and share', status: 'live' },
-  { name: 'night school', description: 'learning from each other', status: 'soon' },
-  { name: 'the archive', description: 'what we want to keep', status: 'soon' },
-] as const
+/**
+ * The projects index is held back until the projects themselves are ready to
+ * be read about, so the section announces them instead of listing them. This
+ * replaces the four-row list in design/README.md D4 — see CLAUDE.md.
+ */
+export const PROJECTS_NOTE = 'Projects are coming soon.'
 
 export const JOIN = {
   lead: 'The change is possible.',

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS } from '@/lib/content'
+import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS_NOTE } from '@/lib/content'
 
 /**
  * FR-003 / CI-1..CI-4 — the copy is frozen and verbatim from design/README.md.
@@ -16,10 +16,9 @@ describe('CI-1 — every string appears verbatim in the design source', () => {
     expect(designReadme).toContain(INTRO.rest.trim())
   })
 
-  it.each(PROJECTS)('project "$name" and its description are in the design source', (project) => {
-    expect(designReadme).toContain(project.name)
-    expect(designReadme).toContain(project.description)
-  })
+  // The projects section is the one deliberate departure from the design source:
+  // the four-row index in D4 is held back behind a coming-soon line, so there is
+  // nothing to match verbatim here. See CLAUDE.md.
 
   it('the join copy is present', () => {
     expect(designReadme).toContain(JOIN.lead)
@@ -42,7 +41,7 @@ describe('voice rules (Constitution Principle V.3)', () => {
   const allCopy = [
     INTRO.brand,
     INTRO.rest,
-    ...PROJECTS.flatMap((p) => [p.name, p.description]),
+    PROJECTS_NOTE,
     JOIN.lead,
     JOIN.rest,
     COPYRIGHT,
@@ -72,21 +71,11 @@ describe('voice rules (Constitution Principle V.3)', () => {
       expect(allCopy.toLowerCase()).not.toContain(word)
     }
   })
-
-  it('project names are lowercase', () => {
-    for (const project of PROJECTS) expect(project.name).toBe(project.name.toLowerCase())
-  })
 })
 
 describe('structure', () => {
-  it('has exactly four projects, live then soon, in the design order', () => {
-    expect(PROJECTS.map((p) => p.name)).toEqual([
-      'the commons',
-      'open tools',
-      'night school',
-      'the archive',
-    ])
-    expect(PROJECTS.map((p) => p.status)).toEqual(['live', 'live', 'soon', 'soon'])
+  it('the projects section announces the projects rather than listing them', () => {
+    expect(PROJECTS_NOTE).toBe('Projects are coming soon.')
   })
 
   it('every member link is an absolute https or mailto URL', () => {

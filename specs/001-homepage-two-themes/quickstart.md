@@ -51,7 +51,8 @@ at all.
 npm run test:e2e -- homepage-content.spec.ts
 ```
 
-**Expected**: The page shows, in order, intro, `/ projects` with four rows, `/ join`, and the
+**Expected**: The page shows, in order, intro, `/ projects` with the single line "Projects are
+coming soon." and no rows (FR-004, amended 2026-08-25), `/ join`, and the
 footer. The toggle arrives with US2 and is not expected at the MVP checkpoint. Every string matches `lib/content.ts` character for character. `hello@ensouled.org`
 is a `mailto:` link. No `<img>` or `<svg>` on the page. No "people online" text.
 
@@ -175,5 +176,5 @@ These are expected and are **not** test failures:
 |------|--------|
 | ~~Social link URLs~~ | **Resolved 2026-08-24** — x and linkedin wired; discord omitted until the server exists. |
 | ~~`design/README.md` palette~~ | **Resolved 2026-08-23** — corrected upstream to `#6f6f5c` / `#00785d`. |
-| Screenshots | Stale in one respect: they show "the commons" as a link. The paper screenshots were regenerated with the corrected colours. Authoritative for everything else. |
+| Screenshots | Stale in two respects: they show the four-row projects list withdrawn by FR-004 on 2026-08-25, and "the commons" as a link. The paper screenshots were regenerated with the corrected colours. Authoritative for everything else. |
 | Constitution Principle V | Still lacks a precedence clause for the `design/README.md` vs `design/design-system/SKILL.md` conflict. Will recur on the next page. |

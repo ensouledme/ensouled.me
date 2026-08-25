@@ -10,35 +10,11 @@
   margin-bottom: 64px;
 }
 
-/* D4 — 14px between rows; rows inherit the default line-height, giving the
-   35px row pitch the reference screenshots show. */
-.rows {
-  display: grid;
-  gap: 14px;
+/* D4 — the projects index is replaced by a single muted line, at the body size
+   and the default line-height the rows used. */
+.note {
+  margin: 0;
   font-size: 16px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.rowStart {
-  min-width: 0;
-}
-
-.description {
-  color: var(--muted);
-}
-
-.live {
-  flex: none;
-  color: var(--live);
-}
-
-.soon {
-  flex: none;
   color: var(--muted);
 }
 

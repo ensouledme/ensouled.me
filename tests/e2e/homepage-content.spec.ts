@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS } from '../../lib/content'
+import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS_NOTE } from '../../lib/content'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -56,20 +56,9 @@ test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
     expect(INTRO.brand).toBe(INTRO.brand.toLowerCase())
   })
 
-  test('lists four projects with correct names, descriptions, statuses', async ({ page }) => {
-    const rows = page.locator('[data-project-row]')
-    await expect(rows).toHaveCount(4)
-    for (const [i, project] of PROJECTS.entries()) {
-      const row = rows.nth(i)
-      await expect(row.locator('[data-project-name]')).toHaveText(project.name)
-      await expect(row.locator('[data-project-description]')).toContainText(project.description)
-      await expect(row.locator('[data-project-status]')).toHaveText(project.status)
-    }
-  })
-
-  test('live and soon are distinguishable by text, not colour alone', async ({ page }) => {
-    const statuses = await page.locator('[data-project-status]').allInnerTexts()
-    expect(statuses).toEqual(['live', 'live', 'soon', 'soon'])
+  test('announces the projects instead of listing them', async ({ page }) => {
+    await expect(page.locator('[data-projects-note]')).toHaveText(PROJECTS_NOTE)
+    await expect(page.locator('[data-project-row]')).toHaveCount(0)
   })
 
   test('join copy matches and the lead sentence is emphasised', async ({ page }) => {
@@ -105,12 +94,9 @@ test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
   })
 })
 
-test.describe('FR-026 — the commons is plain text', () => {
-  test('no project name is a link', async ({ page }) => {
-    await expect(page.locator('[data-project-name] a')).toHaveCount(0)
-    for (const project of PROJECTS) {
-      await expect(page.getByRole('link', { name: project.name, exact: true })).toHaveCount(0)
-    }
+test.describe('FR-026 — the projects section is plain text', () => {
+  test('the section holds no links while there is nothing to link to', async ({ page }) => {
+    await expect(page.locator('[data-region="projects"] a')).toHaveCount(0)
   })
 })
 

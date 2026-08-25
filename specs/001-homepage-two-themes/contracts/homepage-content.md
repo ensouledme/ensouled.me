@@ -62,24 +62,22 @@ dash after `one that does`.
 
 Label: `/ projects` — 12px, `muted`.
 
-Four rows, in order. Each row: name and description at the start, status at the end.
+**Amended 2026-08-25 (FR-004).** One paragraph, no list:
 
-| # | Name | Description (preceded by `— `) | Status | Status colour |
-|---|------|-------------------------------|--------|---------------|
-| 1 | `the commons` | `a place to meet, no feed, no algorithm` | `live` | `live` token |
-| 2 | `open tools` | `software we build and share` | `live` | `live` token |
-| 3 | `night school` | `learning from each other` | `soon` | `muted` |
-| 4 | `the archive` | `what we want to keep` | `soon` | `muted` |
+> Projects are coming soon.
 
 **Requirements**
 
-- Names render in `body`; descriptions in `muted`; the separator is an em dash `—`.
-- **No name is a link** (FR-026). All four render identically. This differs from the screenshots,
-  which show "the commons" underlined — the requirement governs.
-- Status is conveyed by text, not colour alone. `live` and `soon` are readable words, so the
-  colour is reinforcement rather than the sole signal.
-- Rows use a grid/flex layout with `gap: 14px` between rows and `gap: 16px` within a row.
-- On narrow viewports the row may wrap, but the name must never be truncated or ellipsised.
+- 16px in `muted`, at the browser's default line-height, directly under the label. No top margin.
+- No project is named, described, or given a status.
+- **The section contains no links** (FR-026).
+- On narrow viewports the line wraps; it must never be truncated or ellipsised.
+
+The withdrawn four-row table — still the copy of record in `design/README.md` D4, and what the
+screenshots show — is kept in `data-model.md` for whenever the projects are ready. Its row layout
+was `gap: 14px` between rows, `gap: 16px` within a row, names in `body`, descriptions in `muted`
+after an em dash, and a `live`/`soon` status at the end of each row conveyed by text, not colour
+alone.
 
 ---
 
@@ -129,7 +127,7 @@ space-between row, baseline-aligned, wrapping on narrow viewports.
 | Element | Size | Notes |
 |---------|------|-------|
 | Intro | 17px | line-height 1.9 |
-| Body, project rows | 16px | line-height 1.9 |
+| Body, projects note | 16px | default line-height (~1.3); 1.9 is applied to the intro and join paragraphs only |
 | Section labels | 12px | `muted` |
 | Footer | 12px | `muted` |
 | Theme toggle | 12px | `muted` |
