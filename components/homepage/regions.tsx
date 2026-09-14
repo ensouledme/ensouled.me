@@ -1,11 +1,14 @@
+import { CrossSiteLink } from '@/components/cross-site-link'
 import { LABELS, REGIONS_INVITE } from '@/lib/content'
-import { REGIONS, type Region } from '@/lib/regions'
+import { REGIONS, type Region, regionHref } from '@/lib/regions'
 import styles from './homepage.module.css'
 
 /**
  * Server Component. D4a — one row per region in REGIONS, in order, then the
- * invitation. A live region's name links to its page; a soon region's name is
- * plain text (FR-003). Adding a region is adding an entry to REGIONS.
+ * invitation. A live region's name links to its page — at the region's own
+ * origin when it has one, carrying the theme across (contract C11); a soon
+ * region's name is plain text (FR-003). Adding a region is adding an entry to
+ * REGIONS.
  *
  * `regions` is a prop only so the component test can render a two-entry list;
  * the page passes nothing and gets the real list.
@@ -19,7 +22,7 @@ export function Regions({ regions = REGIONS }: { regions?: readonly Region[] }) 
           <div className={styles.row} key={region.code} data-region-row>
             <span>
               {region.status === 'live' ? (
-                <a href={`/${region.code}`}>{region.name}</a>
+                <CrossSiteLink href={regionHref(region)}>{region.name}</CrossSiteLink>
               ) : (
                 region.name
               )}

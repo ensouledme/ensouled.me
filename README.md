@@ -1,7 +1,8 @@
 # ensouled.me
 
-The ensouled community website. Two statically rendered pages — the homepage at `/` and the Czech
-regional page at `/czechia` — two themes, no images. More regional pages follow as data.
+The ensouled community website. Two statically rendered pages on two domains — the homepage at
+`ensouled.me` and the Czech regional page at `odusevneli.cz` (also `/czechia` locally) — two
+themes, no images. More regional pages follow as data.
 
 ## Setup
 
@@ -44,6 +45,10 @@ never owns the initial theme — only subsequent toggles. See
 [the theme contract](specs/001-homepage-two-themes/contracts/theme-contract.md), which every future
 page must honour.
 
+A region with its own domain is one entry in `lib/site.ts`; `next.config.ts` derives the host
+rules from it, and a visitor's theme follows them between domains on the link (theme contract
+C11). Both domains point at the same deployment — no path mapping needed.
+
 There are two root layouts — `app/(home)` for `/` and `app/(regions)/[region]` for regional
 pages — because a regional page must declare its own language on `<html>`, and only a root layout
 renders it. Both render `components/document-shell.tsx`, which owns the font, the boot script, and
@@ -67,5 +72,6 @@ Three rules keep this working:
 Full spec, plan, research, contracts, and task list live under [`specs/`](specs/):
 [`001-homepage-two-themes/`](specs/001-homepage-two-themes/) for the homepage and the theme
 contract, [`002-regions-czech-page/`](specs/002-regions-czech-page/) for the regions section and
-the regional page template. Project governance is in
+the regional page template, [`003-czech-domain/`](specs/003-czech-domain/) for the Czech domain
+and the theme carried across origins. Project governance is in
 [`.specify/memory/constitution.md`](.specify/memory/constitution.md).

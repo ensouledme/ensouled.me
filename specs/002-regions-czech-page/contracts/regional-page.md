@@ -48,8 +48,8 @@ flex-wrap: wrap; margin-bottom: 80px; font-size: 12px`.
 
 | Position | Element | Text | Style | Target |
 |----------|---------|------|-------|--------|
-| Start | `<a>` | `oduševnělí` | `strong` colour, weight 500, **no underline** (the one link exempt from D8) | `/{code}` — the page itself |
-| End, first | `<a>` | `ensouled` — the handoff says `international`; amended 2026-09-14, spec FR-010 | `muted` colour, underlined per D8 | `/#regions` |
+| Start | `<a>` | `oduševnělí` | `strong` colour, weight 500, **no underline** (the one link exempt from D8) | The page's own address: its origin root when it has one (`https://odusevneli.cz/`), else `/{code}` — feature 003 |
+| End, first | `CrossSiteLink` | `ensouled` — the handoff says `international`; amended 2026-09-14, spec FR-010 | `muted` colour, underlined per D8 | `https://ensouled.me/#regions`, carrying the theme (C11) — feature 003 |
 | End, second | the theme toggle `<button>` | `[ papír ]` / `[ noc ]` | per theme-contract C6 as amended | — |
 
 The end group is `display: flex; gap: 20px; align-items: baseline`.
@@ -68,7 +68,7 @@ The end group is `display: flex; gap: 20px; align-items: baseline`.
 
 12px, `muted`, 20px below it: `/ regions / česko`.
 
-- `regions` is `<a href="/#regions">` in `muted` colour, underlined per D8.
+- `regions` is a `CrossSiteLink` to `https://ensouled.me/#regions` in `muted` colour, underlined per D8 (feature 003).
 - The slashes and `česko` are plain text.
 - Not a navigation landmark and not a heading; a single line of text.
 
@@ -82,7 +82,7 @@ One `<p>`, 17px, line-height 1.9, 64px margin below (together with E3 in the int
 
 - `Oduševnělí` is wrapped in an element with `strong` colour and weight 500 — the same treatment
   as the homepage brand name (`.strong.brand`).
-- `ensouled` is `<a href="/">` in `link` colour.
+- `ensouled` is a `CrossSiteLink` to `https://ensouled.me/` in `link` colour (feature 003).
 - Rendered text equals `intro.name + intro.beforeLink + intro.link + intro.afterLink` character for
   character.
 
@@ -119,7 +119,7 @@ justify-content: space-between; gap: 16px; flex-wrap: wrap`.
 | Position | Content | Target |
 |----------|---------|--------|
 | Start | `© 2026 ensouled` | — |
-| End | `<a>` `← zpět na ensouled`, `muted` colour, underlined per D8 | `/` |
+| End | `CrossSiteLink` `← zpět na ensouled`, `muted` colour, underlined per D8 | `https://ensouled.me/` (feature 003) |
 
 No online-visitor count (FR-014, 001 CI-2).
 
@@ -132,8 +132,9 @@ No online-visitor count (FR-014, 001 CI-2).
 | `<title>` | `oduševnělí` |
 | `<meta name="description">` | `česká část otevřené komunity ensouled, která přispívá k nové éře lidství.` |
 
-No `hreflang` alternates and no canonical pointing at the homepage — the regional page is not a
-translation of it (spec Assumptions).
+No `hreflang` alternates — the regional page is not a translation of the homepage (spec
+Assumptions). Since feature 003 the page declares its own origin root as canonical
+(`https://odusevneli.cz/`), because the same page is also reachable on the international host.
 
 ---
 

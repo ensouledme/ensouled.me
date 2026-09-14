@@ -60,7 +60,9 @@ Current rows:
 
 **Requirements**
 
-- A live region's name is an `<a href="/{code}">`; the description is not inside the link.
+- A live region's name links to the region's address — its own origin root when it has one
+  (`https://odusevneli.cz/`, as a `CrossSiteLink` carrying the theme, C11 — feature 003), else
+  `/{code}`; the description is not inside the link.
 - A soon region's name is plain text — no `<a>` (FR-003, spec edge case).
 - Status is conveyed by the word itself, not colour alone (WCAG 1.4.1).
 - Rows may wrap on narrow viewports; nothing is truncated or ellipsised.

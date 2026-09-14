@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { DEFAULT_THEME, THEME_STORAGE_KEY } from '@/lib/theme'
+import { DEFAULT_THEME, THEME_QUERY_PARAM, THEME_STORAGE_KEY, hrefWithTheme } from '@/lib/theme'
 import { readStoredTheme, resolveTheme, themeSchema } from '@/lib/theme-schema'
 
 /** contracts/theme-contract.md C2 — the resolution table both implementations must agree on. */
@@ -74,5 +74,34 @@ describe('readStoredTheme — storage failures are never fatal', () => {
 
   it('returns night when the stored value is invalid (VR-2)', () => {
     expect(readStoredTheme({ getItem: () => 'dark' })).toBe('night')
+  })
+})
+
+describe('theme contract C11 — hrefWithTheme carries the choice across origins', () => {
+  it('appends ?theme= to a bare URL', () => {
+    expect(hrefWithTheme('https://odusevneli.cz/', 'paper')).toBe('https://odusevneli.cz/?theme=paper')
+    expect(THEME_QUERY_PARAM).toBe('theme')
+  })
+
+  it('puts the parameter before the hash', () => {
+    expect(hrefWithTheme('https://ensouled.me/#regions', 'night')).toBe(
+      'https://ensouled.me/?theme=night#regions',
+    )
+  })
+
+  it('joins an existing query with &', () => {
+    expect(hrefWithTheme('https://ensouled.me/?a=1', 'paper')).toBe('https://ensouled.me/?a=1&theme=paper')
+    expect(hrefWithTheme('https://ensouled.me/?a=1#x', 'paper')).toBe('https://ensouled.me/?a=1&theme=paper#x')
+  })
+
+  it('replaces a theme already present rather than adding a second', () => {
+    expect(hrefWithTheme('https://ensouled.me/?theme=night', 'paper')).toBe('https://ensouled.me/?theme=paper')
+    expect(hrefWithTheme('https://ensouled.me/?a=1&theme=night#y', 'paper')).toBe(
+      'https://ensouled.me/?a=1&theme=paper#y',
+    )
+  })
+
+  it('works on relative URLs too', () => {
+    expect(hrefWithTheme('/czechia', 'paper')).toBe('/czechia?theme=paper')
   })
 })

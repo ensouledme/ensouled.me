@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { INTERNATIONAL_ORIGIN, REGION_ORIGINS } from './lib/site'
 
 /**
  * Content-Security-Policy.
@@ -41,9 +42,43 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ')
 
+/**
+ * A region with its own origin is served at that origin's root (feature 003).
+ * Both rules are keyed on the request host, so on any other host — the
+ * international site, localhost, the E2E server — `/` is the homepage and
+ * `/<code>` is the regional page, unchanged. Derived from lib/site.ts so a
+ * new region with a domain needs no edit here.
+ */
+const hostOf = (origin: string) => new URL(origin).host
+const hostPattern = (host: string) => `(www\\.)?${host.replace(/\./g, '\\.')}`
+const regionsWithOrigin = Object.entries(REGION_ORIGINS).map(([code, origin]) => ({ code, origin }))
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  rewrites() {
+    // On the region's own host, `/` is the regional page. The prerendered
+    // page is served as-is; nothing becomes dynamic.
+    return Promise.resolve({
+      beforeFiles: regionsWithOrigin.map((r) => ({
+        source: '/',
+        has: [{ type: 'host' as const, value: hostPattern(hostOf(r.origin)) }],
+        destination: `/${r.code}`,
+      })),
+    })
+  },
+  redirects() {
+    // On the international host, `/<code>` is not the page's address — send
+    // the visitor to the region's own origin so there is one canonical URL.
+    return Promise.resolve(
+      regionsWithOrigin.map((r) => ({
+        source: `/${r.code}`,
+        has: [{ type: 'host' as const, value: hostPattern(hostOf(INTERNATIONAL_ORIGIN)) }],
+        destination: `${r.origin}/`,
+        permanent: true,
+      })),
+    )
+  },
   experimental: {
     // The site has two root layouts — app/(home) and app/(regions)/[region] —
     // so there is no single layout to compose a 404 from, and a top-level

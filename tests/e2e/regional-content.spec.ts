@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { COPYRIGHT, MEMBERS } from '../../lib/content'
 import { CZECHIA_CONTENT } from '../../lib/regions/czechia'
+import { INTERNATIONAL_ORIGIN, REGION_ORIGINS } from '../../lib/site'
+import { serveDomainsLocally } from './domains'
+
+const CZ = REGION_ORIGINS['czechia']!
 
 /**
  * contracts/regional-page.md E1–E8 against the live /czechia page, and the
@@ -44,13 +48,15 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
     page,
   }) => {
     const header = page.locator('header')
+    // The region has its own origin: its own address is that origin's root,
+    // and links to the international site are absolute (feature 003).
     await expect(header.getByRole('link', { name: CZECHIA_CONTENT.header.name })).toHaveAttribute(
       'href',
-      '/czechia',
+      `${CZ}/`,
     )
     await expect(
       header.getByRole('link', { name: CZECHIA_CONTENT.header.international }),
-    ).toHaveAttribute('href', '/#regions')
+    ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/#regions`)
     // The header name is the one link not underlined (contract E2).
     const decoration = await header
       .getByRole('link', { name: CZECHIA_CONTENT.header.name })
@@ -61,7 +67,10 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
   test('E3 — breadcrumb', async ({ page }) => {
     const crumb = page.locator('[data-breadcrumb]')
     expect((await crumb.innerText()).replace(/\s+/g, ' ').trim()).toBe('/ regions / česko')
-    await expect(crumb.getByRole('link', { name: 'regions' })).toHaveAttribute('href', '/#regions')
+    await expect(crumb.getByRole('link', { name: 'regions' })).toHaveAttribute(
+      'href',
+      `${INTERNATIONAL_ORIGIN}/#regions`,
+    )
   })
 
   test('E4 — intro matches character for character', async ({ page }) => {
@@ -72,7 +81,10 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
       expected.replace(/\s+/g, ' ').trim(),
     )
     await expect(intro.locator('.strong.brand')).toHaveText(name)
-    await expect(intro.getByRole('link', { name: link })).toHaveAttribute('href', '/')
+    await expect(intro.getByRole('link', { name: link })).toHaveAttribute(
+      'href',
+      `${INTERNATIONAL_ORIGIN}/`,
+    )
   })
 
   test('E4 — the Czech diacritics render in the self-hosted face, not a fallback', async ({
@@ -119,7 +131,7 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
     const links = footer.getByRole('link')
     await expect(links).toHaveCount(1)
     await expect(links.first()).toHaveText(CZECHIA_CONTENT.footer.back)
-    await expect(links.first()).toHaveAttribute('href', '/')
+    await expect(links.first()).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/`)
   })
 })
 
@@ -134,11 +146,15 @@ test.describe('E2 — the Czech toggle (FR-015, US3)', () => {
   })
 })
 
-test.describe('SC-010 — navigation between the pages', () => {
-  test('the homepage region row lands on /czechia', async ({ page }) => {
-    await page.goto('/')
+test.describe('SC-010 — navigation between the pages (on the real domains, served locally)', () => {
+  test.beforeEach(async ({ page, baseURL }) => {
+    await serveDomainsLocally(page, baseURL!)
+  })
+
+  test('the homepage region row lands on the Czech domain', async ({ page }) => {
+    await page.goto(`${INTERNATIONAL_ORIGIN}/`)
     await page.getByRole('link', { name: 'Oduševnělí' }).click()
-    await expect(page).toHaveURL(/\/czechia$/)
+    await expect(page).toHaveURL(`${CZ}/`)
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
   })
 
@@ -150,10 +166,10 @@ test.describe('SC-010 — navigation between the pages', () => {
     test(`"${label}" in the ${scope} on /czechia lands on the homepage regions section`, async ({
       page,
     }) => {
-      await page.goto('/czechia')
+      await page.goto(`${CZ}/`)
       // Scoped: the intro also links "ensouled", to / rather than /#regions.
       await page.locator(scope).getByRole('link', { name: label }).click()
-      await expect(page).toHaveURL(/\/#regions$/)
+      await expect(page).toHaveURL(`${INTERNATIONAL_ORIGIN}/#regions`)
       await expect(page.locator('#regions')).toBeInViewport()
     })
   }

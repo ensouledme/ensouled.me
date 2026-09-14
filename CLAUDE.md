@@ -105,6 +105,23 @@ generated from the list. The code is the URL segment and must be lowercase. The 
 and accessible names live in the region's content record, not in the toggle. The homepage rows and
 the set of routes both derive from `REGIONS`, so a live region always has a page.
 
+**A region's domain is one table entry.** `lib/site.ts` `REGION_ORIGINS` maps a region code to
+its origin (`https://odusevneli.cz`). From that one entry `next.config.ts` derives the host-keyed
+rewrite (`/` on that host serves `/<code>`) and redirect (`/<code>` on `ensouled.me` goes there),
+`lib/regions.ts` gives the region its `origin`, and every link to or from the region becomes
+absolute. Keep that file dependency-free: the config loader resolves one level of TypeScript
+import and fails on the alias inside `lib/regions.ts`. Nothing is keyed on localhost, so `/` and
+`/czechia` both work in dev and E2E without any domain setup.
+
+**The theme crosses domains on the link, never in storage.** `ensouled.me` and `odusevneli.cz`
+share no storage and never can. Every link that leaves an origin is a `CrossSiteLink`
+(`components/cross-site-link.tsx`, the second and last `"use client"` module), which adds
+`?theme=<current>` as the link is followed; the boot script reads it before first paint, stores
+it, and strips it (theme contract C11). Use a plain `<a>` for same-origin links and
+`CrossSiteLink` for the rest — a plain `<a>` to the other site silently drops the visitor's
+theme. The E2E suite serves the real domains from the local server (`tests/e2e/domains.ts`) and
+blocks every other `https://` request; one early test reached the live `www.ensouled.me`.
+
 **The font loads `latin-ext`.** Czech `ě š č ř ž ů` are Latin Extended-A and outside the `latin`
 range; without the second subset they render from the fallback face. Do not drop it.
 

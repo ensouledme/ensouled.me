@@ -1,5 +1,6 @@
 import type { RegionalContent } from '@/lib/regional-content'
 import { CZECHIA_CONTENT } from '@/lib/regions/czechia'
+import { REGION_ORIGINS } from '@/lib/site'
 
 /**
  * The regional communities, in the order the homepage lists them.
@@ -23,6 +24,13 @@ interface RegionBase {
 export interface LiveRegion extends RegionBase {
   readonly status: 'live'
   readonly page: RegionalContent
+  /**
+   * The region's own origin, when it has one — declared in lib/site.ts
+   * REGION_ORIGINS, never here. The page is then served at that origin's root
+   * and every link to the region is absolute; without it the page lives only
+   * at `/${code}` and links stay relative.
+   */
+  readonly origin?: string
 }
 
 export interface SoonRegion extends RegionBase {
@@ -38,8 +46,14 @@ export const REGIONS: readonly Region[] = [
     description: 'Czechia, in Czech',
     status: 'live',
     page: CZECHIA_CONTENT,
+    origin: REGION_ORIGINS['czechia'],
   },
 ]
+
+/** The URL a region is reached at: its own origin's root, or the path here. */
+export function regionHref(region: LiveRegion): string {
+  return region.origin ? `${region.origin}/` : `/${region.code}`
+}
 
 export function liveRegions(): readonly LiveRegion[] {
   return REGIONS.filter((region): region is LiveRegion => region.status === 'live')
