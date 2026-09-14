@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { DEFAULT_THEME, type Theme, writeStoredTheme } from '@/lib/theme'
+import { DEFAULT_THEME, type Theme, readDocumentTheme, writeStoredTheme } from '@/lib/theme'
 import styles from './theme-toggle.module.css'
 
 /**
@@ -19,10 +19,6 @@ import styles from './theme-toggle.module.css'
  * attribute the boot script just set — and React re-reads the real value
  * immediately after hydrating.
  */
-
-function readTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'paper' ? 'paper' : DEFAULT_THEME
-}
 
 function subscribe(onStoreChange: () => void): () => void {
   const observer = new MutationObserver(onStoreChange)
@@ -78,7 +74,7 @@ interface ThemeToggleProps {
  * decision, made in a Server Component around this one.
  */
 export function ThemeToggle({ labels = DEFAULT_LABELS, names = DEFAULT_NAMES }: ThemeToggleProps) {
-  const theme = useSyncExternalStore(subscribe, readTheme, serverSnapshot)
+  const theme = useSyncExternalStore(subscribe, readDocumentTheme, serverSnapshot)
   const next: Theme = theme === 'paper' ? 'night' : 'paper'
 
   // Switching themes must move nothing (C9, 002 FR-023). The two labels can

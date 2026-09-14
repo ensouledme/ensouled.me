@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { COPYRIGHT, MEMBERS } from '../../lib/content'
 import { CZECHIA_CONTENT } from '../../lib/regions/czechia'
+import { INTERNATIONAL_ORIGIN, REGION_ORIGINS } from '../../lib/site'
 import { PALETTES } from '../../lib/tokens'
 
 /** Runs in the `nojs` Playwright project — JavaScript is disabled. FR-024, SC-006. */
@@ -23,14 +24,18 @@ test('renders all content without JavaScript', async ({ page }) => {
 })
 
 test('every link keeps its destination without JavaScript', async ({ page }) => {
+  // Without scripting the links are bare — no theme parameter — and absolute.
   await expect(page.locator('header').getByRole('link', { name: 'oduševnělí' })).toHaveAttribute(
     'href',
-    '/czechia',
+    `${REGION_ORIGINS['czechia']}/`,
   )
   await expect(
     page.locator('header').getByRole('link', { name: CZECHIA_CONTENT.header.international }),
-  ).toHaveAttribute('href', '/#regions')
-  await expect(page.locator('footer').getByRole('link')).toHaveAttribute('href', '/')
+  ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/#regions`)
+  await expect(page.locator('footer').getByRole('link')).toHaveAttribute(
+    'href',
+    `${INTERNATIONAL_ORIGIN}/`,
+  )
   for (const link of MEMBERS[0]!.links) {
     await expect(page.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)
   }

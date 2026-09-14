@@ -3,9 +3,11 @@
 **Feature**: `001-homepage-two-themes` | **Date**: 2026-08-23
 
 > Amended 2026-09-14 by feature 002 — C5 corrected, C6 localised. Every clause now applies to two
-> pages, `/` and `/cs`, each with its own root layout; see
+> pages, `/` and `/czechia`, each with its own root layout; see
 > [002 contracts/theme-contract-amendment.md](../../002-regions-czech-page/contracts/theme-contract-amendment.md)
-> for the change record.
+> for the change record. Amended again the same day by feature 003 — C11 added: the two pages now
+> live on two origins, and the choice travels between them on the link; see
+> [003 spec.md](../../003-czech-domain/spec.md).
 
 This is the contract every future ensouled page must honour. It is deliberately written as a
 cross-page contract rather than a homepage detail: the storage key is shared, so a second page that
@@ -176,6 +178,25 @@ exactly one file, and any drift from the design source fails CI.
 
 ---
 
+## C11 — Carrying the choice across origins
+
+The international site (`ensouled.me`) and a region with its own domain (`odusevneli.cz`) share
+no storage, so C1 alone cannot make a choice on one the first frame on the other. The link does:
+
+| Requirement | Detail |
+|-------------|--------|
+| Carrier | The query parameter `theme`, value exactly `paper` or `night` (`lib/theme.ts` `THEME_QUERY_PARAM`) |
+| Sender | Every link that leaves the origin is a `CrossSiteLink`, which writes `?theme=<current>` into `href` on pointer down, focus, and click, reading the C3 attribute. The static `href` is bare, so without scripting the link still works and the destination falls back to C1. |
+| Receiver | The C4 boot script, before anything else it does: a valid parameter wins over storage, is written to storage (a throw is swallowed, C1 still applies for the view), and is removed from the URL with `history.replaceState`, keeping other parameters and the fragment. |
+| Validation | The `(paper\|night)` alternation is the whole rule. Anything else is ignored and storage decides, exactly as C2. |
+| Placement | Before the fragment: `https://ensouled.me/?theme=paper#regions` |
+| Scope | Only links the site renders. A visitor arriving any other way gets that origin's C1 value or night. |
+
+The boot script therefore has two inputs and one precedence: URL parameter, then storage, then
+night. `tests/unit/theme-init.test.ts` runs it over both.
+
+---
+
 ## Verification map
 
 | Contract | Verified by |
@@ -189,3 +210,4 @@ exactly one file, and any drift from the design source fails CI.
 | C9 | `tests/e2e/theme-layout-stability.spec.ts`, Lighthouse CLS budget |
 | C10 | `tests/unit/design-sync.test.ts`, `tests/unit/contrast.test.ts` |
 | Cross-page | `tests/e2e/theme-cross-page.spec.ts` — a choice on either page is the first frame on the other, ×20 each way |
+| C11 | `tests/unit/theme-init.test.ts` (parameter cases), `tests/unit/theme.test.ts` (`hrefWithTheme`), `tests/component/cross-site-link.test.tsx`, `tests/e2e/theme-cross-origin.spec.ts` on the real origins served locally |

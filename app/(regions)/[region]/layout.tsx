@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DocumentShell } from '@/components/document-shell'
-import { type LiveRegion, getRegion, liveRegions } from '@/lib/regions'
+import { type LiveRegion, getRegion, liveRegions, regionHref } from '@/lib/regions'
 
 /**
  * Root layout for every regional page — the second of two (the other is
@@ -38,8 +38,14 @@ export async function resolveRegion(params: RegionParams): Promise<LiveRegion> {
 }
 
 export async function generateMetadata({ params }: { params: RegionParams }): Promise<Metadata> {
-  const { page } = await resolveRegion(params)
-  return { title: page.title, description: page.description }
+  const region = await resolveRegion(params)
+  return {
+    title: region.page.title,
+    description: region.page.description,
+    // The page's one address. It is also served on the international host,
+    // so without this the two would compete as duplicates.
+    alternates: { canonical: regionHref(region) },
+  }
 }
 
 export default async function RegionalLayout({ children, params }: LayoutProps<'/[region]'>) {

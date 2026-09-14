@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { runInNewContext } from 'node:vm'
 import { describe, expect, it } from 'vitest'
+import { THEME_QUERY_PARAM } from '@/lib/theme'
 import { THEME_INIT_SCRIPT, THEME_INIT_SCRIPT_SHA256 } from '@/lib/theme-init'
 import { resolveTheme } from '@/lib/theme-schema'
 
@@ -12,8 +13,26 @@ import { resolveTheme } from '@/lib/theme-schema'
  * form. This suite is what keeps that duplication honest.
  */
 
-/** Evaluates the real inline script against a fake document + storage. */
-function runBootScript(stored: string | null | (() => never)): string | null {
+interface BootEnv {
+  /** `location.search`, e.g. `?theme=paper`. */
+  readonly search?: string
+  readonly pathname?: string
+  readonly hash?: string
+  /** Make `localStorage.setItem` throw, as a full or blocked store would. */
+  readonly writeThrows?: boolean
+}
+
+interface BootResult {
+  /** The `data-theme` attribute the script left on <html>, or null. */
+  readonly attr: string | null
+  /** What the script wrote to storage, if anything. */
+  readonly written: string | null
+  /** The URL the script replaced the history entry with, if it did. */
+  readonly replacedUrl: string | null
+}
+
+/** Evaluates the real inline script against a fake document, storage, location, and history. */
+function runBoot(stored: string | null | (() => never), env: BootEnv = {}): BootResult {
   const documentElement = {
     _attr: null as string | null,
     setAttribute(_name: string, value: string) {
@@ -23,6 +42,8 @@ function runBootScript(stored: string | null | (() => never)): string | null {
       this._attr = null
     },
   }
+  let written: string | null = null
+  let replacedUrl: string | null = null
   const fakeWindow = {
     document: { documentElement },
     localStorage: {
@@ -30,18 +51,34 @@ function runBootScript(stored: string | null | (() => never)): string | null {
         if (typeof stored === 'function') stored()
         return stored as string | null
       },
+      setItem(_key: string, value: string) {
+        if (env.writeThrows) throw new DOMException('QuotaExceededError')
+        written = value
+      },
+    },
+    location: { search: env.search ?? '', pathname: env.pathname ?? '/', hash: env.hash ?? '' },
+    history: {
+      replaceState(_state: unknown, _title: string, url: string) {
+        replacedUrl = url
+      },
     },
   }
-  // node:vm rather than `new Function`: a real sandbox, and it keeps the
-  // script running against exactly the globals a browser would give it.
   runInNewContext(THEME_INIT_SCRIPT, {
     window: fakeWindow,
     document: fakeWindow.document,
     localStorage: fakeWindow.localStorage,
+    location: fakeWindow.location,
+    history: fakeWindow.history,
     DOMException,
   })
-  return documentElement._attr
+  return { attr: documentElement._attr, written, replacedUrl }
 }
+
+/** The C2 view: only the resulting attribute. */
+function runBootScript(stored: string | null | (() => never)): string | null {
+  return runBoot(stored).attr
+}
+
 
 const TABLE: ReadonlyArray<readonly [string | null, 'night' | 'paper']> = [
   ['paper', 'paper'],
@@ -75,6 +112,50 @@ describe('C2 — the boot script agrees with resolveTheme', () => {
         throw new DOMException('SecurityError')
       }),
     ).not.toThrow()
+  })
+})
+
+describe('C11 — a theme carried on the URL is applied, persisted, and stripped', () => {
+  it('?theme=paper with nothing stored → paper, stored, and the URL cleaned', () => {
+    const r = runBoot(null, { search: '?theme=paper', pathname: '/', hash: '' })
+    expect(r.attr).toBe('paper')
+    expect(r.written).toBe('paper')
+    expect(r.replacedUrl).toBe('/')
+  })
+
+  it('?theme=night overrides a stored paper — the visitor chose night on the other site', () => {
+    const r = runBoot('paper', { search: '?theme=night' })
+    expect(r.attr).toBeNull()
+    expect(r.written).toBe('night')
+    expect(r.replacedUrl).toBe('/')
+  })
+
+  it('keeps the hash and any other query parameters', () => {
+    expect(runBoot(null, { search: '?theme=paper', hash: '#regions' }).replacedUrl).toBe('/#regions')
+    expect(runBoot(null, { search: '?a=1&theme=paper', pathname: '/czechia' }).replacedUrl).toBe(
+      '/czechia?a=1',
+    )
+    expect(runBoot(null, { search: '?theme=paper&a=1' }).replacedUrl).toBe('/?a=1')
+  })
+
+  it('an invalid or absent parameter falls back to storage and touches nothing', () => {
+    for (const search of ['', '?theme=dark', '?theme=Paper', '?theme=', '?themes=paper', '?x=theme=paper']) {
+      const r = runBoot('paper', { search })
+      expect(r.attr, search).toBe('paper')
+      expect(r.written, search).toBeNull()
+      expect(r.replacedUrl, search).toBeNull()
+    }
+    expect(runBoot(null, { search: '?theme=dark' }).attr).toBeNull()
+  })
+
+  it('still applies the carried theme when storage cannot be written (VR-4)', () => {
+    const r = runBoot(null, { search: '?theme=paper', writeThrows: true })
+    expect(r.attr).toBe('paper')
+    expect(r.replacedUrl).toBe('/')
+  })
+
+  it('names the parameter the link helper uses', () => {
+    expect(THEME_INIT_SCRIPT).toContain(THEME_QUERY_PARAM)
   })
 })
 

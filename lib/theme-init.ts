@@ -16,10 +16,24 @@ import { createHash } from 'node:crypto'
  *
  * Night is the bare default (C3): paper sets the attribute, night leaves it
  * absent, so a failure here degrades to the correct palette.
+ *
+ * Since feature 003 it also honours `?theme=paper|night` on the URL — how a
+ * choice travels between ensouled.me and odusevneli.cz, which share no
+ * storage (C11). A valid parameter beats storage, is written to storage, and
+ * is removed from the URL so a reload does not re-apply it. The same
+ * `(paper|night)` alternation is the whole validation: anything else is
+ * ignored and storage decides, as before.
  */
 export const THEME_INIT_SCRIPT =
   'try{' +
-  "var t=localStorage.getItem('ensouled-theme');" +
+  // C11: a theme carried on the URL by a cross-origin link wins over storage,
+  // is persisted (failure tolerated), and is stripped from the address bar.
+  'var m=/[?&]theme=(paper|night)(?=&|$)/.exec(location.search),t;' +
+  'if(m){t=m[1];' +
+  "try{localStorage.setItem('ensouled-theme',t)}catch(e){}" +
+  "history.replaceState(null,'',location.pathname+" +
+  "location.search.replace(/[?&]theme=(paper|night)(?=&|$)/,'').replace(/^&/,'?')+location.hash)}" +
+  "else t=localStorage.getItem('ensouled-theme');" +
   "if(t==='paper')document.documentElement.setAttribute('data-theme','paper')" +
   '}catch(e){}'
 

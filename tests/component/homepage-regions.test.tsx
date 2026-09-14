@@ -62,7 +62,11 @@ describe('Regions (D4a)', () => {
   it('the Czech row: linked name, muted description, live status', () => {
     const { container } = render(<Regions />)
     const row = container.querySelector('[data-region-row]') as HTMLElement
-    expect(within(row).getByRole('link', { name: 'Oduševnělí' })).toHaveAttribute('href', '/czechia')
+    // The Czech region has its own origin, so the row links there.
+    expect(within(row).getByRole('link', { name: 'Oduševnělí' })).toHaveAttribute(
+      'href',
+      'https://odusevneli.cz/',
+    )
     expect(row.querySelector('[data-region-description]')?.textContent).toBe(' — Czechia, in Czech')
     expect(row.querySelector('[data-region-status="live"]')?.textContent).toBe('live')
   })

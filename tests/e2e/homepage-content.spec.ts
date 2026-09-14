@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS_NOTE, REGIONS_INVITE } from '../../lib/content'
-import { REGIONS } from '../../lib/regions'
+import { REGIONS, regionHref } from '../../lib/regions'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -74,7 +74,7 @@ test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
       if (region.status === 'live') {
         await expect(row.getByRole('link', { name: region.name })).toHaveAttribute(
           'href',
-          `/${region.code}`,
+          regionHref(region),
         )
       } else {
         await expect(row.locator('a')).toHaveCount(0)

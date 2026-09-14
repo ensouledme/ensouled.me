@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { RegionalContent } from '@/lib/regional-content'
 import { REGIONS, getRegion, liveRegions } from '@/lib/regions'
 import { CZECHIA_CONTENT } from '@/lib/regions/czechia'
+import { INTERNATIONAL_ORIGIN, REGION_ORIGINS } from '@/lib/site'
 
 /**
  * data-model.md §1 (RI-1..RI-3) and §2 (RC-1, RC-2, RC-4); spec FR-017,
@@ -41,6 +42,26 @@ describe('REGIONS — data-model §1', () => {
         expect('page' in region).toBe(false)
       }
     }
+  })
+
+  it('RI-6 — a live region with its own domain declares an https origin with no path', () => {
+    for (const region of liveRegions()) {
+      if (region.origin !== undefined) {
+        expect(region.origin).toMatch(/^https:\/\/[a-z0-9.-]+$/)
+      }
+    }
+    expect(getRegion('czechia')?.origin).toBe('https://odusevneli.cz')
+  })
+
+  it('RI-7 — every origin in lib/site.ts belongs to a live region, and vice versa', () => {
+    const live = new Map(liveRegions().map((r) => [r.code, r.origin]))
+    for (const [code, origin] of Object.entries(REGION_ORIGINS)) {
+      expect(live.get(code), `REGION_ORIGINS.${code} names no live region`).toBe(origin)
+    }
+    for (const [code, origin] of live) {
+      if (origin !== undefined) expect(REGION_ORIGINS[code]).toBe(origin)
+    }
+    expect(INTERNATIONAL_ORIGIN).toMatch(/^https:\/\/[a-z0-9.-]+$/)
   })
 
   it('RI-3 — every live region declares a primary language subtag', () => {
