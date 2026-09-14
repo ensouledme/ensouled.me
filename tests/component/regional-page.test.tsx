@@ -1,0 +1,151 @@
+import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { RegionalPage } from '@/components/regional/regional-page'
+import { COPYRIGHT, MEMBERS } from '@/lib/content'
+import type { RegionalContent } from '@/lib/regional-content'
+import { CS_CONTENT } from '@/lib/regions/cs'
+
+/** contracts/regional-page.md E1–E6, rendered from the Czech content record. */
+
+describe('RegionalPage — Czech (E1–E6)', () => {
+  it('E2 — header: the regional name links to the page itself, without underline', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const header = screen.getByRole('banner')
+    const name = within(header).getByRole('link', { name: CS_CONTENT.header.name })
+    expect(name).toHaveAttribute('href', '/cs')
+    expect(name.className).toMatch(/headerName/)
+  })
+
+  it('E2 — header: "international" links to the homepage regions section, then the toggle', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const header = screen.getByRole('banner')
+    expect(
+      within(header).getByRole('link', { name: CS_CONTENT.header.international }),
+    ).toHaveAttribute('href', '/#regions')
+    expect(within(header).getByRole('button')).toBeInTheDocument()
+  })
+
+  it('E3 — breadcrumb reads "/ regions / česko" with "regions" a link', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const crumb = document.querySelector('[data-breadcrumb]')
+    expect(crumb?.textContent?.replace(/\s+/g, ' ').trim()).toBe('/ regions / česko')
+    expect(within(crumb as HTMLElement).getByRole('link', { name: 'regions' })).toHaveAttribute(
+      'href',
+      '/#regions',
+    )
+  })
+
+  it('E4 — intro concatenates to the design sentence, with emphasis and the brand link', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const intro = document.querySelector('[data-regional-intro]')
+    const { name, beforeLink, link, afterLink } = CS_CONTENT.intro
+    expect(intro?.textContent).toBe(`${name}${beforeLink}${link}${afterLink}`)
+    expect(intro?.querySelector('.strong.brand')?.textContent).toBe(name)
+    expect(within(intro as HTMLElement).getByRole('link', { name: link })).toHaveAttribute(
+      'href',
+      '/',
+    )
+  })
+
+  it('E5 — join: heading, emphasised lead, rest, and the shared member list', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    expect(screen.getByRole('heading', { name: CS_CONTENT.join.label })).toBeInTheDocument()
+    const join = document.querySelector('#join')
+    expect(join?.querySelector('p .strong')?.textContent).toBe(CS_CONTENT.join.lead)
+    expect(join?.querySelector('p')?.textContent).toBe(
+      `${CS_CONTENT.join.lead}${CS_CONTENT.join.rest}`,
+    )
+    expect(join?.querySelectorAll('[data-member]')).toHaveLength(MEMBERS.length)
+    for (const member of MEMBERS) {
+      for (const l of member.links) {
+        expect(screen.getByRole('link', { name: l.label })).toHaveAttribute('href', l.href)
+      }
+    }
+  })
+
+  it('E6 — footer: copyright and one link back to the homepage', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const footer = screen.getByRole('contentinfo')
+    expect(footer).toHaveTextContent(COPYRIGHT)
+    const links = within(footer).getAllByRole('link')
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveTextContent(CS_CONTENT.footer.back)
+    expect(links[0]).toHaveAttribute('href', '/')
+  })
+
+  it('E1 — no projects section, no images or icons', () => {
+    const { container } = render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    expect(container.querySelector('#projects')).toBeNull()
+    expect(container.querySelectorAll('img, svg, picture')).toHaveLength(0)
+  })
+
+  it('E1 — regions render in source order', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const regions = Array.from(document.querySelectorAll('[data-region]')).map((el) =>
+      el.getAttribute('data-region'),
+    )
+    expect(regions).toEqual([
+      'regional-header',
+      'regional-intro',
+      'regional-join',
+      'regional-footer',
+    ])
+  })
+})
+
+/**
+ * US4 — the template is a template. A second record, with every string
+ * distinct from the Czech one, lands in the same places. The member list is
+ * shared, not per region.
+ */
+const XX_CONTENT: RegionalContent = {
+  lang: 'xx',
+  title: 'xx title',
+  description: 'xx description',
+  header: { name: 'xx-name', international: 'xx-international' },
+  breadcrumb: { regions: 'xx-regions', place: 'xx-place' },
+  intro: { name: 'Xx', beforeLink: ' before ', link: 'xx-link', afterLink: ' after.' },
+  join: { label: '/ xx-join', lead: 'Xx lead.', rest: ' Xx rest.' },
+  footer: { back: '← xx-back' },
+  toggle: {
+    labels: { paper: 'xx-paper', night: 'xx-night' },
+    names: { paper: 'xx-paper-name', night: 'xx-night-name' },
+  },
+}
+
+describe('RegionalPage — a second region is data only (US4)', () => {
+  it('renders every field of another record in the same structure', () => {
+    render(<RegionalPage content={XX_CONTENT} code="xx" />)
+    const header = screen.getByRole('banner')
+    expect(within(header).getByRole('link', { name: 'xx-name' })).toHaveAttribute('href', '/xx')
+    expect(within(header).getByRole('link', { name: 'xx-international' })).toHaveAttribute(
+      'href',
+      '/#regions',
+    )
+    expect(document.querySelector('[data-breadcrumb]')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      '/ xx-regions / xx-place',
+    )
+    expect(document.querySelector('[data-regional-intro]')?.textContent).toBe(
+      'Xx before xx-link after.',
+    )
+    expect(screen.getByRole('heading', { name: '/ xx-join' })).toBeInTheDocument()
+    expect(document.querySelector('#join p')?.textContent).toBe('Xx lead. Xx rest.')
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByRole('link', { name: '← xx-back' })).toHaveAttribute('href', '/')
+    expect(document.querySelectorAll('[data-member]')).toHaveLength(MEMBERS.length)
+  })
+
+  it('passes the toggle its localised label and accessible name', () => {
+    render(<RegionalPage content={XX_CONTENT} code="xx" />)
+    const button = screen.getByRole('button', { name: 'xx-paper-name' })
+    expect(button).toHaveTextContent('[ xx-paper ]')
+  })
+})
+
+describe('RegionalPage — Czech toggle (US3)', () => {
+  it('reads [ papír ] with accessible name "papír" while night is active', () => {
+    render(<RegionalPage content={CS_CONTENT} code="cs" />)
+    const button = screen.getByRole('button', { name: 'papír' })
+    expect(button).toHaveTextContent('[ papír ]')
+  })
+})

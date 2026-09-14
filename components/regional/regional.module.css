@@ -1,0 +1,78 @@
+/*
+ * Regional page template — contracts/regional-page.md E2–E8. Mirrors the
+ * project-subpage layout in design/README.md §Screens 2: header with an 80px
+ * gap below, prose at line-height 1.9, hairline-topped join and footer, all in
+ * the shared .column. No colours, sizes, or radii outside the design.
+ */
+
+/* E2 — header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 80px;
+  font-size: 12px;
+}
+
+/* The one link on the site that is not underlined (E2). */
+.headerName {
+  color: var(--strong);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.headerLinks {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+/* Header, breadcrumb, and footer links are muted, per the design file. */
+.mutedLink {
+  color: var(--muted);
+}
+
+/* E3 + E4 — breadcrumb and intro share one region with the 64px section gap. */
+.intro {
+  margin-bottom: 64px;
+}
+
+.breadcrumb {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.introText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* E5 — join */
+.join {
+  border-top: 1px solid var(--rule);
+  padding-top: 40px;
+  margin-bottom: 96px;
+}
+
+.joinBody {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* E6 — footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}

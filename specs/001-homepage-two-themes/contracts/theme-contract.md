@@ -2,6 +2,11 @@
 
 **Feature**: `001-homepage-two-themes` | **Date**: 2026-08-23
 
+> Amended 2026-09-14 by feature 002 — C5 corrected, C6 localised. Every clause now applies to two
+> pages, `/` and `/cs`, each with its own root layout; see
+> [002 contracts/theme-contract-amendment.md](../../002-regions-czech-page/contracts/theme-contract-amendment.md)
+> for the change record.
+
 This is the contract every future ensouled page must honour. It is deliberately written as a
 cross-page contract rather than a homepage detail: the storage key is shared, so a second page that
 resolves it differently would produce a visible inconsistency the moment a visitor navigates.
@@ -85,36 +90,44 @@ The script MUST be small enough to inline without meaningfully delaying parse �
 
 ## C5 — CSP
 
-Because C4 requires an inline script, the Content-Security-Policy MUST admit it by **hash**:
+**Corrected 2026-09-14.** `script-src` is `'self' 'unsafe-inline'`; every other directive is
+strict. The original text of this section required a hash of the boot script. That was superseded
+on 2026-08-23 (tasks T050): Next.js emits its own content-dependent inline scripts on every page,
+a hash cannot be expressed as static config, and per the CSP specification a hash *disables*
+`'unsafe-inline'`, which would re-block them and silently stop hydration. A nonce would force
+dynamic rendering. See `next.config.ts`, CLAUDE.md, and research R3 as amended.
 
-```text
-script-src 'self' 'sha256-<base64 digest of the exact inline script text>'
-```
+The justification rests on no route rendering user input. Feature 002 added a second route that
+renders none, so it holds. The first route that does must move to a nonce-based policy.
 
-- The digest MUST be derived programmatically from the same constant the page emits, never
-  transcribed by hand.
-- A nonce MUST NOT be used: nonces require per-request generation, which forces dynamic rendering
-  and breaks the static-render requirement (research R3).
-- The `<noscript>` style block of C7 needs the equivalent `style-src` hash.
-- `tests/unit/theme-init.test.ts` MUST assert the shipped hash matches the shipped script. A
-  mismatch breaks theming in production only — never locally — so it must fail in CI instead.
+`tests/unit/theme-init.test.ts` still asserts the shipped SHA-256 matches the shipped script — the
+constant is kept so a future nonce-or-hash policy has it — but no test expects the hash in the
+header; `tests/e2e/csp.spec.ts` asserts the header shape that actually ships, on every page.
 
 ---
 
 ## C6 — Toggle control
 
+**Amended 2026-09-14** for localised labels and names.
+
 | Requirement | Detail |
 |-------------|--------|
 | Element | A real `<button>` — not a div, link, or checkbox |
-| Label (night active) | `[ paper ]` |
-| Label (paper active) | `[ night ]` |
-| Semantics | The label names the theme it switches **to** |
-| Accessible name | Must convey the action, not just the bracketed text |
+| Label | `[ ${labels[next]} ]`, where `next` is the theme activating the button switches **to**. Default labels: `paper` / `night`. A regional page supplies its own from `RegionalContent.toggle.labels` — Czech: `papír` / `noc`. |
+| Accessible name | `names[next]`. **Default (homepage)**: an action phrase — `switch to the paper theme` / `switch to the night theme`. **Regional pages**: the localised theme name itself, matching the visible label — Czech: `papír` / `noc` (002 clarification 2). |
+| Semantics | The label names the theme it switches to |
 | Keyboard | Focusable in document order; activates on Enter and Space; visible focus ring |
 | On activate | Set C3 attribute, write C1 storage (failures swallowed), update own label |
-| Placement | First interactive element on the page, right-aligned |
+| Placement | Homepage: first interactive element, right-aligned on its own row. Regional pages: inside the header, after the "international" link — the third focusable element. |
+| Width | Reserved at the wider of the two labels (in `ch`, the face being monospace) with the text right-aligned, so a label change moves nothing (C9). A no-op where both labels are the same length. |
 
-Activation MUST NOT navigate, submit, or change the URL.
+Activation MUST NOT navigate, submit, or change the URL. `labels` and `names` are plain string
+pairs passed as props; the client component holds no locale table.
+
+Rationale for the regional exception: the copy owner chose the bare theme name so that the
+accessible name and the visible text agree exactly (WCAG 2.5.3 label-in-name is satisfied
+trivially). The homepage keeps its action phrase because existing tests and the original contract
+were written against it and there is no reason to churn it.
 
 ---
 
@@ -157,8 +170,8 @@ accessibility tree.
 
 `lib/tokens.ts` defines what ships. `design/` states intent but is read-only input, regenerated
 wholesale by the exporter, so it cannot be edited to record a decision.
-`tests/unit/design-sync.test.ts` asserts the two agree and that the handoff's own values meet
-WCAG AA; `styles/tokens.css` is generated from `lib/tokens.ts`. A palette change therefore lands in
+`tests/unit/design-sync.test.ts` asserts `design/site-tokens.css` and the code agree and that the
+handoff's own values meet WCAG AA; `styles/tokens.css` is generated from `lib/tokens.ts`. A palette change therefore lands in
 exactly one file, and any drift from the design source fails CI.
 
 ---
@@ -169,9 +182,10 @@ exactly one file, and any drift from the design source fails CI.
 |----------|-------------|
 | C1, C2 | `tests/unit/theme.test.ts`, `tests/unit/theme-init.test.ts` |
 | C3, C4 | `tests/e2e/pre-paint.spec.ts` |
-| C5 | `tests/unit/theme-init.test.ts` (hash equality) + `tests/e2e/csp.spec.ts` |
-| C6 | `tests/component/theme-toggle.test.tsx`, `tests/e2e/a11y.spec.ts` |
+| C5 | `tests/e2e/csp.spec.ts` on every page in `tests/e2e/pages.ts` (header present, strict directives, no `'unsafe-eval'`, no violations, theming works); `tests/unit/theme-init.test.ts` keeps the hash constant honest |
+| C6 | `tests/component/theme-toggle.test.tsx` (default names convey the action; custom labels/names render as passed), `tests/e2e/theme-switch.spec.ts` and `tests/e2e/a11y.spec.ts` on every page with per-page name matchers |
 | C7 | `tests/e2e/theme-nojs.spec.ts` (JS-disabled context) |
 | C8 | `tests/e2e/theme-switch.spec.ts` (reduced-motion emulation) |
 | C9 | `tests/e2e/theme-layout-stability.spec.ts`, Lighthouse CLS budget |
 | C10 | `tests/unit/design-sync.test.ts`, `tests/unit/contrast.test.ts` |
+| Cross-page | `tests/e2e/theme-cross-page.spec.ts` — a choice on either page is the first frame on the other, ×20 each way |

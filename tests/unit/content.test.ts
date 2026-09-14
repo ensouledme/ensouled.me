@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS_NOTE } from '@/lib/content'
+import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS_NOTE, REGIONS_INVITE } from '@/lib/content'
 
 /**
  * FR-003 / CI-1..CI-4 — the copy is frozen and verbatim from design/README.md.
@@ -23,6 +23,14 @@ describe('CI-1 — every string appears verbatim in the design source', () => {
   it('the join copy is present', () => {
     expect(designReadme).toContain(JOIN.lead)
     expect(designReadme).toContain(JOIN.rest.trim())
+  })
+
+  it('the regions label and invitation are present (feature 002, D4a)', () => {
+    expect(designReadme).toContain(LABELS.regions)
+    expect(designReadme).toContain(
+      `${REGIONS_INVITE.before}${REGIONS_INVITE.link}${REGIONS_INVITE.after}`,
+    )
+    expect(REGIONS_INVITE.href).toBe('mailto:vlad@kahoun.info')
   })
 
   it('every member name, link label and destination is in the design source', () => {
@@ -47,7 +55,11 @@ describe('voice rules (Constitution Principle V.3)', () => {
     COPYRIGHT,
     ...MEMBERS.flatMap((m) => [m.name, ...m.links.map((l) => l.label)]),
     LABELS.projects,
+    LABELS.regions,
     LABELS.join,
+    REGIONS_INVITE.before,
+    REGIONS_INVITE.link,
+    REGIONS_INVITE.after,
   ].join(' ')
 
   it('the brand name is always lowercase', () => {

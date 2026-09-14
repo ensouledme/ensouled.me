@@ -9,6 +9,7 @@
     "prebuild": "node scripts/generate-tokens.mjs",
     "build": "next build",
     "start": "next start",
+    "pretypecheck": "next typegen",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test:unit": "vitest run --project=unit",
@@ -45,5 +46,5 @@
     "typescript-eslint": "^8.67.0",
     "vitest": "4.1.11"
   },
-  "//eslint": "PINNED to 9.x on purpose. eslint-config-next 16.3.2 bundles an eslint-plugin-react that calls context.getFilename(), removed in ESLint 10 \u2014 linting crashes with 'contextOrFilename.getFilename is not a function' despite the peer range claiming >=9.0.0. Revisit when eslint-config-next ships an ESLint 10 compatible react plugin."
+  "//eslint": "PINNED to 9.x on purpose. eslint-config-next 16.3.2 bundles an eslint-plugin-react that calls context.getFilename(), removed in ESLint 10 — linting crashes with 'contextOrFilename.getFilename is not a function' despite the peer range claiming >=9.0.0. Revisit when eslint-config-next ships an ESLint 10 compatible react plugin."
 }

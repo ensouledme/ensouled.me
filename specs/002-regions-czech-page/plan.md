@@ -107,7 +107,7 @@ app/
 │   └── error.tsx                        # MOVED from app/error.tsx
 └── (regions)/
     └── [region]/
-        ├── layout.tsx                   # NEW — root layout: region() → content → DocumentShell lang={content.lang};
+        ├── layout.tsx                   # NEW — root layout: typed params → content → DocumentShell lang={content.lang};
         │                                #       generateStaticParams (live regions), dynamicParams = false, generateMetadata
         ├── page.tsx                     # NEW — <RegionalPage content={…} />
         └── error.tsx                    # NEW — same copy as (home)/error.tsx

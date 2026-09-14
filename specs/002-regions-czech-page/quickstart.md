@@ -67,6 +67,12 @@ section with a two-entry list and gets two rows, the second without a link when 
 
 Covers FR-001–FR-006, SC-005.
 
+**SC-005 dry run, 2026-09-14**: a throwaway second region (`code: 'xx'`, live, placeholder
+content) was added on top of the finished feature. `npm run build` listed `/xx` as a static route
+alongside `/cs`, `/xx` rendered with `lang="xx"`, and the homepage rendered two rows. The only
+files touched were `lib/regions.ts` (+2 lines) and the new `lib/regions/xx.ts`. Both were then
+removed.
+
 ### V3 — Theme across pages (US3)
 
 ```bash
@@ -176,6 +182,17 @@ route addition is within a few bytes of the homepage's — both far under 100KB.
 
 Covers SC-008, Principle VI.
 
+**Measured 2026-09-14** (production build, gzip):
+
+| Route | Adds | Budget |
+|-------|------|--------|
+| `/` | 43.5KB | 100KB |
+| `/cs` | 43.5KB | 100KB |
+| shared bundle | 126.6KB | 170KB |
+
+Lighthouse, median of three runs per route: Performance 100, Accessibility 100, CLS 0 on both;
+LCP 595ms on `/` and 585ms on `/cs`.
+
 ### V11 — Visual comparison (manual)
 
 1. `npm run build && npm start`; set the browser viewport to 924×540.
@@ -190,6 +207,25 @@ Covers SC-008, Principle VI.
 4. Both pages, both themes: no element moves when the theme switches.
 
 Covers FR-021, FR-025.
+
+**Performed 2026-09-14.** Two findings:
+
+1. **The content column was 632px, not 680px** — a feature 001 defect surfaced by this check. The
+   global `box-sizing: border-box` reset made the column's `max-width: 680px` include its 24px
+   side padding; the design file uses content-box, so its text runs the full 680px. Every wrap
+   point on both pages was off against the screenshots. Fixed in `styles/global.css` by giving
+   `.column` `box-sizing: content-box`, so the numbers read exactly as the design states them.
+2. **Headless Chromium on Linux rounds glyph advances to whole pixels** (10px per character at
+   17px where JetBrains Mono's true advance is 10.2px). On one borderline line — the homepage
+   intro's first — that lets "humanity." fit where the design wraps it. Launching Chromium with
+   `--font-render-hinting=none` restores fractional advances, and with it both pages match the
+   design screenshots line for line: identical wrap points on every intro line, the header,
+   breadcrumb, hairline, and join label within a pixel or two. This is a rendering-environment
+   difference, not a CSS one.
+
+One deliberate deviation: in paper theme the design screenshot shows "international" shifted
+right because `[ noc ]` is narrower than `[ papír ]`. The shipped page holds it in place — the
+toggle reserves the wider label's width (contract C9, FR-023 as amended in the theme contract).
 
 ---
 
@@ -213,4 +249,5 @@ Expected, and **not** test failures:
 | Homepage screenshots | Still 924×540 and still end inside the four-row projects list, which stays held back. They show neither the coming-soon line nor the regions section. Authoritative for the toggle, intro, and projects label only. |
 | `design/README.md` still lists four projects | Expected; the projects section stays "coming soon" per CLAUDE.md. Not restored here. |
 | `design/design-system/SKILL.md` quick reference | Re-worded again by this export; still advisory, still not the source of truth. |
-| `experimental.globalNotFound` | Experimental flag carrying the branded 404. Re-check V8 after any Next.js upgrade. |
+| `experimental.globalNotFound` | Experimental flag carrying the branded 404. Re-check V8 after any Next.js upgrade. Verified 2026-09-14: `/xx`, `/a/b`, `/CS` all return 404 with the branded page through the shared shell. `next start` logs `Error: Internal: NoFallbackError` for each — Next's internal note that `dynamicParams = false` rejected the segment; the response is correct. |
+| `next/root-params` | Not used. With route groups Next's type generator never recognises `/[region]` as a root layout, so the getter is untyped and fails the zero-warning lint gate. The regional layout reads the typed `params` prop instead (research R1 and R9 stand corrected on this point). |

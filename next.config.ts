@@ -44,6 +44,15 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // The site has two root layouts — app/(home) and app/(regions)/[region] —
+    // so there is no single layout to compose a 404 from, and a top-level
+    // app/not-found.tsx without a top-level layout aborts the build. This is
+    // the documented mechanism for that case: the 404 is app/global-not-found.tsx,
+    // which renders its own DocumentShell. Experimental — re-check the 404 after
+    // any Next.js upgrade (specs/002-regions-czech-page/research.md R2).
+    globalNotFound: true,
+  },
   headers() {
     return Promise.resolve([
       {

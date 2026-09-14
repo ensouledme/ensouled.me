@@ -62,7 +62,19 @@ export const MEMBERS: readonly Member[] = [
   },
 ] as const
 
+/**
+ * The invitation under the regions list — design/README.md §Screens 1.4.
+ * Split at the link so the pieces concatenate back to the sentence exactly.
+ */
+export const REGIONS_INVITE = {
+  before: 'Want to start ensouled in your country or language? Write to ',
+  link: 'Vlad',
+  after: '.',
+  href: 'mailto:vlad@kahoun.info',
+} as const
+
 export const LABELS = {
   projects: '/ projects',
+  regions: '/ regions',
   join: '/ join',
 } as const

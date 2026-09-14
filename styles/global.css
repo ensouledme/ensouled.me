@@ -29,8 +29,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* D7 — the content column. */
+/* D7 — the content column. The design's 680px is the *content* width, with
+   the 24px side padding outside it (its reference file uses the default
+   content-box). Under the border-box reset above the same numbers gave a
+   632px column and moved every wrap point against the screenshots — noticed
+   2026-09-14 while verifying the regional page. */
 .column {
+  box-sizing: content-box;
   max-width: 680px;
   margin: 0 auto;
   padding: 48px 24px 64px;

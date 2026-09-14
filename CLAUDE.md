@@ -52,20 +52,22 @@ so a re-export replaces every file and silently reverts anything written there. 
 happened: an export removed a token block added downstream and restored a stale palette in
 `design-system/SKILL.md`. Corrections go to the exporter; repo-side notes go here.
 
-**When a new handoff lands**, run the tests first — `tests/unit/design-sync.test.ts` parses the
-token table in `design/README.md` and asserts it matches `lib/tokens.ts`, and that the handoff's own
+**When a new handoff lands**, run the tests first — `tests/unit/design-sync.test.ts` parses
+`design/site-tokens.css` and asserts it matches `lib/tokens.ts`, and that the handoff's own
 values meet WCAG AA. If it fails, the export changed something. Decide which side is right, then
 update `lib/tokens.ts` to match; never edit `design/`, and never weaken the test. Then diff the rest
 of `design/` by hand for copy and layout changes the tests cannot see.
 
 **`design-system/SKILL.md`'s quick reference is not reliable.** It has shipped `#FAF7F1`/`#1A1714`
-and the wrong type stack while `colors_and_type.css` beside it said `#FFFFD8`/`#16161A`. Trust the
-CSS and the token table in `design/README.md`.
+and the wrong type stack while `colors_and_type.css` beside it said `#FFFFD8`/`#16161A`. Trust
+`design/site-tokens.css` and `colors_and_type.css`.
 
 **Copy is frozen, except the projects section.** Every visible string comes verbatim from
-`design/README.md` and lives in `lib/content.ts`. The lowercase brand name, em dashes, and straight
-apostrophes are intentional. `tests/unit/content.test.ts` checks the strings against the design
-source and enforces the voice rules.
+`design/README.md` and lives in `lib/content.ts` (homepage) or `lib/regions/<code>.ts` (regional
+pages). The lowercase brand name, em dashes, and straight
+apostrophes are intentional. `tests/unit/content.test.ts` and `tests/unit/regions.test.ts` check the strings against the
+design source and enforce the voice rules. A regional page's title, description, and toggle
+accessible names are the only authored strings; they are listed in the content file's comment.
 
 The one exception is the projects section. `design/README.md` D4 lists four projects with
 `live`/`soon` statuses; since 2026-08-25 the page renders `PROJECTS_NOTE` — "Projects are coming
@@ -73,8 +75,37 @@ soon." — instead, because naming projects with no subpage behind them promises
 (spec FR-004). A re-export will keep asserting the list: that is expected, not a regression, and
 the correction belongs with the exporter. Do not restore the rows from a handoff diff without
 asking. Restoring them deliberately means re-adding the entity in `data-model.md`, the row layout
-in `contracts/homepage-content.md` D4, and the `.row`/`.live`/`.soon` rules removed from
-`components/homepage/homepage.module.css`.
+in `contracts/homepage-content.md` D4, and the row markup. The `.row`/`.live`/`.soon` rules are
+back in `components/homepage/homepage.module.css` since 2026-09-14, serving the regions section.
+
+**Two root layouts share one shell.** `app/(home)/layout.tsx` renders `/` and
+`app/(regions)/[region]/layout.tsx` renders every regional page; both exist because a regional page
+declares its own language on `<html>`, which only a root layout renders. Both render
+`components/document-shell.tsx`, which owns the font, the boot script, and the `<noscript>` rule.
+Never write `<html>` anywhere else. Navigating between the two groups is a full page load by
+design — the boot script runs on every arrival — so cross-shell links are plain `<a>`, not
+`next/link`. Read the segment from the typed `params` prop, not `next/root-params`: with route
+groups the type generator never recognises `/[region]` as a root layout and the getter is untyped.
+
+**The 404 is `app/global-not-found.tsx`.** It sits behind `experimental.globalNotFound` in
+`next.config.ts`. With no top-level layout, a top-level `app/not-found.tsx` aborts the build, and
+omitting it ships Next's unstyled default. The flag is experimental: after any Next.js upgrade,
+build and request `/xx` by hand and confirm the branded page comes back with a 404 status.
+
+**Regions are data.** To add a region, append an entry to `REGIONS` in `lib/regions.ts` and add
+`lib/regions/<code>.ts` with its `RegionalContent`. A `live` region must carry `page` — the type
+enforces it — and a `soon` region cannot. Never add a folder under `app/(regions)/`; the route is
+generated from the list. The code is the URL segment and must be lowercase. The toggle's labels
+and accessible names live in the region's content record, not in the toggle. The homepage rows and
+the set of routes both derive from `REGIONS`, so a live region always has a page.
+
+**The font loads `latin-ext`.** Czech `ě š č ř ž ů` are Latin Extended-A and outside the `latin`
+range; without the second subset they render from the fallback face. Do not drop it.
+
+**`design-sync` reads `design/site-tokens.css`.** The 2026-09-14 handoff moved the palette out of
+the README table into that file. The test parses its two `[data-theme]` blocks and also asserts
+the README still names the file, so a future move fails on the README check rather than silently
+parsing nothing.
 
 **Do not set a global `line-height`.** The design applies `1.9` to the intro and join paragraphs
 only. Setting it on `body` inflates the project-row pitch from 35px to 44px and breaks the reference
@@ -96,7 +127,9 @@ Tests are written before implementation and must fail first (Principle III, non-
   `lib/theme-schema.ts` require 100% coverage as validators; 80% overall.
 - `tests/component/` — queried by accessible role and name, never test-id.
 - `tests/e2e/` — three Playwright projects: default, `nojs` (JavaScript disabled), and
-  `reduced-motion`.
+  `reduced-motion`. The cross-cutting specs (theme, a11y, CSP, responsive, no-JS) iterate
+  `tests/e2e/pages.ts`; a new page is an entry there. Set `E2E_PORT` if something else holds 3100 —
+  `reuseExistingServer` would otherwise attach to it.
 
 CSP, static rendering, and performance only behave correctly in a production build. Validating any
 of them against `npm run dev` will mislead you.

@@ -76,4 +76,35 @@ describe('ThemeToggle — C6', () => {
     render(<ThemeToggle />)
     expect(screen.getByRole('button')).toHaveAttribute('type', 'button')
   })
+
+  it('renders only the button — the placement wrapper belongs to the page', () => {
+    const { container } = render(<ThemeToggle />)
+    expect(container.children).toHaveLength(1)
+    expect(container.firstElementChild?.tagName).toBe('BUTTON')
+  })
+})
+
+describe('ThemeToggle — localised labels and names (C6 as amended, feature 002)', () => {
+  const cs = {
+    labels: { paper: 'papír', night: 'noc' },
+    names: { paper: 'papír', night: 'noc' },
+  }
+
+  it('shows the localised label for the theme it switches to', () => {
+    render(<ThemeToggle labels={cs.labels} names={cs.names} />)
+    expect(screen.getByRole('button')).toHaveTextContent('[ papír ]')
+  })
+
+  it('uses the localised accessible name as given', () => {
+    render(<ThemeToggle labels={cs.labels} names={cs.names} />)
+    expect(screen.getByRole('button', { name: 'papír' })).toBeInTheDocument()
+  })
+
+  it('flips both the label and the name on activation', async () => {
+    const user = userEvent.setup()
+    render(<ThemeToggle labels={cs.labels} names={cs.names} />)
+    await user.click(screen.getByRole('button'))
+    expect(screen.getByRole('button')).toHaveTextContent('[ noc ]')
+    expect(screen.getByRole('button', { name: 'noc' })).toBeInTheDocument()
+  })
 })

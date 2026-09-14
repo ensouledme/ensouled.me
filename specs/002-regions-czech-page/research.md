@@ -41,6 +41,14 @@ the pre-paint guarantee (theme contract C4) holds across pages by construction r
 React keeping an attribute alive. Cross-shell links are plain `<a>` elements for that reason;
 `next/link` would prefetch a route tree it cannot reuse.
 
+**As built (2026-09-14)**: the layout reads the segment from the typed `params` prop
+(`LayoutProps<'/[region]'>`), not from `next/root-params`. With route groups, Next's type
+generator strips the groups, resolves the home layout to `/`, and treats `/` as an ancestor of
+every other layout — so `/[region]` is never recognised as a root layout and the `region()` getter
+is emitted untyped, which fails the zero-warning lint gate. The runtime getter works; only its
+type is missing. `params` is typed from `routes.d.ts`, which handles groups correctly, and both
+consumers (layout and page) receive it directly, so nothing needed the getter's convenience.
+
 **Alternatives considered**:
 - *`lang="cs"` on a wrapper inside the shared English shell* — rejected by clarification 1.
 - *`app/[lang]/` root layout with a rewrite from `/` to `/en`* — keeps one layout but makes the
@@ -207,9 +215,10 @@ list carries the per-page name matcher.
 **Decision**: Add `next typegen` as a `pretypecheck` script so `npm run typecheck` works on a
 clean checkout.
 
-**Rationale**: The `region` getter's type is generated into `.next/types` during `next dev`,
-`next build`, or `next typegen`. `tsc --noEmit` alone, on a fresh clone, would fail to resolve the
-import. The tsconfig already includes `.next/types/**/*.ts`.
+**Rationale**: The route types (`LayoutProps`, `PageProps`, `routes.d.ts`) are generated into
+`.next/types` during `next dev`, `next build`, or `next typegen`. `tsc --noEmit` alone, on a fresh
+clone, would fail to resolve them. The tsconfig already includes `.next/types/**/*.ts`. (Originally
+written for the `next/root-params` getter; see R1 "as built" — the need is the same for `params`.)
 
 ---
 

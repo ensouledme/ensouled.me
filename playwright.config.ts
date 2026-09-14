@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 3100
+// Overridable so a stray server on the default port (another project's test
+// host, say) cannot be silently reused by `reuseExistingServer` below.
+const PORT = Number(process.env.E2E_PORT ?? 3100)
 const baseURL = `http://127.0.0.1:${PORT}`
 
 export default defineConfig({
