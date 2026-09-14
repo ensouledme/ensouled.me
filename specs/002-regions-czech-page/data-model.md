@@ -72,7 +72,7 @@ here is shared with another region; the member list is deliberately *not* a fiel
 | `title` | `string` | `<title>` | `oduševnělí` *(authored, approved)* |
 | `description` | `string` | `<meta name="description">` | `česká část otevřené komunity ensouled, která přispívá k nové éře lidství.` *(authored, approved)* |
 | `header.name` | `string` | Header, left, links to `/${code}` | `oduševnělí` |
-| `header.international` | `string` | Header, right, links to `/#regions` | `international` |
+| `header.international` | `string` | Header, right, links to `/#regions` | `ensouled` *(departs from the handoff's `international` — spec FR-010, 2026-09-14)* |
 | `breadcrumb.regions` | `string` | Breadcrumb link to `/#regions` | `regions` |
 | `breadcrumb.place` | `string` | Breadcrumb trailing text | `česko` |
 | `intro.name` | `string` | Emphasised, weight 500 | `Oduševnělí` |
@@ -115,7 +115,9 @@ checks.
 
 - **RC-1**: Every string field except `title`, `description`, `toggle.names.*` appears verbatim in
   `design/README.md` (FR-017, FR-029). The three exceptions are authored and were approved on
-  2026-09-14.
+  2026-09-14. `header.international` is `ensouled`, a deliberate departure from the handoff's
+  `international` (FR-010); the word itself is in the README, so the check passes, and the
+  departure is recorded in the content file and CLAUDE.md rather than exempted.
 - **RC-2**: The concatenation of all fields contains no `Ensouled`/`ENSOULED`, no `!`, no emoji,
   and no marketing word (FR-030, Principle V.4).
 - **RC-3**: `intro.link` is the lowercase brand name `ensouled`; `footer.back` and

@@ -27,7 +27,9 @@ test('every link keeps its destination without JavaScript', async ({ page }) => 
     'href',
     '/cs',
   )
-  await expect(page.getByRole('link', { name: 'international' })).toHaveAttribute('href', '/#regions')
+  await expect(
+    page.locator('header').getByRole('link', { name: CS_CONTENT.header.international }),
+  ).toHaveAttribute('href', '/#regions')
   await expect(page.locator('footer').getByRole('link')).toHaveAttribute('href', '/')
   for (const link of MEMBERS[0]!.links) {
     await expect(page.getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)

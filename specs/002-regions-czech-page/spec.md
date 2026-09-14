@@ -235,8 +235,11 @@ identical structure to the Czech page, with only data changes in the diff.
 - **FR-009**: The page MUST present four regions in this order: header, breadcrumb and intro, join,
   footer. It MUST NOT contain a projects section.
 - **FR-010**: The header MUST show, at the left, the lowercase name "oduševnělí" visually
-  emphasised, not underlined, linking to the page itself; and, at the right, the link
-  "international" leading to the homepage's regions section, followed by the theme toggle.
+  emphasised, not underlined, linking to the page itself; and, at the right, the link to the
+  homepage's regions section, followed by the theme toggle. **Amended 2026-09-14**: that link
+  reads "ensouled", not the handoff's "international" — the brand name says where the link goes.
+  This is a deliberate departure from the frozen copy (see FR-017 and Assumptions); the
+  correction belongs with the exporter.
 - **FR-011**: The breadcrumb MUST read `/ regions / česko`, with "regions" a link to the
   homepage's regions section and "česko" plain text.
 - **FR-012**: The intro paragraph MUST match `design/README.md` §Screens 3 verbatim, with
@@ -258,8 +261,9 @@ identical structure to the Czech page, with only data changes in the diff.
   `design/README.md` — see Assumptions.
 - **FR-017**: All visible copy on the page MUST match `design/README.md` §Screens 3 verbatim and
   MUST be frozen and machine-checked against the design source in the same way as the homepage's
-  copy (spec 001 FR-003). The words "ensouled", "international", "regions", and the copyright line
-  are the same in both languages by design and are not translated.
+  copy (spec 001 FR-003). The words "ensouled", "regions", and the copyright line are the same in
+  both languages by design and are not translated. **Exception, 2026-09-14**: the header link to
+  the homepage reads "ensouled" where the handoff says "international" (FR-010).
 
 #### Regional page template
 
@@ -383,8 +387,13 @@ identical structure to the Czech page, with only data changes in the diff.
   komunity ensouled, která přispívá k nové éře lidství." — lifted from the intro's opening clause,
   matching how spec 001 FR-028 derived the homepage description; accessible toggle name
   "papír" / "noc". All three were approved by the copy owner on 2026-09-14 (see Clarifications).
-- **Brand words stay in English on the Czech page.** "ensouled", "international", "regions" in the
-  breadcrumb, and "© 2026 ensouled" appear untranslated in the design. They are proper nouns and
+- **The header link home reads "ensouled" (2026-09-14).** The handoff labels it "international".
+  After implementation the label was changed to the brand name: it says where the link goes, and
+  it is the same word on every regional page in every language. This is a content decision taken
+  after the handoff, not an error in it; `design/` is not edited and a re-export will keep saying
+  "international".
+- **Brand words stay in English on the Czech page.** "ensouled", "regions" in the breadcrumb, and
+  "© 2026 ensouled" appear untranslated in the design. They are proper nouns and
   navigation labels shared across the site and are not marked as a different language within the
   page.
 - **The header name links to the page itself.** The design has "oduševnělí" link to the regional

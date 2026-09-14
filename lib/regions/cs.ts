@@ -14,7 +14,12 @@ export const CS_CONTENT: RegionalContent = {
   description: 'česká část otevřené komunity ensouled, která přispívá k nové éře lidství.',
   header: {
     name: 'oduševnělí',
-    international: 'international',
+    // The handoff labels this link "international". It reads "ensouled"
+    // since 2026-09-14 — the brand name says where the link goes better than
+    // a category word does. A departure from the frozen copy, like the
+    // projects note; the correction belongs with the exporter, and a
+    // re-export will keep saying "international". See CLAUDE.md.
+    international: 'ensouled',
   },
   breadcrumb: {
     regions: 'regions',
