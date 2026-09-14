@@ -31,7 +31,7 @@ test('every link keeps its destination without JavaScript', async ({ page }) => 
   )
   await expect(
     page.locator('header').getByRole('link', { name: CZECHIA_CONTENT.header.international }),
-  ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/#regions`)
+  ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/`)
   await expect(page.locator('footer').getByRole('link')).toHaveAttribute(
     'href',
     `${INTERNATIONAL_ORIGIN}/`,

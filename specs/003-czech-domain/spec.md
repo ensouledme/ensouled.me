@@ -15,8 +15,8 @@ one file. Contracts amended in place: theme contract C11 (new) and regional-page
   page on `ensouled.me/czechia` redirects there permanently, and the page declares that URL as
   canonical.
 - Every link between the two sites is absolute: the homepage's region row goes to
-  `https://odusevneli.cz/`; the Czech page's header, breadcrumb, intro, and footer links go to
-  `https://ensouled.me/` or `https://ensouled.me/#regions`.
+  `https://odusevneli.cz/`; the Czech page's header, intro, and footer links go to
+  `https://ensouled.me/`, and the breadcrumb's "regions" to `https://ensouled.me/#regions`.
 - A theme chosen on either site is the first frame painted on the other when the visitor
   follows a link between them. The choice is also remembered on the site they arrive at.
 

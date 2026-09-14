@@ -20,12 +20,12 @@ describe('RegionalPage — Czech (E1–E6)', () => {
     expect(name.className).toMatch(/headerName/)
   })
 
-  it('E2 — header: "international" links to the homepage regions section, then the toggle', () => {
+  it('E2 — header: "ensouled" links to the homepage top, then the toggle', () => {
     render(<RegionalPage region={CZECHIA} />)
     const header = screen.getByRole('banner')
     expect(
       within(header).getByRole('link', { name: CZECHIA_CONTENT.header.international }),
-    ).toHaveAttribute('href', 'https://ensouled.me/#regions')
+    ).toHaveAttribute('href', 'https://ensouled.me/')
     expect(within(header).getByRole('button')).toBeInTheDocument()
   })
 
@@ -132,7 +132,7 @@ describe('RegionalPage — a second region is data only (US4)', () => {
     expect(within(header).getByRole('link', { name: 'xx-name' })).toHaveAttribute('href', '/xx')
     expect(within(header).getByRole('link', { name: 'xx-international' })).toHaveAttribute(
       'href',
-      'https://ensouled.me/#regions',
+      'https://ensouled.me/',
     )
     expect(document.querySelector('[data-breadcrumb]')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       '/ xx-regions / xx-place',

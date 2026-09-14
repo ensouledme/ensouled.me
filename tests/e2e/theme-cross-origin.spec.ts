@@ -92,7 +92,7 @@ test.describe('across origins, on the real domains', () => {
     // Choose night on the Czech site and go back to the international one.
     await page.getByRole('button', { name: 'noc' }).click()
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull()
-    await page.locator('header').getByRole('link', { name: 'ensouled' }).click()
+    await page.locator('[data-breadcrumb]').getByRole('link', { name: 'regions' }).click()
     await expect(page).toHaveURL(`${INTERNATIONAL_ORIGIN}/#regions`)
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull()
     for (const s of await samplesOf(page)) expect(s, 'a paper frame on return').toBe(NIGHT_BG)

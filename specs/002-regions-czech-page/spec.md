@@ -238,8 +238,10 @@ identical structure to the Czech page, with only data changes in the diff.
   footer. It MUST NOT contain a projects section.
 - **FR-010**: The header MUST show, at the left, the lowercase name "oduševnělí" visually
   emphasised, not underlined, linking to the page itself; and, at the right, the link to the
-  homepage's regions section, followed by the theme toggle. **Amended 2026-09-14**: that link
-  reads "ensouled", not the handoff's "international" — the brand name says where the link goes.
+  homepage, followed by the theme toggle. **Amended 2026-09-14**: that link reads "ensouled", not
+  the handoff's "international" — the brand name says where the link goes — and it goes to the
+  homepage top, like the footer, not to the regions section; the breadcrumb's "regions" (FR-011)
+  keeps that target.
   This is a deliberate departure from the frozen copy (see FR-017 and Assumptions); the
   correction belongs with the exporter.
 - **FR-011**: The breadcrumb MUST read `/ regions / česko`, with "regions" a link to the

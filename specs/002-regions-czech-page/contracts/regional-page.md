@@ -49,7 +49,7 @@ flex-wrap: wrap; margin-bottom: 80px; font-size: 12px`.
 | Position | Element | Text | Style | Target |
 |----------|---------|------|-------|--------|
 | Start | `<a>` | `oduševnělí` | `strong` colour, weight 500, **no underline** (the one link exempt from D8) | The page's own address: its origin root when it has one (`https://odusevneli.cz/`), else `/{code}` — feature 003 |
-| End, first | `CrossSiteLink` | `ensouled` — the handoff says `international`; amended 2026-09-14, spec FR-010 | `muted` colour, underlined per D8 | `https://ensouled.me/#regions`, carrying the theme (C11) — feature 003 |
+| End, first | `CrossSiteLink` | `ensouled` — the handoff says `international`; amended 2026-09-14, spec FR-010 | `muted` colour, underlined per D8 | `https://ensouled.me/` — the homepage top, like the footer; the handoff's `#regions` target is kept by the breadcrumb only (amended 2026-09-14). Carries the theme (C11). |
 | End, second | the theme toggle `<button>` | `[ papír ]` / `[ noc ]` | per theme-contract C6 as amended | — |
 
 The end group is `display: flex; gap: 20px; align-items: baseline`.
