@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; background: #0E0E12; }
+    a { color: #7a8dff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+  </style>
+</helmet>
+<div lang="cs" style="min-height: 100vh; background: {{ bg }}; color: {{ body }}; font-family: 'JetBrains Mono', monospace; transition: background 220ms cubic-bezier(0.2,0.7,0.2,1), color 220ms cubic-bezier(0.2,0.7,0.2,1);">
+  <div style="max-width: 680px; margin: 0 auto; padding: 48px 24px 64px;">
+
+    <div data-screen-label="header" style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 80px; font-size: 12px; flex-wrap: wrap;">
+      <a href="Oduševnělí.dc.html" style="color: {{ strong }}; font-weight: 500; text-decoration: none;">oduševnělí</a>
+      <span style="display: flex; gap: 20px; align-items: baseline;">
+        <a href="Ensouled Site.dc.html#regions" style="color: {{ muted }};">international</a>
+        <button onClick="{{ toggleTheme }}" style="background: none; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{ muted }}; padding: 0;" style-hover="text-decoration: underline;">{{ themeLabel }}</button>
+      </span>
+    </div>
+
+    <div data-screen-label="intro" style="margin-bottom: 64px;">
+      <div style="font-size: 12px; color: {{ muted }}; margin-bottom: 20px;">/ <a href="Ensouled Site.dc.html#regions" style="color: {{ muted }};">regions</a> / česko</div>
+      <p style="font-size: 17px; line-height: 1.9; margin: 0;">
+        <span style="color: {{ strong }}; font-weight: 500;">Oduševnělí</span> jsou česká část otevřené komunity <a href="Ensouled Site.dc.html" style="color: {{ link }};">ensouled</a>, která přispívá k nové éře lidství. Dnešní svět staví někdo jiný a na náš názor se neptá. Stavíme takový, který se ptá — svět podle vašich představ, aby dával smysl lidem, kteří v něm žijí. Krok za krokem, otevřeně.
+      </p>
+    </div>
+
+    <div data-screen-label="join" id="join" style="border-top: 1px solid {{ rule }}; padding-top: 40px; margin-bottom: 96px;">
+      <div style="font-size: 12px; color: {{ muted }}; margin-bottom: 20px;">/ zapojte se</div>
+      <p style="font-size: 16px; line-height: 1.9; margin: 0 0 20px;">
+        <span style="color: {{ strong }};">Změna je možná.</span> Nemáme centrálu ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište některému z nás a řekněte, jak by podle vás věci měly vypadat.
+      </p>
+      <div style="display: grid; gap: 8px; font-size: 16px;">
+        <span style="color: {{ strong }};">Vlad</span>
+        <span style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <a href="mailto:vlad@kahoun.info" style="color: {{ link }};">vlad@kahoun.info</a>
+          <a href="https://x.com/vlad_kahoun" style="color: {{ link }};">x</a>
+          <a href="https://www.linkedin.com/in/kahoun/" style="color: {{ link }};">linkedin</a>
+        </span>
+      </div>
+    </div>
+
+    <div data-screen-label="footer" style="border-top: 1px solid {{ rule }}; padding-top: 24px; font-size: 12px; color: {{ muted }}; display: flex; justify-content: space-between; gap: 16px;">
+      <span>© 2026 ensouled</span>
+      <a href="Ensouled Site.dc.html" style="color: {{ muted }};">← zpět na ensouled</a>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: (typeof localStorage !== 'undefined' && localStorage.getItem('ensouled-theme')) || 'night' };
+  renderVals() {
+    const t = this.state.theme;
+    const night = { bg: '#0E0E12', body: '#EDEDD2', strong: '#FFFFD8', muted: '#9a9aa4', rule: '#26262e', link: '#98a8ff', live: '#00C39A' };
+    const paper = { bg: '#FFFFD8', body: '#33332c', strong: '#16161A', muted: '#6f6f5c', rule: '#d9d9b4', link: '#2A4BFF', live: '#00785d' };
+    return {
+      ...(t === 'paper' ? paper : night),
+      themeLabel: t === 'paper' ? '[ noc ]' : '[ papír ]',
+      toggleTheme: () => {
+        const next = t === 'paper' ? 'night' : 'paper';
+        try { localStorage.setItem('ensouled-theme', next); } catch (e) {}
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

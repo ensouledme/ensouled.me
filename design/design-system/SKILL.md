@@ -12,15 +12,15 @@ If the user invokes this skill without any other guidance, ask them what they wa
 
 ## Quick reference
 
+Token values below are informational; `colors_and_type.css` is the single source of truth — if they ever disagree, the CSS wins.
+
 - **Brand name** is always lowercase: `ensouled` (never Ensouled, never ENSOULED).
 - **Voice:** plainspoken and honest. Short sentences. No exclamation marks. No emoji.
-- **Type:** Space Grotesk (display) + Fraunces (accent, serif italic for stressed words) + Inter (body) + JetBrains Mono (mono). Tight letter-spacing on display.
-- **The website is text-only** and uses JetBrains Mono exclusively. The other faces are for print, slides, and future non-text surfaces.
-- **Color:** paper `#FFFFD8` (pale lemon) + ink `#16161A` (graphite). Accents: signal blue `#2A4BFF`, coral `#FF5A4E`, pulse `#00C39A`. No pure white, no pure black, no gradients.
-- **Web theme:** the site ships two themes, night (default) and paper, defined by the seven `--theme-*` tokens in `colors_and_type.css`. That block is canonical — it is where a colour change starts.
-- **Spacing:** generous. 64–192px section padding. White space is a design element.
+- **Type:** Space Grotesk (`--font-display`) + Inter (`--font-body`) + Fraunces (`--font-accent`, serif italic for stressed words) + JetBrains Mono (`--font-mono`). Tight letter-spacing on display.
+- **Color:** pale-lemon paper `--paper` #FFFFD8 + graphite ink `--ink` #16161A. Accents: signal blue `--signal` #2A4BFF, coral `--coral` #FF5A4E, pulse mint `--pulse` #00C39A (live/active only). No pure white, no pure black, no gradients. Dark theme: night `#0E0E12` with the lemon as foreground.
+- **Spacing:** generous. 64–192px section padding (`--space-8`…`--space-11`). White space is a design element.
 - **Borders:** hairline rules over cards and shadows. 0–4px corner radii.
-- **Motion:** 220ms base, soft ease, no bounces, no scale, no springs.
-- **Iconography:** symbolic SVG vocabulary (sun, moon, eye, hand, flame) for ornament; Lucide for functional UI icons.
+- **Motion:** 220ms base (`--dur-base`), soft ease (`--ease-out`), no bounces, no scale, no springs.
+- **Iconography:** symbolic SVG vocabulary (sun, moon, eye, hand, flame + grid, scaffold, node, blueprint) for ornament; Lucide for functional UI icons.
 
 Always start by importing `colors_and_type.css` from the system root.
