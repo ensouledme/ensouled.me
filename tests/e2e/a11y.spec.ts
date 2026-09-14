@@ -53,7 +53,9 @@ for (const site of PAGES) {
         const focused = await page.evaluate(() => {
           const el = document.activeElement
           if (!el || el === document.body) return null
-          return `${el.tagName}:${(el.textContent ?? '').trim().slice(0, 24)}`
+          // Text alone is not unique: the Czech page has two links named
+          // "ensouled" (header and intro) with different destinations.
+          return `${el.tagName}:${(el.textContent ?? '').trim().slice(0, 24)}:${el.getAttribute('href') ?? ''}`
         })
         if (focused) reached.add(focused)
       }

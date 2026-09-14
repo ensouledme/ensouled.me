@@ -49,7 +49,7 @@ flex-wrap: wrap; margin-bottom: 80px; font-size: 12px`.
 | Position | Element | Text | Style | Target |
 |----------|---------|------|-------|--------|
 | Start | `<a>` | `oduševnělí` | `strong` colour, weight 500, **no underline** (the one link exempt from D8) | `/{code}` — the page itself |
-| End, first | `<a>` | `international` | `muted` colour, underlined per D8 | `/#regions` |
+| End, first | `<a>` | `ensouled` — the handoff says `international`; amended 2026-09-14, spec FR-010 | `muted` colour, underlined per D8 | `/#regions` |
 | End, second | the theme toggle `<button>` | `[ papír ]` / `[ noc ]` | per theme-contract C6 as amended | — |
 
 The end group is `display: flex; gap: 20px; align-items: baseline`.

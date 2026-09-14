@@ -25,7 +25,11 @@ export interface RegionalContent {
   readonly header: {
     /** The lowercase regional name at the left, linking to the page itself. */
     readonly name: string
-    /** The link back to the homepage's regions section. */
+    /**
+     * The link back to the homepage's regions section. Named for its role —
+     * the design calls it the "international" link — not its label, which
+     * is the brand name.
+     */
     readonly international: string
   }
   readonly breadcrumb: {

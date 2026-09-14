@@ -142,10 +142,17 @@ test.describe('SC-010 — navigation between the pages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
   })
 
-  for (const linkName of ['international', 'regions'] as const) {
-    test(`"${linkName}" on /cs lands on the homepage regions section`, async ({ page }) => {
+  const backLinks = [
+    { label: CS_CONTENT.header.international, scope: 'header' },
+    { label: CS_CONTENT.breadcrumb.regions, scope: '[data-breadcrumb]' },
+  ] as const
+  for (const { label, scope } of backLinks) {
+    test(`"${label}" in the ${scope} on /cs lands on the homepage regions section`, async ({
+      page,
+    }) => {
       await page.goto('/cs')
-      await page.getByRole('link', { name: linkName }).click()
+      // Scoped: the intro also links "ensouled", to / rather than /#regions.
+      await page.locator(scope).getByRole('link', { name: label }).click()
       await expect(page).toHaveURL(/\/#regions$/)
       await expect(page.locator('#regions')).toBeInViewport()
     })
