@@ -18,7 +18,8 @@ import styles from './regional.module.css'
  * on where the page was loaded. Links to the international site are
  * CrossSiteLinks: the two origins share no storage, so the theme rides along
  * (contract C11). The header name links to the page's own address and needs
- * no theme.
+ * no theme. The header's "ensouled" and the footer go to the homepage top;
+ * only the breadcrumb's "regions" goes to the regions section.
  */
 export function RegionalPage({ region }: { region: LiveRegion }) {
   const { header, breadcrumb, intro, join, footer, toggle } = region.page
@@ -32,7 +33,7 @@ export function RegionalPage({ region }: { region: LiveRegion }) {
           {header.name}
         </a>
         <span className={styles.headerLinks}>
-          <CrossSiteLink className={styles.mutedLink} href={regions}>
+          <CrossSiteLink className={styles.mutedLink} href={home}>
             {header.international}
           </CrossSiteLink>
           <ThemeToggle labels={toggle.labels} names={toggle.names} />

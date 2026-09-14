@@ -56,7 +56,7 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
     )
     await expect(
       header.getByRole('link', { name: CZECHIA_CONTENT.header.international }),
-    ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/#regions`)
+    ).toHaveAttribute('href', `${INTERNATIONAL_ORIGIN}/`)
     // The header name is the one link not underlined (contract E2).
     const decoration = await header
       .getByRole('link', { name: CZECHIA_CONTENT.header.name })
@@ -158,19 +158,18 @@ test.describe('SC-010 — navigation between the pages (on the real domains, ser
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
   })
 
-  const backLinks = [
-    { label: CZECHIA_CONTENT.header.international, scope: 'header' },
-    { label: CZECHIA_CONTENT.breadcrumb.regions, scope: '[data-breadcrumb]' },
-  ] as const
-  for (const { label, scope } of backLinks) {
-    test(`"${label}" in the ${scope} on /czechia lands on the homepage regions section`, async ({
-      page,
-    }) => {
-      await page.goto(`${CZ}/`)
-      // Scoped: the intro also links "ensouled", to / rather than /#regions.
-      await page.locator(scope).getByRole('link', { name: label }).click()
-      await expect(page).toHaveURL(`${INTERNATIONAL_ORIGIN}/#regions`)
-      await expect(page.locator('#regions')).toBeInViewport()
-    })
-  }
+  test('"regions" in the breadcrumb lands on the homepage regions section', async ({ page }) => {
+    await page.goto(`${CZ}/`)
+    await page.locator('[data-breadcrumb]').getByRole('link', { name: 'regions' }).click()
+    await expect(page).toHaveURL(`${INTERNATIONAL_ORIGIN}/#regions`)
+    await expect(page.locator('#regions')).toBeInViewport()
+  })
+
+  test('"ensouled" in the header lands on the homepage top, like the footer', async ({ page }) => {
+    await page.goto(`${CZ}/`)
+    // Scoped: the intro also links "ensouled".
+    await page.locator('header').getByRole('link', { name: 'ensouled' }).click()
+    await expect(page).toHaveURL(`${INTERNATIONAL_ORIGIN}/`)
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
 })
