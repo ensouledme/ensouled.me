@@ -1,5 +1,5 @@
 import type { RegionalContent } from '@/lib/regional-content'
-import { CS_CONTENT } from '@/lib/regions/cs'
+import { CZECHIA_CONTENT } from '@/lib/regions/czechia'
 
 /**
  * The regional communities, in the order the homepage lists them.
@@ -33,11 +33,11 @@ export type Region = LiveRegion | SoonRegion
 
 export const REGIONS: readonly Region[] = [
   {
-    code: 'cs',
+    code: 'czechia',
     name: 'Oduševnělí',
     description: 'Czechia, in Czech',
     status: 'live',
-    page: CS_CONTENT,
+    page: CZECHIA_CONTENT,
   },
 ]
 

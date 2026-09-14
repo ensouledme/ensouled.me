@@ -17,7 +17,7 @@ region cannot exist without page content and a coming-soon region cannot carry a
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `code` | `string` | The URL segment: `/${code}`. Lowercase ASCII letters and hyphens only; unique across the list. The Czech region's code is `cs`, the language it is written in. |
+| `code` | `string` | The URL segment: `/${code}`. Lowercase ASCII letters and hyphens only; unique across the list. Named for the place, not the language: the Czech region's code is `czechia` (amended 2026-09-14; was `cs`). |
 | `name` | `string` | Rendered as the row's leading text. Follows the design's capitalisation (`Oduševnělí`). |
 | `description` | `string` | Rendered after an em dash in `muted`. |
 | `status` | `'live' \| 'soon'` | Discriminant. |
@@ -40,7 +40,7 @@ export function getRegion(code: string): Extract<Region, { status: 'live' }> | u
 
 | # | code | name | description | status | page |
 |---|------|------|-------------|--------|------|
-| 1 | `cs` | Oduševnělí | Czechia, in Czech | live | `lib/regions/cs.ts` |
+| 1 | `czechia` | Oduševnělí | Czechia, in Czech | live | `lib/regions/czechia.ts` |
 
 Order in the list is render order on the homepage (FR-002).
 
@@ -50,9 +50,9 @@ Order in the list is render order on the homepage (FR-002).
 - **RI-2**: A region with `status: 'live'` has a `page`; a region with `status: 'soon'` has none.
   Enforced by the type; re-asserted at runtime in `tests/unit/regions.test.ts` so a cast cannot
   sneak past.
-- **RI-3**: `page.lang` is a BCP 47 primary language subtag (`/^[a-z]{2,3}$/`). For `cs` it is
-  `cs`. (The code and the language coincide today; RI-3 does not require that they always do —
-  see spec Assumptions on the route scheme.)
+- **RI-3**: `page.lang` is a BCP 47 primary language subtag (`/^[a-z]{2,3}$/`). For `czechia` it
+  is `cs`. The code and the language are independent: the code names the place, the language
+  names the tongue (spec Assumptions on the route scheme).
 - **RI-4**: The set of statically generated regional routes equals `liveRegions().map(r => r.code)`,
   and `dynamicParams` is `false`, so no other value of the segment reaches a component. This is
   the feature's only external input and it is validated at the router.

@@ -18,7 +18,7 @@ function hexToRgb(hex: string): string {
   return `rgb(${r}, ${g}, ${b})`
 }
 
-const UNKNOWN_PATHS = ['/xx', '/a/b', '/CS']
+const UNKNOWN_PATHS = ['/xx', '/a/b', '/CZECHIA']
 
 for (const path of UNKNOWN_PATHS) {
   test(`${path} is the branded 404`, async ({ page }) => {

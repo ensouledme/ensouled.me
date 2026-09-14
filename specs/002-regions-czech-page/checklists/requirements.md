@@ -36,7 +36,7 @@
   names the design reference files. These are the design handoff's own artefacts and the
   acceptance references the user specified, not implementation choices, so they are in scope for
   a specification.
-- The route `/cs` (FR-007) is a user-facing address, not an implementation detail; the user
+- The route `/czechia` (FR-007) is a user-facing address, not an implementation detail; the user
   named it in the request and the handoff names it as well.
 - Zero clarification markers: the three judgement calls (route, held-back projects list, authored
   Czech metadata strings) each had a defensible default and are recorded under Assumptions with

@@ -5,7 +5,7 @@
       "startServerCommand": "npx next start -p 3101",
       "url": [
         "http://127.0.0.1:3101/",
-        "http://127.0.0.1:3101/cs"
+        "http://127.0.0.1:3101/czechia"
       ],
       "numberOfRuns": 3,
       "settings": {

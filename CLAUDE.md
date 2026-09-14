@@ -71,7 +71,7 @@ accessible names are the only authored strings; they are listed in the content f
 
 There are two exceptions. The regional header's link home reads "ensouled" where
 `design/README.md` §Screens 3 says "international" (`header.international` in
-`lib/regions/cs.ts`, spec 002 FR-010, 2026-09-14): the brand name says where the link goes. A
+`lib/regions/czechia.ts`, spec 002 FR-010, 2026-09-14): the brand name says where the link goes. A
 re-export will keep saying "international"; that is expected, and the correction belongs with the
 exporter. The field keeps its name because it names the link's role, not its label.
 

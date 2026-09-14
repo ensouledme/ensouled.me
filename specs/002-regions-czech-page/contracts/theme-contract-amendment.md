@@ -57,6 +57,6 @@ header; `tests/e2e/csp.spec.ts` asserts the header shape that actually ships, on
 
 | Contract | Verified by |
 |----------|-------------|
-| C5 | `tests/e2e/csp.spec.ts` on `/` and `/cs` (header present, strict directives, no `'unsafe-eval'`, no violations, theming works) |
+| C5 | `tests/e2e/csp.spec.ts` on `/` and `/czechia` (header present, strict directives, no `'unsafe-eval'`, no violations, theming works) |
 | C6 | `tests/component/theme-toggle.test.tsx` (default names convey the action; custom labels/names render as passed), `tests/e2e/theme-switch.spec.ts` and `tests/e2e/a11y.spec.ts` parameterised over both pages with per-page name matchers |
 | C1–C4, C7–C10 | Unchanged files, now parameterised over both pages via `tests/e2e/pages.ts`; plus `tests/e2e/theme-cross-page.spec.ts` for the choice carrying between pages |

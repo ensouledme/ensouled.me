@@ -33,7 +33,7 @@ async function samplesOf(page: import('@playwright/test').Page): Promise<string[
   return page.evaluate(() => (window as unknown as { __samples: string[] }).__samples)
 }
 
-test('paper chosen on / is the first frame on /cs; night chosen on /cs is the first frame on /', async ({
+test('paper chosen on / is the first frame on /czechia; night chosen on /czechia is the first frame on /', async ({
   page,
 }) => {
   await page.addInitScript(SAMPLER)
@@ -46,12 +46,12 @@ test('paper chosen on / is the first frame on /cs; night chosen on /cs is the fi
 
   // Every load of the Czech page paints paper from the earliest observable moment.
   for (let i = 0; i < LOADS; i++) {
-    await page.goto('/cs', { waitUntil: 'domcontentloaded' })
+    await page.goto('/czechia', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
     const samples = await samplesOf(page)
-    expect(samples.length, `/cs load ${i + 1}: expected samples`).toBeGreaterThan(0)
+    expect(samples.length, `/czechia load ${i + 1}: expected samples`).toBeGreaterThan(0)
     for (const s of samples) {
-      expect(s, `/cs load ${i + 1}: a night frame was painted`).not.toBe(NIGHT_BG)
+      expect(s, `/czechia load ${i + 1}: a night frame was painted`).not.toBe(NIGHT_BG)
       expect(s).toBe(PAPER_BG)
     }
   }

@@ -37,7 +37,7 @@ export const PAGES: readonly PageUnderTest[] = [
     labels: { paper: 'paper', night: 'night' },
   },
   {
-    path: '/cs',
+    path: '/czechia',
     lang: 'cs',
     title: 'oduševnělí',
     description: 'česká část otevřené komunity ensouled, která přispívá k nové éře lidství.',

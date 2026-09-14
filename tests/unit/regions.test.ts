@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { RegionalContent } from '@/lib/regional-content'
 import { REGIONS, getRegion, liveRegions } from '@/lib/regions'
-import { CS_CONTENT } from '@/lib/regions/cs'
+import { CZECHIA_CONTENT } from '@/lib/regions/czechia'
 
 /**
  * data-model.md §1 (RI-1..RI-3) and §2 (RC-1, RC-2, RC-4); spec FR-017,
@@ -50,12 +50,12 @@ describe('REGIONS — data-model §1', () => {
   it('the first region is Czechia, live, with the Czech content', () => {
     const first = REGIONS[0]
     expect(first).toMatchObject({
-      code: 'cs',
+      code: 'czechia',
       name: 'Oduševnělí',
       description: 'Czechia, in Czech',
       status: 'live',
     })
-    expect(first?.status === 'live' && first.page).toBe(CS_CONTENT)
+    expect(first?.status === 'live' && first.page).toBe(CZECHIA_CONTENT)
   })
 
   it('liveRegions() returns exactly the live entries, in list order', () => {
@@ -63,21 +63,21 @@ describe('REGIONS — data-model §1', () => {
   })
 
   it('getRegion() is exact and case-sensitive (RI-1)', () => {
-    expect(getRegion('cs')?.page).toBe(CS_CONTENT)
+    expect(getRegion('czechia')?.page).toBe(CZECHIA_CONTENT)
     expect(getRegion('xx')).toBeUndefined()
-    expect(getRegion('CS')).toBeUndefined()
+    expect(getRegion('CZECHIA')).toBeUndefined()
     expect(getRegion('')).toBeUndefined()
   })
 })
 
 describe('Czech content — data-model §2', () => {
   it('RC-3 — lang is cs', () => {
-    expect(CS_CONTENT.lang).toBe('cs')
+    expect(CZECHIA_CONTENT.lang).toBe('cs')
   })
 
   it('RC-4 — toggle labels and names are non-empty', () => {
-    for (const value of Object.values(CS_CONTENT.toggle.labels)) expect(value).not.toBe('')
-    for (const value of Object.values(CS_CONTENT.toggle.names)) expect(value).not.toBe('')
+    for (const value of Object.values(CZECHIA_CONTENT.toggle.labels)) expect(value).not.toBe('')
+    for (const value of Object.values(CZECHIA_CONTENT.toggle.names)) expect(value).not.toBe('')
   })
 })
 

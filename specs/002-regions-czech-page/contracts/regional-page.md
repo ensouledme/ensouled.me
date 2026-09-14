@@ -2,8 +2,8 @@
 
 **Feature**: `002-regions-czech-page` | **Date**: 2026-09-14
 
-The rendered DOM contract for every regional page, instantiated today by `/cs`. Values shown are
-the Czech ones from `lib/regions/cs.ts` (data-model §2), all verbatim from `design/README.md`
+The rendered DOM contract for every regional page, instantiated today by `/czechia`. Values shown are
+the Czech ones from `lib/regions/czechia.ts` (data-model §2), all verbatim from `design/README.md`
 §Screens 3 except the three authored strings marked †. A second region satisfies this contract by
 supplying its own `RegionalContent`; nothing structural changes.
 
@@ -167,7 +167,7 @@ link is outside both subsets and renders from the fallback face, as it does in t
 |---------|-------------|
 | E1 structure, `lang`, no projects section | `tests/e2e/regional-content.spec.ts`, `tests/component/regional-page.test.tsx` |
 | E2 header links, toggle name and labels | `tests/e2e/regional-content.spec.ts`, `tests/e2e/theme-switch.spec.ts` (parameterised), `tests/component/theme-toggle.test.tsx` |
-| E3–E6 copy character for character | `tests/e2e/regional-content.spec.ts` against `lib/regions/cs.ts`; `tests/unit/regions.test.ts` against `design/README.md` |
+| E3–E6 copy character for character | `tests/e2e/regional-content.spec.ts` against `lib/regions/czechia.ts`; `tests/unit/regions.test.ts` against `design/README.md` |
 | E5 member list parity with the homepage | `tests/component/regional-page.test.tsx` (same `MEMBERS`), `tests/e2e/regional-content.spec.ts` |
 | E7 metadata | `tests/e2e/a11y.spec.ts` (parameterised) |
 | E8 responsive, font | `tests/e2e/homepage-responsive.spec.ts` (parameterised), `tests/e2e/regional-content.spec.ts` |
