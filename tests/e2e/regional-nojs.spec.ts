@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { COPYRIGHT, MEMBERS } from '../../lib/content'
-import { CS_CONTENT } from '../../lib/regions/cs'
+import { CZECHIA_CONTENT } from '../../lib/regions/czechia'
 import { PALETTES } from '../../lib/tokens'
 
 /** Runs in the `nojs` Playwright project — JavaScript is disabled. FR-024, SC-006. */
@@ -12,23 +12,23 @@ function hexToRgb(hex: string): string {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/cs')
+  await page.goto('/czechia')
 })
 
 test('renders all content without JavaScript', async ({ page }) => {
   await expect(page.locator('main')).toBeVisible()
-  await expect(page.locator('[data-regional-intro]')).toContainText(CS_CONTENT.intro.name)
-  await expect(page.getByRole('heading', { name: CS_CONTENT.join.label })).toBeVisible()
+  await expect(page.locator('[data-regional-intro]')).toContainText(CZECHIA_CONTENT.intro.name)
+  await expect(page.getByRole('heading', { name: CZECHIA_CONTENT.join.label })).toBeVisible()
   await expect(page.locator('footer')).toContainText(COPYRIGHT)
 })
 
 test('every link keeps its destination without JavaScript', async ({ page }) => {
   await expect(page.locator('header').getByRole('link', { name: 'oduševnělí' })).toHaveAttribute(
     'href',
-    '/cs',
+    '/czechia',
   )
   await expect(
-    page.locator('header').getByRole('link', { name: CS_CONTENT.header.international }),
+    page.locator('header').getByRole('link', { name: CZECHIA_CONTENT.header.international }),
   ).toHaveAttribute('href', '/#regions')
   await expect(page.locator('footer').getByRole('link')).toHaveAttribute('href', '/')
   for (const link of MEMBERS[0]!.links) {

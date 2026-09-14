@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Read design/CHANGELOG.md (entry 2026-09-14) and reconcile the site with design/README.md: 1. Homepage: add the "/ regions" section between "/ projects" and "/ join" exactly per README §Screens 1.4 — same row pattern as projects, content-driven so adding a region is adding data. 2. Add the Czech regional page per README §Screens 3 (route /cs or per our i18n convention), lang="cs", copy verbatim from README, header "oduševnělí" + "international" link, Czech theme-toggle labels [ papír ] / [ noc ], shared theme localStorage key. 3. Structure regional pages as a template (content in the local language, same tokens/layout) — more regions will follow. 4. Do not touch tokens (site-tokens.css unchanged) or existing copy elsewhere. Verify against design/screenshots/homepage-*.png and regional-cs-*.png in both themes."
+**Input**: User description: "Read design/CHANGELOG.md (entry 2026-09-14) and reconcile the site with design/README.md: 1. Homepage: add the "/ regions" section between "/ projects" and "/ join" exactly per README §Screens 1.4 — same row pattern as projects, content-driven so adding a region is adding data. 2. Add the Czech regional page per README §Screens 3 (route /czechia or per our i18n convention), lang="cs", copy verbatim from README, header "oduševnělí" + "international" link, Czech theme-toggle labels [ papír ] / [ noc ], shared theme localStorage key. 3. Structure regional pages as a template (content in the local language, same tokens/layout) — more regions will follow. 4. Do not touch tokens (site-tokens.css unchanged) or existing copy elsewhere. Verify against design/screenshots/homepage-*.png and regional-cs-*.png in both themes."
 
 ## Context
 
@@ -32,6 +32,7 @@ it.
 - Q: Should the Czech page declare Czech as the language of the whole document, or only of the page content below the header? → A: The whole document. The root element declares `cs`, covering title, description, and all content; regional pages get their own page shell.
 - Q: Do you approve the three authored Czech strings — title `oduševnělí`, description "česká část otevřené komunity ensouled, která přispívá k nové éře lidství.", toggle accessible name "přepnout na papír" / "přepnout na noc"? → A: Title and description approved as proposed. The toggle's accessible name is just "papír" / "noc" — the theme name itself, matching the visible label, not an action phrase. This is a deliberate exception to theme contract C6's "convey the action" wording for regional pages.
 - Q: Should the homepage regions list support a "soon" status now, or only "live"? → A: Both now. A "soon" region renders muted with no link; the status is part of the region data from the start.
+- (Post-implementation, 2026-09-14) The region code is `czechia`, not `cs`: routes are named by place, not language. Owner decision; FR-007 and the route assumption amended.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -226,7 +227,8 @@ identical structure to the Czech page, with only data changes in the diff.
 
 #### Czech regional page
 
-- **FR-007**: The site MUST publish the Czech regional page at the path `/cs`.
+- **FR-007**: The site MUST publish the Czech regional page at the path `/czechia`. (Amended
+  2026-09-14; the first implementation used `/cs`. See Assumptions.)
 - **FR-008**: The page MUST declare Czech as the language of the whole document — on the root
   element, so that the title, the description, and every piece of content are covered — so that
   assistive technology, spell-checkers, and translation features treat its text as Czech. Regional
@@ -324,7 +326,7 @@ identical structure to the Czech page, with only data changes in the diff.
 - **Region**: a regional community listed on the homepage. Has a name, a short description, a
   status — "live" or "soon", both supported from the start (Clarifications) — and, when live, the
   route of its page. Regions are ordered as
-  listed. Today there is one: Oduševnělí, Czechia, in Czech, live, at `/cs`.
+  listed. Today there is one: Oduševnělí, Czechia, in Czech, live, at `/czechia`.
 - **Regional page content**: the full set of localised strings a regional page needs (FR-018),
   keyed to its region. Every visible string except the shared member list and the copyright line
   is in the region's language and comes verbatim from the design source.
@@ -363,11 +365,13 @@ identical structure to the Czech page, with only data changes in the diff.
 
 ## Assumptions
 
-- **The route is `/cs`.** The site has no i18n convention yet — it has had one page. The handoff
-  names `/cs` or an equivalent route, and `cs` is the standard two-letter code for Czech, which
-  the handoff itself uses in `regional-cs-*.png`. Regional pages are routed by the language they
-  are written in, not by country. A future region whose language is already taken by another
-  region (say a second German-speaking one) will need the scheme extended; that is out of scope.
+- **The route is `/czechia` (amended 2026-09-14; was `/cs`).** The site has no i18n convention yet
+  — it has had one page. The handoff names `/cs` or an equivalent route. The first
+  implementation used `cs`, the language code; the owner then chose the country name, so a
+  region's code is the place, not the language, and two regions sharing a language never
+  collide. The document language stays `cs` (FR-008); the code and the language are independent
+  fields. The handoff's screenshot names (`regional-cs-*.png`) still say `cs` and are not
+  renamed — `design/` is read-only.
 - **The homepage screenshots do not show the regions section.** Both `homepage-*.png` are 924×540
   and still end partway through the four-row projects list, exactly as the previous export did.
   They provide no reference for the regions section, join, or footer, so the regions section is

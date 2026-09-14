@@ -17,6 +17,11 @@ Where a task changes an existing test, the change must fail against the current 
 data model, the toggle props, the shared member list, the parameterised E2E harness) is done once
 in Phase 2 because every story stands on it.
 
+**Amended after completion — 2026-09-14**: the region code is `czechia`, not `cs`, so the route is
+`/czechia` and the content file is `lib/regions/czechia.ts` exporting `CZECHIA_CONTENT`. The task
+descriptions below are left as they were executed; every `/cs`, `cs.ts`, and `CS_CONTENT` in them
+now reads `czechia`.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on incomplete work)

@@ -41,13 +41,13 @@ Each maps to spec requirements. V1 and V2 are the content; V3 onward assume both
 npm run test:e2e -- regional-content.spec.ts
 ```
 
-**Expected**: `/cs` has `<html lang="cs">`; in order: header (`oduševnělí` → `/cs`,
+**Expected**: `/czechia` has `<html lang="cs">`; in order: header (`oduševnělí` → `/czechia`,
 `international` → `/#regions`, toggle), breadcrumb `/ regions / česko` with `regions` → `/#regions`,
 the intro character for character with `Oduševnělí` emphasised and `ensouled` → `/`, `/ zapojte se`
 with the lead emphasised and the same members as the homepage, and a footer with
 `© 2026 ensouled` and `← zpět na ensouled` → `/`. No `#projects` section. Following `international`
 and `regions` lands on the homepage with `#regions` in the URL; following `Oduševnělí` from the
-homepage lands on `/cs`.
+homepage lands on `/czechia`.
 
 Covers FR-007–FR-014, FR-017, SC-001, SC-002, SC-010.
 
@@ -59,7 +59,7 @@ npm run test:component -- homepage-regions
 ```
 
 **Expected**: content regions in order intro, projects, regions, join, footer. `/ regions` is a
-heading; one row `Oduševnělí — Czechia, in Czech · live` with the name linking to `/cs` and the
+heading; one row `Oduševnělí — Czechia, in Czech · live` with the name linking to `/czechia` and the
 status in the `live` colour; the invitation paragraph with `Vlad` as a `mailto:`. The projects
 section still reads "Projects are coming soon." with no rows. The component test renders the
 section with a two-entry list and gets two rows, the second without a link when its status is
@@ -69,7 +69,7 @@ Covers FR-001–FR-006, SC-005.
 
 **SC-005 dry run, 2026-09-14**: a throwaway second region (`code: 'xx'`, live, placeholder
 content) was added on top of the finished feature. `npm run build` listed `/xx` as a static route
-alongside `/cs`, `/xx` rendered with `lang="xx"`, and the homepage rendered two rows. The only
+alongside `/czechia`, `/xx` rendered with `lang="xx"`, and the homepage rendered two rows. The only
 files touched were `lib/regions.ts` (+2 lines) and the new `lib/regions/xx.ts`. Both were then
 removed.
 
@@ -79,9 +79,9 @@ removed.
 npm run test:e2e -- theme-cross-page.spec.ts pre-paint.spec.ts theme-switch.spec.ts theme-persistence.spec.ts
 ```
 
-**Expected**: with `paper` chosen on `/`, twenty loads of `/cs` sample the root background as
-paper at the earliest observable moment — never night; then with `night` chosen on `/cs`, twenty
-loads of `/` sample night. On `/cs` the toggle reads `[ papír ]` in night and `[ noc ]` in paper,
+**Expected**: with `paper` chosen on `/`, twenty loads of `/czechia` sample the root background as
+paper at the earliest observable moment — never night; then with `night` chosen on `/czechia`, twenty
+loads of `/` sample night. On `/czechia` the toggle reads `[ papír ]` in night and `[ noc ]` in paper,
 its accessible name is `papír` / `noc`, and activating it flips `data-theme` exactly as on the
 homepage. The `reduced-motion` project shows no transition on either page.
 
@@ -94,9 +94,9 @@ npm run test:e2e -- a11y.spec.ts
 npm run test:unit -- contrast
 ```
 
-**Expected**: zero axe violations on `/` and `/cs` in both themes. `/cs` has title `oduševnělí`
+**Expected**: zero axe violations on `/` and `/czechia` in both themes. `/czechia` has title `oduševnělí`
 and the Czech description. Every interactive element on each page is reached in one Tab pass with
-a visible focus ring — on `/cs` the order is header name, `international`, toggle, `regions`,
+a visible focus ring — on `/czechia` the order is header name, `international`, toggle, `regions`,
 `ensouled`, member links, footer link.
 
 Covers FR-026, SC-004, SC-009.
@@ -107,7 +107,7 @@ Covers FR-026, SC-004, SC-009.
 npm run test:e2e -- --project=nojs
 ```
 
-**Expected**: `/cs` renders all content in night; every link works; the toggle is absent from the
+**Expected**: `/czechia` renders all content in night; every link works; the toggle is absent from the
 DOM and the accessibility tree (the header holds two links). Same for `/` as before.
 
 Covers FR-024, SC-006.
@@ -163,7 +163,7 @@ npm run test:e2e -- csp.spec.ts
 curl -sI http://localhost:3000/cs | grep -i content-security-policy
 ```
 
-**Expected**: the same header on `/cs` as on `/` — `script-src 'self' 'unsafe-inline'`, no
+**Expected**: the same header on `/czechia` as on `/` — `script-src 'self' 'unsafe-inline'`, no
 `'unsafe-eval'`, every other directive strict; no CSP violations in the console; theming works.
 
 Covers theme-contract C5 as corrected.
@@ -176,9 +176,9 @@ node scripts/check-bundle-size.mjs
 npm run lighthouse
 ```
 
-**Expected**: the bundle check prints a line per route (`index.html`, `cs.html`) and the `/cs`
+**Expected**: the bundle check prints a line per route (`index.html`, `czechia.html`) and the `/czechia`
 route addition is within a few bytes of the homepage's — both far under 100KB. Lighthouse runs
-`/` and `/cs`: Performance ≥ 90, Accessibility = 100, LCP ≤ 2.5s, CLS 0 on both.
+`/` and `/czechia`: Performance ≥ 90, Accessibility = 100, LCP ≤ 2.5s, CLS 0 on both.
 
 Covers SC-008, Principle VI.
 
@@ -187,16 +187,16 @@ Covers SC-008, Principle VI.
 | Route | Adds | Budget |
 |-------|------|--------|
 | `/` | 43.5KB | 100KB |
-| `/cs` | 43.5KB | 100KB |
+| `/czechia` | 43.5KB | 100KB |
 | shared bundle | 126.6KB | 170KB |
 
 Lighthouse, median of three runs per route: Performance 100, Accessibility 100, CLS 0 on both;
-LCP 595ms on `/` and 585ms on `/cs`.
+LCP 595ms on `/` and 585ms on `/czechia`.
 
 ### V11 — Visual comparison (manual)
 
 1. `npm run build && npm start`; set the browser viewport to 924×540.
-2. Open `/cs` in night and compare with `design/screenshots/regional-cs-night.png`; switch to
+2. Open `/czechia` in night and compare with `design/screenshots/regional-cs-night.png`; switch to
    paper and compare with `regional-cs-paper.png`. The screenshots cover the header through the
    second line of the join paragraph: check the header baseline alignment, the 80px gap below it,
    the breadcrumb, the intro's wrap points and emphasis, the hairline, and the join label.

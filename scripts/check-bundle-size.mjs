@@ -36,7 +36,7 @@ const sharedNames = new Set(rootMainFiles.map((f) => basename(f)))
 
 /**
  * Every prerendered route: index.html for `/` plus each top-level `<route>.html`
- * (today `cs.html`). Each route is held to the per-route budget separately.
+ * (today `czechia.html`). Each route is held to the per-route budget separately.
  */
 const appDir = join(ROOT, '.next', 'server', 'app')
 const routeHtml = existsSync(appDir)
@@ -62,7 +62,7 @@ const routes = routeHtml.map((file) => ({ route: routeName(file), total: routeAd
 
 console.log(`shared bundle:      ${kb(sharedTotal)} gz  (budget ${kb(SHARED_BUDGET)})`)
 for (const { route, total } of routes) {
-  console.log(`route ${route.padEnd(6)} adds: ${kb(total).padStart(9)} gz  (budget ${kb(PER_ROUTE_BUDGET)})`)
+  console.log(`route ${route.padEnd(9)} adds: ${kb(total).padStart(9)} gz  (budget ${kb(PER_ROUTE_BUDGET)})`)
 }
 
 let failed = false

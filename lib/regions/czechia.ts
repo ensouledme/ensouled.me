@@ -8,7 +8,7 @@ import type { RegionalContent } from '@/lib/regional-content'
  * `title`, `description`, and `toggle.names` are authored, not sourced —
  * approved by the copy owner on 2026-09-14 (spec FR-016, clarification 2).
  */
-export const CS_CONTENT: RegionalContent = {
+export const CZECHIA_CONTENT: RegionalContent = {
   lang: 'cs',
   title: 'oduševnělí',
   description: 'česká část otevřené komunity ensouled, která přispívá k nové éře lidství.',

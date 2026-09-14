@@ -33,7 +33,7 @@ shells cannot drift. The regional layout reads its segment with `region()` from
 information about which page is under it unless it sits below a dynamic segment. The two ways to
 get a per-page `lang` are therefore (a) one root layout under `app/[lang]/`, which would move the
 homepage to `/en`, or (b) multiple root layouts, which is what route groups exist for. (b) keeps
-`/` and `/cs` exactly as the handoff names them.
+`/` and `/czechia` exactly as the handoff names them.
 
 Cost, recorded honestly: navigating between the two groups is a full page load, not a client-side
 transition. For this site that is the better behaviour — the boot script runs on every arrival, so
@@ -90,7 +90,7 @@ not-found page then renders (spec edge case "unknown region route").
 **Decision**: One dynamic route, `app/(regions)/[region]/`, statically generated for every region
 whose status is `live`. A region is an entry in `REGIONS` (`lib/regions.ts`); a live entry carries
 a `page: RegionalContent` record holding every localised string the template renders
-(`lib/regions/cs.ts` for Czech). `generateStaticParams` maps the live entries to `{ region: code }`,
+(`lib/regions/czechia.ts` for Czech). `generateStaticParams` maps the live entries to `{ region: code }`,
 and `generateMetadata` reads title and description from the same record. Adding a region is one
 new entry in `REGIONS` and one new content file — no file under `app/` or `components/` changes.
 
@@ -195,8 +195,8 @@ where the design capitalises it. No exemption is needed (FR-030).
 
 **Decision**: No new mechanism. Both shells emit the same boot script from the same constant, both
 toggles write the same key, and the CSS is global. A new E2E spec, `theme-cross-page.spec.ts`,
-proves it: choose paper on `/`, load `/cs` twenty times sampling the root background at the
-earliest observable moment, then choose night on `/cs` and repeat on `/`. The existing per-page
+proves it: choose paper on `/`, load `/czechia` twenty times sampling the root background at the
+earliest observable moment, then choose night on `/czechia` and repeat on `/`. The existing per-page
 theme specs (`pre-paint`, `theme-switch`, `theme-persistence`, `theme-layout-stability`, `a11y`,
 `csp`, `homepage-responsive`) are parameterised over a shared `tests/e2e/pages.ts` list of
 `{ path, toggleName, title, description }` so every guarantee is asserted on both pages.
@@ -224,9 +224,9 @@ written for the `next/root-params` getter; see R1 "as built" — the need is the
 
 ## R10 — Budgets and gates for the second route
 
-**Decision**: `lighthouserc.json` collects `/cs` as well as `/`. `scripts/check-bundle-size.mjs`
+**Decision**: `lighthouserc.json` collects `/czechia` as well as `/`. `scripts/check-bundle-size.mjs`
 checks every prerendered route HTML it finds under `.next/server/app/` (today `index.html` and
-`cs.html`) against the per-route budget, not just the homepage. `scripts/check-launch-ready.mjs`
+`czechia.html`) against the per-route budget, not just the homepage. `scripts/check-launch-ready.mjs`
 is unchanged — the member links it guards still live in `lib/content.ts`.
 
 **Rationale**: Principle VI's budgets are per critical-path route, and SC-008 restates them for
@@ -279,7 +279,7 @@ intro paragraph for that reason.
 
 | Unknown | Resolution |
 |---------|------------|
-| Per-document `lang` for `/cs` | Two root layouts via route groups sharing one `DocumentShell` (R1) |
+| Per-document `lang` for `/czechia` | Two root layouts via route groups sharing one `DocumentShell` (R1) |
 | 404 and error pages with two root layouts | `experimental.globalNotFound` + `app/global-not-found.tsx`; `error.tsx` per group (R2) |
 | Regional page as a template | `app/(regions)/[region]/` statically generated from `REGIONS`; content in a `RegionalContent` record (R3) |
 | Czech toggle labels and names | Serialisable `labels` / `names` props on the client toggle; C6 amended (R4) |

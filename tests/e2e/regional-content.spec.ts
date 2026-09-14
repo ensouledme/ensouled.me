@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test'
 import { COPYRIGHT, MEMBERS } from '../../lib/content'
-import { CS_CONTENT } from '../../lib/regions/cs'
+import { CZECHIA_CONTENT } from '../../lib/regions/czechia'
 
 /**
- * contracts/regional-page.md E1–E8 against the live /cs page, and the
+ * contracts/regional-page.md E1–E8 against the live /czechia page, and the
  * navigation between it and the homepage (SC-010).
  */
 
 test.describe('E1 — document structure', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/cs')
+    await page.goto('/czechia')
   })
 
   test('declares Czech on the root element (FR-008)', async ({ page }) => {
@@ -37,23 +37,23 @@ test.describe('E1 — document structure', () => {
 
 test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/cs')
+    await page.goto('/czechia')
   })
 
   test('E2 — header name links to the page, "international" to the homepage regions', async ({
     page,
   }) => {
     const header = page.locator('header')
-    await expect(header.getByRole('link', { name: CS_CONTENT.header.name })).toHaveAttribute(
+    await expect(header.getByRole('link', { name: CZECHIA_CONTENT.header.name })).toHaveAttribute(
       'href',
-      '/cs',
+      '/czechia',
     )
     await expect(
-      header.getByRole('link', { name: CS_CONTENT.header.international }),
+      header.getByRole('link', { name: CZECHIA_CONTENT.header.international }),
     ).toHaveAttribute('href', '/#regions')
     // The header name is the one link not underlined (contract E2).
     const decoration = await header
-      .getByRole('link', { name: CS_CONTENT.header.name })
+      .getByRole('link', { name: CZECHIA_CONTENT.header.name })
       .evaluate((el) => getComputedStyle(el).textDecorationLine)
     expect(decoration).toBe('none')
   })
@@ -66,7 +66,7 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
 
   test('E4 — intro matches character for character', async ({ page }) => {
     const intro = page.locator('[data-regional-intro]')
-    const { name, beforeLink, link, afterLink } = CS_CONTENT.intro
+    const { name, beforeLink, link, afterLink } = CZECHIA_CONTENT.intro
     const expected = `${name}${beforeLink}${link}${afterLink}`
     expect((await intro.innerText()).replace(/\s+/g, ' ').trim()).toBe(
       expected.replace(/\s+/g, ' ').trim(),
@@ -94,11 +94,11 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
   })
 
   test('E5 — join label, lead, rest, and the shared member list', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: CS_CONTENT.join.label })).toBeVisible()
+    await expect(page.getByRole('heading', { name: CZECHIA_CONTENT.join.label })).toBeVisible()
     const join = page.locator('#join')
-    await expect(join.locator('p .strong')).toHaveText(CS_CONTENT.join.lead)
+    await expect(join.locator('p .strong')).toHaveText(CZECHIA_CONTENT.join.lead)
     expect((await join.locator('p').first().innerText()).replace(/\s+/g, ' ')).toContain(
-      CS_CONTENT.join.rest.trim(),
+      CZECHIA_CONTENT.join.rest.trim(),
     )
     const rows = page.locator('[data-member]')
     await expect(rows).toHaveCount(MEMBERS.length)
@@ -118,14 +118,14 @@ test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
     await expect(footer).toContainText(COPYRIGHT)
     const links = footer.getByRole('link')
     await expect(links).toHaveCount(1)
-    await expect(links.first()).toHaveText(CS_CONTENT.footer.back)
+    await expect(links.first()).toHaveText(CZECHIA_CONTENT.footer.back)
     await expect(links.first()).toHaveAttribute('href', '/')
   })
 })
 
 test.describe('E2 — the Czech toggle (FR-015, US3)', () => {
   test('is named "papír" in night and "noc" after activation', async ({ page }) => {
-    await page.goto('/cs')
+    await page.goto('/czechia')
     const toggle = page.getByRole('button', { name: 'papír' })
     await expect(toggle).toHaveText('[ papír ]')
     await toggle.click()
@@ -135,22 +135,22 @@ test.describe('E2 — the Czech toggle (FR-015, US3)', () => {
 })
 
 test.describe('SC-010 — navigation between the pages', () => {
-  test('the homepage region row lands on /cs', async ({ page }) => {
+  test('the homepage region row lands on /czechia', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: 'Oduševnělí' }).click()
-    await expect(page).toHaveURL(/\/cs$/)
+    await expect(page).toHaveURL(/\/czechia$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
   })
 
   const backLinks = [
-    { label: CS_CONTENT.header.international, scope: 'header' },
-    { label: CS_CONTENT.breadcrumb.regions, scope: '[data-breadcrumb]' },
+    { label: CZECHIA_CONTENT.header.international, scope: 'header' },
+    { label: CZECHIA_CONTENT.breadcrumb.regions, scope: '[data-breadcrumb]' },
   ] as const
   for (const { label, scope } of backLinks) {
-    test(`"${label}" in the ${scope} on /cs lands on the homepage regions section`, async ({
+    test(`"${label}" in the ${scope} on /czechia lands on the homepage regions section`, async ({
       page,
     }) => {
-      await page.goto('/cs')
+      await page.goto('/czechia')
       // Scoped: the intro also links "ensouled", to / rather than /#regions.
       await page.locator(scope).getByRole('link', { name: label }).click()
       await expect(page).toHaveURL(/\/#regions$/)

@@ -1,7 +1,7 @@
 # ensouled.me
 
 The ensouled community website. Two statically rendered pages — the homepage at `/` and the Czech
-regional page at `/cs` — two themes, no images. More regional pages follow as data.
+regional page at `/czechia` — two themes, no images. More regional pages follow as data.
 
 ## Setup
 

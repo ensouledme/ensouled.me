@@ -7,7 +7,7 @@
 ## Summary
 
 Reconcile the site with the 2026-09-14 handoff: a `/ regions` section on the homepage between
-projects and join, and a Czech regional page at `/cs` that is the template for every regional page
+projects and join, and a Czech regional page at `/czechia` that is the template for every regional page
 to come. Tokens do not change; no existing copy changes.
 
 The one structural decision is that the Czech page declares Czech on its `<html>` element
@@ -36,7 +36,7 @@ both pages.
 **Testing**: Vitest 4.1.11 (unit, component), Playwright 1.62.1 (E2E over `default`, `nojs`,
 `reduced-motion` projects), @axe-core/playwright, Lighthouse CI, `scripts/check-bundle-size.mjs`.
 
-**Target Platform**: Two statically rendered routes, `/` and `/cs`; evergreen browsers from 320px.
+**Target Platform**: Two statically rendered routes, `/` and `/czechia`; evergreen browsers from 320px.
 
 **Project Type**: Single Next.js App Router project at the repository root, unchanged.
 
@@ -148,9 +148,9 @@ tests/
 │   ├── regional-page.test.tsx           # NEW — template renders every field of a content record
 │   └── theme-toggle.test.tsx            # CHANGED — default names still convey the action; custom labels/names render
 └── e2e/
-    ├── pages.ts                         # NEW — [{ path, toggleName, title, description, lang }] for / and /cs
+    ├── pages.ts                         # NEW — [{ path, toggleName, title, description, lang }] for / and /czechia
     ├── homepage-content.spec.ts         # CHANGED — six-region order; regions section content and links
-    ├── regional-content.spec.ts         # NEW — E1–E8 against lib/regions/cs.ts; links land on /#regions and /
+    ├── regional-content.spec.ts         # NEW — E1–E8 against lib/regions/czechia.ts; links land on /#regions and /
     ├── regional-nojs.spec.ts            # NEW — nojs project: content, links, night, toggle absent
     ├── theme-cross-page.spec.ts         # NEW — choose on one page, first frame on the other, ×20 each way
     ├── a11y.spec.ts                     # CHANGED — parameterised over pages (axe both themes, title, keyboard)
@@ -162,7 +162,7 @@ tests/
     └── theme-layout-stability.spec.ts   # CHANGED — parameterised over pages
 
 next.config.ts                           # CHANGED — experimental.globalNotFound: true
-lighthouserc.json                        # CHANGED — collects /cs as well as /
+lighthouserc.json                        # CHANGED — collects /czechia as well as /
 package.json                             # CHANGED — "pretypecheck": "next typegen"
 specs/001-homepage-two-themes/contracts/theme-contract.md   # CHANGED — C6 amended, C5 corrected (see contracts/theme-contract-amendment.md)
 CLAUDE.md                                # CHANGED — notes: two root layouts, global-not-found, regions are data, design-sync source
