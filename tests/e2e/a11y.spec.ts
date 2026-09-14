@@ -47,17 +47,19 @@ for (const site of PAGES) {
       )
       expect(interactive).toBeGreaterThan(0)
 
-      const reached = new Set<string>()
+      const reached = new Set<number>()
       for (let i = 0; i < interactive + 2; i++) {
         await page.keyboard.press('Tab')
         const focused = await page.evaluate(() => {
           const el = document.activeElement
           if (!el || el === document.body) return null
-          // Text alone is not unique: the Czech page has two links named
-          // "ensouled" (header and intro) with different destinations.
-          return `${el.tagName}:${(el.textContent ?? '').trim().slice(0, 24)}:${el.getAttribute('href') ?? ''}`
+          // Keyed by position: neither text nor href is unique — the Czech
+          // page's header and intro both link "ensouled" to the homepage.
+          return Array.from(
+            document.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])'),
+          ).indexOf(el)
         })
-        if (focused) reached.add(focused)
+        if (focused !== null && focused !== -1) reached.add(focused)
       }
       expect(reached.size).toBeGreaterThanOrEqual(interactive)
     })
