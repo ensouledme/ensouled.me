@@ -1,9 +1,3 @@
-.wrapper {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 64px;
-}
-
 .toggle {
   border: 0;
   background: none;
@@ -11,6 +5,7 @@
   color: var(--muted);
   font: inherit;
   font-size: 12px;
+  text-align: right;
   cursor: pointer;
 }
 

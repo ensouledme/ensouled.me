@@ -14,7 +14,7 @@
  * that route's own addition.
  */
 import { gzipSync } from 'node:zlib'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 const SHARED_BUDGET = 170 * 1024
@@ -34,38 +34,52 @@ const rootMainFiles = JSON.parse(readFileSync(manifestPath, 'utf8')).rootMainFil
 const sharedTotal = rootMainFiles.reduce((sum, f) => sum + gzipOf(join(ROOT, '.next', f)), 0)
 const sharedNames = new Set(rootMainFiles.map((f) => basename(f)))
 
-const htmlPath = [
-  join(ROOT, '.next', 'server', 'app', 'index.html'),
-  join(ROOT, '.next', 'server', 'app', 'page.html'),
-].find(existsSync)
-if (!htmlPath) {
-  console.error('FAIL: could not find the prerendered homepage HTML.')
+/**
+ * Every prerendered route: index.html for `/` plus each top-level `<route>.html`
+ * (today `cs.html`). Each route is held to the per-route budget separately.
+ */
+const appDir = join(ROOT, '.next', 'server', 'app')
+const routeHtml = existsSync(appDir)
+  ? readdirSync(appDir)
+      .filter((f) => f.endsWith('.html') && !f.startsWith('_'))
+      .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)))
+  : []
+if (routeHtml.length === 0) {
+  console.error('FAIL: could not find any prerendered route HTML under .next/server/app/.')
   process.exit(1)
 }
 
-const html = readFileSync(htmlPath, 'utf8')
-const srcs = [...new Set([...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]))]
-const routeTotal = srcs
-  .map((src) => join(ROOT, '.next', src.replace(/^\/_next\//, '')))
-  .filter((file) => existsSync(file) && !sharedNames.has(basename(file)))
-  .reduce((sum, file) => sum + gzipOf(file), 0)
+const routeAddition = (file) => {
+  const html = readFileSync(join(appDir, file), 'utf8')
+  const srcs = [...new Set([...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]))]
+  return srcs
+    .map((src) => join(ROOT, '.next', src.replace(/^\/_next\//, '')))
+    .filter((f) => existsSync(f) && !sharedNames.has(basename(f)))
+    .reduce((sum, f) => sum + gzipOf(f), 0)
+}
+const routeName = (file) => (file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`)
+const routes = routeHtml.map((file) => ({ route: routeName(file), total: routeAddition(file) }))
 
 console.log(`shared bundle:      ${kb(sharedTotal)} gz  (budget ${kb(SHARED_BUDGET)})`)
-console.log(`homepage route adds:${kb(routeTotal).padStart(9)} gz  (budget ${kb(PER_ROUTE_BUDGET)})`)
-console.log(`total on first load:${kb(sharedTotal + routeTotal).padStart(9)} gz`)
+for (const { route, total } of routes) {
+  console.log(`route ${route.padEnd(6)} adds: ${kb(total).padStart(9)} gz  (budget ${kb(PER_ROUTE_BUDGET)})`)
+}
 
 let failed = false
 if (sharedTotal > SHARED_BUDGET) {
   console.error(`FAIL: shared bundle over by ${kb(sharedTotal - SHARED_BUDGET)}`)
   failed = true
 }
-if (routeTotal > PER_ROUTE_BUDGET) {
-  console.error(`FAIL: homepage route over by ${kb(routeTotal - PER_ROUTE_BUDGET)}`)
-  failed = true
+for (const { route, total } of routes) {
+  if (total > PER_ROUTE_BUDGET) {
+    console.error(`FAIL: route ${route} over by ${kb(total - PER_ROUTE_BUDGET)}`)
+    failed = true
+  }
 }
 if (failed) process.exit(1)
 
+const worst = Math.max(...routes.map((r) => r.total))
 console.log(
   `PASS: ${kb(SHARED_BUDGET - sharedTotal)} shared headroom, ` +
-    `${kb(PER_ROUTE_BUDGET - routeTotal)} route headroom`,
+    `${kb(PER_ROUTE_BUDGET - worst)} route headroom on the heaviest route`,
 )

@@ -1,0 +1,153 @@
+import { expect, test } from '@playwright/test'
+import { COPYRIGHT, MEMBERS } from '../../lib/content'
+import { CS_CONTENT } from '../../lib/regions/cs'
+
+/**
+ * contracts/regional-page.md E1–E8 against the live /cs page, and the
+ * navigation between it and the homepage (SC-010).
+ */
+
+test.describe('E1 — document structure', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/cs')
+  })
+
+  test('declares Czech on the root element (FR-008)', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
+  })
+
+  test('has one main, one header, one footer, and no projects section', async ({ page }) => {
+    await expect(page.locator('main')).toHaveCount(1)
+    await expect(page.locator('header')).toHaveCount(1)
+    await expect(page.locator('footer')).toHaveCount(1)
+    await expect(page.locator('#projects')).toHaveCount(0)
+  })
+
+  test('regions appear in source order', async ({ page }) => {
+    const regions = await page
+      .locator('[data-region]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-region')))
+    expect(regions).toEqual(['regional-header', 'regional-intro', 'regional-join', 'regional-footer'])
+  })
+
+  test('contains no images, svg, or icon graphics', async ({ page }) => {
+    await expect(page.locator('img, svg, picture, video, canvas')).toHaveCount(0)
+  })
+})
+
+test.describe('E2–E6 — copy is verbatim (SC-002)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/cs')
+  })
+
+  test('E2 — header name links to the page, "international" to the homepage regions', async ({
+    page,
+  }) => {
+    const header = page.locator('header')
+    await expect(header.getByRole('link', { name: CS_CONTENT.header.name })).toHaveAttribute(
+      'href',
+      '/cs',
+    )
+    await expect(
+      header.getByRole('link', { name: CS_CONTENT.header.international }),
+    ).toHaveAttribute('href', '/#regions')
+    // The header name is the one link not underlined (contract E2).
+    const decoration = await header
+      .getByRole('link', { name: CS_CONTENT.header.name })
+      .evaluate((el) => getComputedStyle(el).textDecorationLine)
+    expect(decoration).toBe('none')
+  })
+
+  test('E3 — breadcrumb', async ({ page }) => {
+    const crumb = page.locator('[data-breadcrumb]')
+    expect((await crumb.innerText()).replace(/\s+/g, ' ').trim()).toBe('/ regions / česko')
+    await expect(crumb.getByRole('link', { name: 'regions' })).toHaveAttribute('href', '/#regions')
+  })
+
+  test('E4 — intro matches character for character', async ({ page }) => {
+    const intro = page.locator('[data-regional-intro]')
+    const { name, beforeLink, link, afterLink } = CS_CONTENT.intro
+    const expected = `${name}${beforeLink}${link}${afterLink}`
+    expect((await intro.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+      expected.replace(/\s+/g, ' ').trim(),
+    )
+    await expect(intro.locator('.strong.brand')).toHaveText(name)
+    await expect(intro.getByRole('link', { name: link })).toHaveAttribute('href', '/')
+  })
+
+  test('E4 — the Czech diacritics render in the self-hosted face, not a fallback', async ({
+    page,
+  }) => {
+    // next/font ships the face under a hashed family name, never as
+    // "JetBrains Mono", so read the family the intro actually resolved to.
+    const result = await page.evaluate(async () => {
+      await document.fonts.ready
+      const el = document.querySelector('[data-regional-intro]') as HTMLElement
+      const family = getComputedStyle(el).fontFamily.split(',')[0]!.trim()
+      const loaded = [...document.fonts].some(
+        (f) => f.family.replace(/"/g, '') === family.replace(/"/g, '') && f.status === 'loaded',
+      )
+      return { family, loaded, covers: document.fonts.check(`17px ${family}`, 'ěščřžů') }
+    })
+    expect(result.loaded, `family ${result.family} should be loaded`).toBe(true)
+    expect(result.covers, `family ${result.family} should cover Czech diacritics`).toBe(true)
+  })
+
+  test('E5 — join label, lead, rest, and the shared member list', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: CS_CONTENT.join.label })).toBeVisible()
+    const join = page.locator('#join')
+    await expect(join.locator('p .strong')).toHaveText(CS_CONTENT.join.lead)
+    expect((await join.locator('p').first().innerText()).replace(/\s+/g, ' ')).toContain(
+      CS_CONTENT.join.rest.trim(),
+    )
+    const rows = page.locator('[data-member]')
+    await expect(rows).toHaveCount(MEMBERS.length)
+    for (const [i, member] of MEMBERS.entries()) {
+      await expect(rows.nth(i).locator('[data-member-name]')).toHaveText(member.name)
+      for (const link of member.links) {
+        await expect(rows.nth(i).getByRole('link', { name: link.label })).toHaveAttribute(
+          'href',
+          link.href,
+        )
+      }
+    }
+  })
+
+  test('E6 — footer shows the copyright and one link back to the homepage', async ({ page }) => {
+    const footer = page.locator('footer')
+    await expect(footer).toContainText(COPYRIGHT)
+    const links = footer.getByRole('link')
+    await expect(links).toHaveCount(1)
+    await expect(links.first()).toHaveText(CS_CONTENT.footer.back)
+    await expect(links.first()).toHaveAttribute('href', '/')
+  })
+})
+
+test.describe('E2 — the Czech toggle (FR-015, US3)', () => {
+  test('is named "papír" in night and "noc" after activation', async ({ page }) => {
+    await page.goto('/cs')
+    const toggle = page.getByRole('button', { name: 'papír' })
+    await expect(toggle).toHaveText('[ papír ]')
+    await toggle.click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
+    await expect(page.getByRole('button', { name: 'noc' })).toHaveText('[ noc ]')
+  })
+})
+
+test.describe('SC-010 — navigation between the pages', () => {
+  test('the homepage region row lands on /cs', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Oduševnělí' }).click()
+    await expect(page).toHaveURL(/\/cs$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
+  })
+
+  for (const linkName of ['international', 'regions'] as const) {
+    test(`"${linkName}" on /cs lands on the homepage regions section`, async ({ page }) => {
+      await page.goto('/cs')
+      await page.getByRole('link', { name: linkName }).click()
+      await expect(page).toHaveURL(/\/#regions$/)
+      await expect(page.locator('#regions')).toBeInViewport()
+    })
+  }
+})

@@ -1,0 +1,21 @@
+/* ensouled website — page theme tokens. SINGLE SOURCE OF TRUTH for the two site themes.
+   Derived from design-system/colors_and_type.css (do not edit that file; it mirrors the upstream design system).
+   night is the default theme; .paper (or [data-theme="paper"]) switches. Persisted in localStorage key "ensouled-theme". */
+:root, [data-theme="night"] {
+  --theme-bg:     #0E0E12;
+  --theme-body:   #EDEDD2;
+  --theme-strong: #FFFFD8;
+  --theme-muted:  #9a9aa4;
+  --theme-rule:   #26262e;
+  --theme-link:   #98a8ff;
+  --theme-live:   #00C39A;
+}
+.paper, [data-theme="paper"] {
+  --theme-bg:     #FFFFD8;
+  --theme-body:   #33332c;
+  --theme-strong: #16161A;
+  --theme-muted:  #6f6f5c;  /* darkened from #8a8a72 for WCAG AA (4.5:1+) — keep */
+  --theme-rule:   #d9d9b4;
+  --theme-link:   #2A4BFF;
+  --theme-live:   #00785d;  /* darkened from #00a37f for WCAG AA — keep */
+}

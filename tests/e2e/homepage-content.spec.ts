@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS_NOTE } from '../../lib/content'
+import { COPYRIGHT, INTRO, JOIN, MEMBERS, PROJECTS_NOTE, REGIONS_INVITE } from '../../lib/content'
+import { REGIONS } from '../../lib/regions'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -11,21 +12,21 @@ test.describe('D1 — document structure', () => {
     await expect(page.locator('footer')).toHaveCount(1)
   })
 
-  test('exposes the #projects and #join anchor targets', async ({ page }) => {
+  test('exposes the #projects, #regions, and #join anchor targets', async ({ page }) => {
     await expect(page.locator('#projects')).toHaveCount(1)
+    await expect(page.locator('#regions')).toHaveCount(1)
     await expect(page.locator('#join')).toHaveCount(1)
   })
 
   test('section labels are real headings, not styled divs (FR-025)', async ({ page }) => {
     await expect(page.getByRole('heading', { name: '/ projects' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '/ regions' })).toBeVisible()
     await expect(page.getByRole('heading', { name: '/ join' })).toBeVisible()
   })
 
-  test('the four content regions appear in source order', async ({ page }) => {
-    // The toggle is delivered by US2 and is deliberately excluded here, so this
-    // holds both at the US1 checkpoint and once US2 mounts the toggle above the
-    // intro. tests/e2e/theme-switch.spec.ts asserts the full FR-002 five-region
-    // order once the toggle exists.
+  test('the five content regions appear in source order', async ({ page }) => {
+    // The toggle is excluded here; tests/e2e/theme-switch.spec.ts asserts the
+    // full six-region order including it (002 FR-001).
     const regions = await page
       .locator('[data-region]')
       .evaluateAll((els) =>
@@ -33,7 +34,7 @@ test.describe('D1 — document structure', () => {
           .map((el) => el.getAttribute('data-region'))
           .filter((name) => name !== 'theme-toggle'),
       )
-    expect(regions).toEqual(['intro', 'projects', 'join', 'site-footer'])
+    expect(regions).toEqual(['intro', 'projects', 'regions', 'join', 'site-footer'])
   })
 
   test('contains no images, svg, or icon graphics (FR-008)', async ({ page }) => {
@@ -59,6 +60,34 @@ test.describe('D3–D6 — copy is verbatim (SC-002)', () => {
   test('announces the projects instead of listing them', async ({ page }) => {
     await expect(page.locator('[data-projects-note]')).toHaveText(PROJECTS_NOTE)
     await expect(page.locator('[data-project-row]')).toHaveCount(0)
+  })
+
+  test('D4a — regions: one row per region, linked when live, then the invitation', async ({
+    page,
+  }) => {
+    const rows = page.locator('[data-region-row]')
+    await expect(rows).toHaveCount(REGIONS.length)
+    for (const [i, region] of REGIONS.entries()) {
+      const row = rows.nth(i)
+      await expect(row.locator('[data-region-description]')).toHaveText(` — ${region.description}`)
+      await expect(row.locator(`[data-region-status="${region.status}"]`)).toHaveText(region.status)
+      if (region.status === 'live') {
+        await expect(row.getByRole('link', { name: region.name })).toHaveAttribute(
+          'href',
+          `/${region.code}`,
+        )
+      } else {
+        await expect(row.locator('a')).toHaveCount(0)
+      }
+    }
+    const invite = page.locator('[data-regions-invite]')
+    await expect(invite).toHaveText(
+      `${REGIONS_INVITE.before}${REGIONS_INVITE.link}${REGIONS_INVITE.after}`,
+    )
+    await expect(invite.getByRole('link', { name: 'Vlad' })).toHaveAttribute(
+      'href',
+      'mailto:vlad@kahoun.info',
+    )
   })
 
   test('join copy matches and the lead sentence is emphasised', async ({ page }) => {

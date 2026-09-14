@@ -49,26 +49,60 @@ function applyTheme(theme: Theme): void {
   }
 }
 
-export function ThemeToggle() {
+/** A pair of strings, one per theme the toggle can switch *to*. */
+export interface ThemeStrings {
+  readonly paper: string
+  readonly night: string
+}
+
+const DEFAULT_LABELS: ThemeStrings = { paper: 'paper', night: 'night' }
+const DEFAULT_NAMES: ThemeStrings = {
+  paper: 'switch to the paper theme',
+  night: 'switch to the night theme',
+}
+
+interface ThemeToggleProps {
+  /** Bracketed label text; defaults to the English theme names. */
+  readonly labels?: ThemeStrings
+  /**
+   * Accessible name. Defaults to an action phrase; regional pages pass the
+   * localised theme name so it matches the visible label exactly (contract C6
+   * as amended by feature 002).
+   */
+  readonly names?: ThemeStrings
+}
+
+/**
+ * Renders only the `<button>`. Where it sits — its own right-aligned row on
+ * the homepage, inline in the header on regional pages — is the page's
+ * decision, made in a Server Component around this one.
+ */
+export function ThemeToggle({ labels = DEFAULT_LABELS, names = DEFAULT_NAMES }: ThemeToggleProps) {
   const theme = useSyncExternalStore(subscribe, readTheme, serverSnapshot)
   const next: Theme = theme === 'paper' ? 'night' : 'paper'
 
+  // Switching themes must move nothing (C9, 002 FR-023). The two labels can
+  // differ in length — "papír" and "noc" do — so the button reserves the
+  // wider one's width and right-aligns its text. The face is monospace, so
+  // `ch` is exact; the 4 covers the brackets and their inner spaces. Where
+  // both labels are the same length, as on the homepage, this is a no-op.
+  const reserve = Math.max(labels.paper.length, labels.night.length) + 4
+
   return (
-    <div className={styles.wrapper} data-region="theme-toggle">
-      <button
-        type="button"
-        className={styles.toggle}
-        data-theme-toggle
-        aria-label={`switch to the ${next} theme`}
-        onClick={() => {
-          applyTheme(next)
-          // Failures are swallowed inside writeStoredTheme: blocked or full
-          // storage must never break the in-view switch (VR-4).
-          writeStoredTheme(next)
-        }}
-      >
-        {`[ ${next} ]`}
-      </button>
-    </div>
+    <button
+      type="button"
+      className={styles.toggle}
+      style={{ minWidth: `${reserve}ch` }}
+      data-theme-toggle
+      aria-label={names[next]}
+      onClick={() => {
+        applyTheme(next)
+        // Failures are swallowed inside writeStoredTheme: blocked or full
+        // storage must never break the in-view switch (VR-4).
+        writeStoredTheme(next)
+      }}
+    >
+      {`[ ${labels[next]} ]`}
+    </button>
   )
 }

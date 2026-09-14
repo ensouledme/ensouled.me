@@ -11,17 +11,21 @@ import { PALETTES, TOKEN_NAMES, type ThemeName, type TokenName } from '@/lib/tok
  * edit made here. That has already happened once — a re-export removed a block
  * added downstream and restored a stale palette elsewhere in the bundle.
  *
- * Rather than policing that by hand, this test parses the token table the
- * exporter reliably produces in design/README.md and asserts it matches what
- * actually ships. A re-export that changes a token now fails here, loudly, at
- * the moment it lands — instead of the design source and the code drifting
- * apart unnoticed.
+ * Rather than policing that by hand, this test parses the token file the
+ * handoff declares as its single source of truth — `design/site-tokens.css`,
+ * since the 2026-09-14 export; before that, a table in `design/README.md` —
+ * and asserts it matches what actually ships. A re-export that changes a
+ * token now fails here, loudly, at the moment it lands — instead of the design
+ * source and the code drifting apart unnoticed.
  *
  * When it fails, that is not a bug in the test. Decide which side is right,
  * then update `lib/tokens.ts` to match the design, or go back to the designer.
  */
 
-const README = readFileSync(join(process.cwd(), 'design', 'README.md'), 'utf8')
+const DESIGN_DIR = join(process.cwd(), 'design')
+const README = readFileSync(join(DESIGN_DIR, 'README.md'), 'utf8')
+const TOKENS_CSS_NAME = 'site-tokens.css'
+const TOKENS_CSS = readFileSync(join(DESIGN_DIR, TOKENS_CSS_NAME), 'utf8')
 
 interface DesignToken {
   readonly token: string
@@ -29,16 +33,37 @@ interface DesignToken {
   readonly paper: string
 }
 
-/** Parses the `| Token | night | paper | Used for |` table out of the handoff. */
-function parseTokenTable(markdown: string): DesignToken[] {
-  const rows: DesignToken[] = []
-  for (const line of markdown.split('\n')) {
-    const match = /^\|\s*(\w+)\s*\|\s*(#[0-9a-fA-F]{6})\s*\|\s*(#[0-9a-fA-F]{6})\s*\|/.exec(line)
-    if (match) {
-      rows.push({ token: match[1]!, night: match[2]!.toLowerCase(), paper: match[3]!.toLowerCase() })
+/**
+ * Parses the two `--theme-*` rule blocks out of the handoff's token file.
+ *
+ * A block is night when its selector list names `[data-theme="night"]` and
+ * paper when it names `[data-theme="paper"]`. Every `--theme-<name>: #rrggbb`
+ * declaration inside is collected; tokens present in only one theme are
+ * reported with an empty value so the equality check fails on them.
+ */
+function parseTokenCss(css: string): DesignToken[] {
+  const byTheme: Record<ThemeName, Map<string, string>> = { night: new Map(), paper: new Map() }
+  for (const block of css.split('}')) {
+    const brace = block.indexOf('{')
+    if (brace === -1) continue
+    const selectors = block.slice(0, brace)
+    const body = block.slice(brace + 1)
+    const theme: ThemeName | null = selectors.includes('[data-theme="night"]')
+      ? 'night'
+      : selectors.includes('[data-theme="paper"]')
+        ? 'paper'
+        : null
+    if (!theme) continue
+    for (const match of body.matchAll(/--theme-(\w+)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
+      byTheme[theme].set(match[1]!, match[2]!.toLowerCase())
     }
   }
-  return rows
+  const names = new Set([...byTheme.night.keys(), ...byTheme.paper.keys()])
+  return [...names].map((token) => ({
+    token,
+    night: byTheme.night.get(token) ?? '',
+    paper: byTheme.paper.get(token) ?? '',
+  }))
 }
 
 function relativeLuminance(hex: string): number {
@@ -57,15 +82,26 @@ function contrastRatio(foreground: string, background: string): number {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
-const designTokens = parseTokenTable(README)
+const designTokens = parseTokenCss(TOKENS_CSS)
 const TEXT_TOKENS: readonly TokenName[] = ['body', 'strong', 'muted', 'link', 'live']
 
-describe('design/README.md token table is parseable', () => {
-  it('the handoff still contains a token table', () => {
+describe('design/site-tokens.css is the token source and is parseable', () => {
+  it('design/README.md still names site-tokens.css as the single source of truth', () => {
+    // If a future export moves the values again, fail here — on the README —
+    // rather than silently parsing an empty file below.
+    expect(
+      README,
+      `design/README.md no longer mentions ${TOKENS_CSS_NAME}. A re-export may have moved ` +
+        'the token values — find where they went and update the parser in this test, do not ' +
+        'delete the check.',
+    ).toContain(TOKENS_CSS_NAME)
+  })
+
+  it('the handoff still contains both theme blocks', () => {
     expect(
       designTokens.length,
-      'No token table found in design/README.md. A re-export may have changed its shape — ' +
-        'update the parser in this test to match, do not delete the check.',
+      `No --theme-* declarations found in design/${TOKENS_CSS_NAME}. A re-export may have ` +
+        'changed its shape — update the parser in this test to match, do not delete the check.',
     ).toBeGreaterThan(0)
   })
 
@@ -81,7 +117,7 @@ describe('the design source and lib/tokens.ts agree', () => {
       const shipped = PALETTES[theme][row.token as TokenName]
       expect(
         shipped.toLowerCase(),
-        `design/README.md says ${theme}.${row.token} is ${row[theme]}, but lib/tokens.ts ships ` +
+        `design/${TOKENS_CSS_NAME} says ${theme}.${row.token} is ${row[theme]}, but lib/tokens.ts ships ` +
           `${shipped}. A re-export may have changed the design source. Decide which is right, ` +
           `then update lib/tokens.ts — do not edit design/, it is regenerated wholesale.`,
       ).toBe(row[theme])
@@ -102,7 +138,7 @@ describe('the design source itself meets WCAG AA', () => {
         const ratio = contrastRatio(row[theme], bg![theme])
         expect(
           ratio,
-          `design/README.md ships ${theme}.${row.token} = ${row[theme]} on ${bg![theme]}, ` +
+          `design/${TOKENS_CSS_NAME} ships ${theme}.${row.token} = ${row[theme]} on ${bg![theme]}, ` +
             `which measures ${ratio.toFixed(2)}:1 and fails WCAG AA for normal-size text.`,
         ).toBeGreaterThanOrEqual(4.5)
       }

@@ -4,7 +4,8 @@
     "collect": {
       "startServerCommand": "npx next start -p 3101",
       "url": [
-        "http://127.0.0.1:3101/"
+        "http://127.0.0.1:3101/",
+        "http://127.0.0.1:3101/cs"
       ],
       "numberOfRuns": 3,
       "settings": {
