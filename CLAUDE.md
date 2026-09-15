@@ -69,13 +69,12 @@ apostrophes are intentional. `tests/unit/content.test.ts` and `tests/unit/region
 design source and enforce the voice rules. A regional page's title, description, and toggle
 accessible names are the only authored strings; they are listed in the content file's comment.
 
-There are two exceptions. The regional header's link home reads "ensouled" where
-`design/README.md` §Screens 3 says "international" (`header.international` in
-`lib/regions/czechia.ts`, spec 002 FR-010, 2026-09-14): the brand name says where the link goes. A
-re-export will keep saying "international"; that is expected, and the correction belongs with the
-exporter. The field keeps its name because it names the link's role, not its label.
+The regional header's link home reads "ensouled" (spec 002 FR-010, 2026-09-14): the brand name
+says where the link goes. It was a departure from the frozen copy until the 2026-09-15 handoff
+adopted it; `design/README.md` §Screens 3 now agrees. The field is still `header.international` in
+`lib/regions/czechia.ts` because it names the link's role, not its label.
 
-The other exception is the projects section. `design/README.md` D4 lists four projects with
+There is one exception, the projects section. `design/README.md` D4 lists four projects with
 `live`/`soon` statuses; since 2026-08-25 the page renders `PROJECTS_NOTE` — "Projects are coming
 soon." — instead, because naming projects with no subpage behind them promises more than exists
 (spec FR-004). A re-export will keep asserting the list: that is expected, not a regression, and
