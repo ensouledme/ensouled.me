@@ -25,7 +25,7 @@ Spacing: content column `max-width: 680px`, centered, padding `48px 24px 64px`. 
 ### 1. Homepage (`Ensouled Site.dc.html`)
 Top to bottom:
 1. **Theme toggle** — right-aligned text button, 12px muted, label `[ paper ]` in night mode / `[ night ]` in paper mode. Underline on hover. Toggles theme + persists to localStorage.
-2. **Intro** — 17px paragraph. Brand name "ensouled" in `strong` color, weight 500. Copy (verbatim): "**ensouled** is an open community contributing to a new era of humanity. Today's world is built by someone else, and it doesn't ask for our feedback. We are building one that does — a world shaped by your views, so it makes sense to the people in it. Step by step, in the open. This site is text. It will grow."
+2. **Intro** — 17px paragraph. Brand name "ensouled" in `strong` color, weight 500. Copy (verbatim): "**ensouled** is an open community contributing to a new era of humanity. Today's world is built by someone else, and it doesn't ask for our feedback. We are building one that does — a world shaped by your views, so it makes sense to you, yet one of shared understanding where people are united in their differences. Step by step, in the open. This site is text. It will grow."
 3. **Projects** (`id="projects"`) — label `/ projects` (12px muted), then 4 rows, each `display:flex; justify-content:space-between; gap:16px`; left: project name + muted "— description", right: status in `live` color ("live") or muted ("soon").
    - "the commons — a place to meet, no feed, no algorithm" · live · name links to the subpage
    - "open tools — software we build and share" · live
@@ -43,11 +43,11 @@ Top to bottom:
 5. **/ take part** — emphasized lead sentence + mailto link to a member ("Write to Vlad" → vlad@kahoun.info).
 6. **Footer** — "© 2026 ensouled" · "← back to home" link.
 
-### 3. Regional page — Czechia (`Regional - Czechia (Odusevneli).dc.html`) — template for all regional pages
+### 3. Regional page — Czechia (`Regional - Czechia.dc.html`) — template for all regional pages
 Regional versions are separate pages under the same site, same tokens and layout, content in the local language. Root element carries `lang="cs"`. Layout mirrors the project subpage:
-1. **Header** — flex space-between, 12px, `margin-bottom: 80px`: left "oduševnělí" (lowercase, strong, weight 500, no underline, links to this page); right: "international" (links to homepage `#regions`) and the theme toggle with Czech labels `[ papír ]` / `[ noc ]`. The toggle shares the same `localStorage` key.
-2. **Breadcrumb + intro** — `/ regions / česko` (12px muted; "regions" links to homepage `#regions`), then a 17px paragraph (line-height 1.9), copy verbatim: "**Oduševnělí** jsou česká část otevřené komunity [ensouled], která přispívá k nové éře lidství. Dnešní svět staví někdo jiný a na náš názor se neptá. Stavíme takový, který se ptá — svět podle vašich představ, aby dával smysl lidem, kteří v něm žijí. Krok za krokem, otevřeně." — "Oduševnělí" in strong color weight 500; "ensouled" is a link (link color) to the homepage.
-3. **/ zapojte se** (`id="join"`) — hairline-top; copy verbatim: "**Změna je možná.** Nemáme centrálu ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište některému z nás a řekněte, jak by podle vás věci měly vypadat." Then the same member list as the homepage (Vlad — mailto, x, linkedin).
+1. **Header** — flex space-between, 12px, `margin-bottom: 80px`: left "oduševnělí" (lowercase, strong, weight 500, no underline, links to this page); right: "ensouled" (links to homepage) and the theme toggle with Czech labels `[ papír ]` / `[ noc ]`. The toggle shares the same `localStorage` key.
+2. **Breadcrumb + intro** — `/ regions / česko` (12px muted; "regions" links to homepage `#regions`), then a 17px paragraph (line-height 1.9), copy verbatim: "**Oduševnělí** jsou česká část otevřené komunity [ensouled], která přispívá k nové éře lidství. Pojďme začít v naší společnosti, organizacích a prostředí využívat nástroje, principy a technologie, které nás nerozdělují, ale spojují. Ukažme novou cestu k opravdovému světu a jako první vybudujme šťastnější a lépe spolupracující společnost založenou na osobní energii každého člověka, hlubším uvědomění a pochopení, která se stane inspirací pro ostatní země, společnosti a komunity." — "Oduševnělí" in strong color weight 500; "ensouled" is a link (link color) to the homepage.
+3. **/ zapojte se** (`id="join"`) — hairline-top; copy verbatim: "**Změna je možná.** Nemáme jedno sídlo ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište některému z nás a řekněte, jak by podle vás věci měly vypadat." Then the same member list as the homepage (Vlad — mailto, x, linkedin).
 4. **Footer** — "© 2026 ensouled" · "← zpět na ensouled" (links to homepage).
 No projects section on the regional page yet.
 
@@ -71,6 +71,6 @@ None. Text only. JetBrains Mono from Google Fonts (or self-host for independence
 ## Files
 - `Ensouled Site.dc.html` — homepage design reference
 - `Project - The Commons.dc.html` — project subpage design reference
-- `Regional - Czechia (Odusevneli).dc.html` — Czech regional page design reference (template for regional pages)
+- `Regional - Czechia.dc.html` — Czech regional page design reference (template for regional pages)
 
 Both are self-contained HTML design files; open in a browser to inspect. Ignore the `support.js` script tag and `{{ token }}` placeholders — they belong to the design tool; the token values are in the table above.

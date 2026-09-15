@@ -14,11 +14,10 @@ export const CZECHIA_CONTENT: RegionalContent = {
   description: 'česká část otevřené komunity ensouled, která přispívá k nové éře lidství.',
   header: {
     name: 'oduševnělí',
-    // The handoff labels this link "international". It reads "ensouled"
-    // since 2026-09-14 — the brand name says where the link goes better than
-    // a category word does. A departure from the frozen copy, like the
-    // projects note; the correction belongs with the exporter, and a
-    // re-export will keep saying "international". See CLAUDE.md.
+    // Reads "ensouled" since 2026-09-14 — the brand name says where the link
+    // goes better than a category word does. The 2026-09-15 handoff adopted
+    // it. The field keeps its name because it names the link's role. See
+    // CLAUDE.md.
     international: 'ensouled',
   },
   breadcrumb: {
@@ -30,7 +29,7 @@ export const CZECHIA_CONTENT: RegionalContent = {
     beforeLink: ' jsou česká část otevřené komunity ',
     link: 'ensouled',
     afterLink:
-      ', která přispívá k nové éře lidství. Pojdmě začít v naší společnosti, organizacích' +
+      ', která přispívá k nové éře lidství. Pojďme začít v naší společnosti, organizacích' +
       ' a prostředí využívat nástroje, principy a technologie, které nás nerozdělují,' +
       ' ale spojují. Ukažme novou cestu k opravdovému světu a jako první' +
       ' vybudujme šťastnější a lépe spolupracující společnost založenou' +

@@ -58,3 +58,66 @@ keep the corrected values as source.
 
 If the bundle will always be a full-directory replacement, which files (if any) are safe for us to
 edit? We currently assume none.
+
+---
+
+# Copy change request — 2026-09-15
+
+Status: **landed.** The first 2026-09-15 handoff carried items 1 and 2; a second export the same
+day carried item 3. The first export also renamed the Czech canvas to `Regional - Czechia.dc.html` and adopted the "ensouled" header
+link, closing the exception noted in CLAUDE.md. Raised against the 2026-09-14 handoff. The wording below was
+committed to `lib/content.ts` and `lib/regions/czechia.ts` on `main` (commit `23931e8`) ahead of the
+design source, so `tests/unit/content.test.ts` (CI-1) and `tests/unit/regions.test.ts` (RC-1) fail
+and the deploy is blocked until a handoff carrying these strings lands. Copy is frozen against
+`design/README.md`, so the change goes upstream first; the repo side is already in place.
+
+Three strings change. Everything else in the bundle stays as exported. Each replacement is
+verbatim — the tests compare character for character, including the em dash and the straight
+apostrophe.
+
+## 1. Homepage intro (`Ensouled Site.dc.html`, README §Screens 1 item 2) — landed 2026-09-15
+
+Replace:
+
+> a world shaped by your views, so it makes sense to the people in it. Step by step, in the open.
+
+with:
+
+> a world shaped by your views, so it makes sense to you, yet one of shared understanding where people are united in their differences. Step by step, in the open.
+
+Full paragraph after the change:
+
+> **ensouled** is an open community contributing to a new era of humanity. Today's world is built by someone else, and it doesn't ask for our feedback. We are building one that does — a world shaped by your views, so it makes sense to you, yet one of shared understanding where people are united in their differences. Step by step, in the open. This site is text. It will grow.
+
+## 2. Czech intro (`Regional - Czechia.dc.html`, README §Screens 3 item 2) — landed 2026-09-15
+
+Replace everything after "[ensouled]":
+
+> , která přispívá k nové éře lidství. Dnešní svět staví někdo jiný a na náš názor se neptá. Stavíme takový, který se ptá — svět podle vašich představ, aby dával smysl lidem, kteří v něm žijí. Krok za krokem, otevřeně.
+
+with:
+
+> , která přispívá k nové éře lidství. Pojďme začít v naší společnosti, organizacích a prostředí využívat nástroje, principy a technologie, které nás nerozdělují, ale spojují. Ukažme novou cestu k opravdovému světu a jako první vybudujme šťastnější a lépe spolupracující společnost založenou na osobní energii každého člověka, hlubším uvědomění a pochopení, která se stane inspirací pro ostatní země, společnosti a komunity.
+
+Note the spelling "Pojďme" (with ď). The first draft in the repo had "Pojdmě"; it is corrected in
+`lib/regions/czechia.ts` on the branch that carries this request, so both sides must use "Pojďme".
+
+## 3. Czech join paragraph (same file, README §Screens 3 item 3) — landed 2026-09-15 (second export)
+
+Replace:
+
+> Nemáme centrálu ani oficiální účet
+
+with:
+
+> Nemáme jedno sídlo ani oficiální účet
+
+Full paragraph after the change:
+
+> **Změna je možná.** Nemáme jedno sídlo ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište některému z nás a řekněte, jak by podle vás věci měly vypadat.
+
+## When the handoff lands
+
+Unzip it over `design/` as usual, then run the unit suite. CI-1 and RC-1 pass only when the
+README carries the three strings above exactly; `design-sync` confirms the tokens did not move in
+the same export. Then diff the rest of `design/` by hand, as CLAUDE.md says.
