@@ -30,7 +30,7 @@ export const CZECHIA_CONTENT: RegionalContent = {
     beforeLink: ' jsou česká část otevřené komunity ',
     link: 'ensouled',
     afterLink:
-      ', která přispívá k nové éře lidství. Pojdmě začít v naší společnosti, organizacích' +
+      ', která přispívá k nové éře lidství. Pojďme začít v naší společnosti, organizacích' +
       ' a prostředí využívat nástroje, principy a technologie, které nás nerozdělují,' +
       ' ale spojují. Ukažme novou cestu k opravdovému světu a jako první' +
       ' vybudujme šťastnější a lépe spolupracující společnost založenou' +
