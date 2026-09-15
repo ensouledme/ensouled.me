@@ -179,9 +179,9 @@ pushed, so the merge commits on `main` are the record.
 
 ## Known open items
 
-- **Social links are placeholders** (FR-027). `scripts/check-launch-ready.mjs` blocks the deploy path
-  — push to `main` only, not pull requests — so this cannot reach production but does not block
-  ordinary development.
+- **The launch gate stays on.** All contact links have been real since `9eb522f`, but
+  `scripts/check-launch-ready.mjs` still runs on every push to `main` — not on pull requests — and
+  fails if a link ever points at a bare platform homepage again (FR-027).
 - **No observability provider is chosen.** Statically rendered routes are exempt from error
   reporting (constitution v1.1.0), but choosing a provider is a blocking prerequisite for the first
   route with server-side execution. A backend is planned, so expect to need this.
