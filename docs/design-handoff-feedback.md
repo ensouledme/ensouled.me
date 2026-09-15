@@ -63,9 +63,8 @@ edit? We currently assume none.
 
 # Copy change request — 2026-09-15
 
-Status: **partly landed.** The 2026-09-15 handoff carries items 1 and 2; item 3 (the Czech join
-paragraph) was not changed and is still open — its changelog lists only the two intros. The same
-export renamed the Czech canvas to `Regional - Czechia.dc.html` and adopted the "ensouled" header
+Status: **landed.** The first 2026-09-15 handoff carried items 1 and 2; a second export the same
+day carried item 3. The first export also renamed the Czech canvas to `Regional - Czechia.dc.html` and adopted the "ensouled" header
 link, closing the exception noted in CLAUDE.md. Raised against the 2026-09-14 handoff. The wording below was
 committed to `lib/content.ts` and `lib/regions/czechia.ts` on `main` (commit `23931e8`) ahead of the
 design source, so `tests/unit/content.test.ts` (CI-1) and `tests/unit/regions.test.ts` (RC-1) fail
@@ -103,7 +102,7 @@ with:
 Note the spelling "Pojďme" (with ď). The first draft in the repo had "Pojdmě"; it is corrected in
 `lib/regions/czechia.ts` on the branch that carries this request, so both sides must use "Pojďme".
 
-## 3. Czech join paragraph (same file, README §Screens 3 item 3) — still open
+## 3. Czech join paragraph (same file, README §Screens 3 item 3) — landed 2026-09-15 (second export)
 
 Replace:
 
