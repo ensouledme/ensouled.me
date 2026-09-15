@@ -171,6 +171,13 @@ Still work on a feature branch and land it with `git merge --no-ff`, so the hist
 once review switches back on. That happens automatically the first time a second person
 contributes — at which point branch protection on `main` becomes mandatory.
 
+**The merge itself waits for the owner.** An agent finishes the work on the feature branch, runs
+the gates above, commits, and then stops: it reports the branch name and what the gates said and
+asks whether to merge. It never runs `git merge` into `main` on its own initiative, even when the
+task was "implement and land". The merge is the review step while there is no second reviewer,
+and it is the owner's to take. Merged branches are deleted locally once landed; they are never
+pushed, so the merge commits on `main` are the record.
+
 ## Known open items
 
 - **Social links are placeholders** (FR-027). `scripts/check-launch-ready.mjs` blocks the deploy path

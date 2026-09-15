@@ -30,15 +30,18 @@ export const CZECHIA_CONTENT: RegionalContent = {
     beforeLink: ' jsou česká část otevřené komunity ',
     link: 'ensouled',
     afterLink:
-      ', která přispívá k nové éře lidství. Dnešní svět staví někdo jiný a na náš názor se' +
-      ' neptá. Stavíme takový, který se ptá — svět podle vašich představ, aby dával smysl lidem,' +
-      ' kteří v něm žijí. Krok za krokem, otevřeně.',
+      ', která přispívá k nové éře lidství. Pojdmě začít v naší společnosti, organizacích' +
+      ' a prostředí využívat nástroje, principy a technologie, které nás nerozdělují,' +
+      ' ale spojují. Ukažme novou cestu k opravdovému světu a jako první' +
+      ' vybudujme šťastnější a lépe spolupracující společnost založenou' +
+      ' na osobní energii každého člověka, hlubším uvědomění a pochopení,' +
+      ' která se stane inspirací pro ostatní země, společnosti a komunity.',
   },
   join: {
     label: '/ zapojte se',
     lead: 'Změna je možná.',
     rest:
-      ' Nemáme centrálu ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište' +
+      ' Nemáme jedno sídlo ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište' +
       ' některému z nás a řekněte, jak by podle vás věci měly vypadat.',
   },
   footer: {
