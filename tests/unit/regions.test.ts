@@ -5,6 +5,7 @@ import type { RegionalContent } from '@/lib/regional-content'
 import { REGIONS, getRegion, liveRegions } from '@/lib/regions'
 import { CZECHIA_CONTENT } from '@/lib/regions/czechia'
 import { INTERNATIONAL_ORIGIN, REGION_ORIGINS } from '@/lib/site'
+import { expectInDesign } from './pending-copy'
 
 /**
  * data-model.md §1 (RI-1..RI-3) and §2 (RC-1, RC-2, RC-4); spec FR-017,
@@ -108,7 +109,7 @@ describe('every live region — copy is verbatim and follows the voice rules', (
   it.each(records)('%s: RC-1 — every sourced string appears in design/README.md', (_code, page) => {
     for (const [path, value] of stringLeaves(page)) {
       if (AUTHORED.has(path) || path === 'lang') continue
-      expect(designReadme, `${path} = ${JSON.stringify(value)}`).toContain(value.trim())
+      expectInDesign(designReadme, value.trim(), `${path} = ${JSON.stringify(value)}`)
     }
   })
 
