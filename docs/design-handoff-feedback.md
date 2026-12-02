@@ -121,3 +121,65 @@ Full paragraph after the change:
 Unzip it over `design/` as usual, then run the unit suite. CI-1 and RC-1 pass only when the
 README carries the three strings above exactly; `design-sync` confirms the tokens did not move in
 the same export. Then diff the rest of `design/` by hand, as CLAUDE.md says.
+
+---
+
+# Copy change request — 2026-12-02
+
+Status: **requested 2026-12-02**, awaiting a handoff. Raised against the third 2026-09-15 export.
+The community is not running yet, so the pages stop describing it in the present tense. The wording
+below is committed to `lib/content.ts` and `lib/regions/czechia.ts` on the branch
+`copy/future-tense`, ahead of the design source, so `tests/unit/content.test.ts` (CI-1) and
+`tests/unit/regions.test.ts` (RC-1) fail until a handoff carrying these strings lands. The branch
+is not merged before then.
+
+Four strings change. Everything else in the bundle stays as exported. Each replacement is
+verbatim — the tests compare character for character, including the em dash.
+
+## 1. Homepage intro (`Ensouled Site.dc.html`, README §Screens 1 item 2)
+
+Replace:
+
+> **ensouled** is an open community contributing to a new era of humanity.
+
+with:
+
+> **ensouled** will be an open community contributing to a new era of humanity.
+
+The rest of the paragraph is unchanged.
+
+## 2. Homepage join paragraph (same file, README §Screens 1 item 5)
+
+Replace:
+
+> There is no headquarters and no official account — ensouled is independent people talking to each other.
+
+with:
+
+> There will be no headquarters and no official account — ensouled will be independent people talking to each other.
+
+## 3. Czech intro (`Regional - Czechia.dc.html`, README §Screens 3 item 2)
+
+Replace:
+
+> **Oduševnělí** jsou česká část otevřené komunity [ensouled].
+
+with:
+
+> **Oduševnělí** budou česká část otevřené komunity [ensouled].
+
+## 4. Czech join paragraph (same file, README §Screens 3 item 3)
+
+Replace:
+
+> Nemáme jedno sídlo ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví.
+
+with:
+
+> Nebudeme mít jedno sídlo ani oficiální účet — budeme nezávislí lidé, kteří spolu mluví.
+
+## When the handoff lands
+
+Unzip it over `design/` as usual, then run the unit suite. CI-1 and RC-1 pass only when the
+README carries the four strings above exactly. Then diff the rest of `design/` by hand, as
+CLAUDE.md says.

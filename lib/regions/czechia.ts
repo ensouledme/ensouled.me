@@ -26,7 +26,7 @@ export const CZECHIA_CONTENT: RegionalContent = {
   },
   intro: {
     name: 'Oduševnělí',
-    beforeLink: ' jsou česká část otevřené komunity ',
+    beforeLink: ' budou česká část otevřené komunity ',
     link: 'ensouled',
     afterLink:
       '. Pojďme začít v naší společnosti, organizacích a prostředí využívat nástroje,' +
@@ -39,8 +39,8 @@ export const CZECHIA_CONTENT: RegionalContent = {
     label: '/ zapojte se',
     lead: 'Změna je možná.',
     rest:
-      ' Nemáme jedno sídlo ani oficiální účet — jsme nezávislí lidé, kteří spolu mluví. Napište' +
-      ' některému z nás a řekněte, jak by podle vás věci měly vypadat.',
+      ' Nebudeme mít jedno sídlo ani oficiální účet — budeme nezávislí lidé, kteří spolu mluví.' +
+      ' Napište některému z nás a řekněte, jak by podle vás věci měly vypadat.',
   },
   footer: {
     back: '← zpět na ensouled',

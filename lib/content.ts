@@ -12,7 +12,7 @@
 export const INTRO = {
   brand: 'ensouled',
   rest:
-    " is an open community contributing to a new era of humanity. Today's world is built by" +
+    " will be an open community contributing to a new era of humanity. Today's world is built by" +
     " someone else, and it doesn't ask for our feedback. We are building one that does — a world" +
     ' shaped by your views, so it makes sense to you, yet one of shared' +
     ' understanding where people are united in their differences.' +
@@ -30,7 +30,8 @@ export const PROJECTS_NOTE = 'Projects are coming soon.'
 export const JOIN = {
   lead: 'The change is possible.',
   rest:
-    ' There is no headquarters and no official account — ensouled is independent people talking' +
+    ' There will be no headquarters and no official account — ensouled will be independent people' +
+    ' talking' +
     ' to each other. Write to one of us and tell us how you think things should be.',
 } as const
 
