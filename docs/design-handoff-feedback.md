@@ -158,13 +158,13 @@ with:
 
 ## 3. Czech intro (`Regional - Czechia.dc.html`, README §Screens 3 item 2)
 
-Replace:
-
-> **Oduševnělí** jsou česká část otevřené komunity [ensouled].
-
-with:
+Replace the whole paragraph with one sentence:
 
 > **Oduševnělí** budou česká část otevřené komunity [ensouled].
+
+Everything after the first sentence is removed for now — "Pojďme začít v naší společnosti" through
+"ostatní země, společnosti a komunity." As with the homepage intro, the owner intends to come back
+to that text.
 
 ## 4. Czech join paragraph (same file, README §Screens 3 item 3)
 
