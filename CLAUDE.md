@@ -74,6 +74,14 @@ says where the link goes. It was a departure from the frozen copy until the 2026
 adopted it; `design/README.md` §Screens 3 now agrees. The field is still `header.international` in
 `lib/regions/czechia.ts` because it names the link's role, not its label.
 
+Four strings are ahead of the design source since 2026-12-02, shipped on the owner's instruction:
+the homepage intro (cut to one future-tense sentence), the homepage join paragraph, and the Czech
+intro and join paragraphs, all moved to the future tense because the community is not running yet.
+`tests/unit/pending-copy.ts` lists each against the wording `design/README.md` still carries, and
+fails once a handoff adopts one — delete the entry then. A re-export that still asserts the old
+wording is expected; the request is in `docs/design-handoff-feedback.md`. Never add an entry there
+without the owner asking.
+
 There is one exception, the projects section. `design/README.md` D4 lists four projects with
 `live`/`soon` statuses; since 2026-08-25 the page renders `PROJECTS_NOTE` — "Projects are coming
 soon." — instead, because naming projects with no subpage behind them promises more than exists

@@ -1,7 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { COPYRIGHT, INTRO, JOIN, LABELS, MEMBERS, PROJECTS_NOTE, REGIONS_INVITE } from '@/lib/content'
+import {
+  COPYRIGHT,
+  INTRO,
+  JOIN,
+  LABELS,
+  MEMBERS,
+  PROJECTS_NOTE,
+  REGIONS_INVITE,
+} from '@/lib/content'
+import { PENDING_COPY, expectInDesign } from './pending-copy'
 
 /**
  * FR-003 / CI-1..CI-4 — the copy is frozen and verbatim from design/README.md.
@@ -13,7 +22,7 @@ const designReadme = readFileSync(join(process.cwd(), 'design', 'README.md'), 'u
 describe('CI-1 — every string appears verbatim in the design source', () => {
   it('the intro sentence is present in design/README.md', () => {
     // The design source wraps the brand in ** for emphasis; compare the prose.
-    expect(designReadme).toContain(INTRO.rest.trim())
+    expectInDesign(designReadme, INTRO.rest.trim())
   })
 
   // The projects section is the one deliberate departure from the design source:
@@ -22,7 +31,7 @@ describe('CI-1 — every string appears verbatim in the design source', () => {
 
   it('the join copy is present', () => {
     expect(designReadme).toContain(JOIN.lead)
-    expect(designReadme).toContain(JOIN.rest.trim())
+    expectInDesign(designReadme, JOIN.rest.trim())
   })
 
   it('the regions label and invitation are present (feature 002, D4a)', () => {
@@ -42,6 +51,22 @@ describe('CI-1 — every string appears verbatim in the design source', () => {
         expect(designReadme).toContain(link.href.replace('mailto:', ''))
       }
     }
+  })
+})
+
+describe('copy shipped ahead of the design handoff', () => {
+  it('every pending entry is a string the site actually ships', async () => {
+    const { CZECHIA_CONTENT } = await import('@/lib/regions/czechia')
+    const shipped = new Set(
+      [
+        INTRO.rest,
+        JOIN.rest,
+        CZECHIA_CONTENT.intro.beforeLink,
+        CZECHIA_CONTENT.intro.afterLink,
+        CZECHIA_CONTENT.join.rest,
+      ].map((s) => s.trim()),
+    )
+    for (const pending of PENDING_COPY.keys()) expect(shipped).toContain(pending)
   })
 })
 

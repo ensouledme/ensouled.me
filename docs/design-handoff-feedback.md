@@ -128,10 +128,10 @@ the same export. Then diff the rest of `design/` by hand, as CLAUDE.md says.
 
 Status: **requested 2026-12-02**, awaiting a handoff. Raised against the third 2026-09-15 export.
 The community is not running yet, so the pages stop describing it in the present tense. The wording
-below is committed to `lib/content.ts` and `lib/regions/czechia.ts` on the branch
-`copy/future-tense`, ahead of the design source, so `tests/unit/content.test.ts` (CI-1) and
-`tests/unit/regions.test.ts` (RC-1) fail until a handoff carrying these strings lands. The branch
-is not merged before then.
+below shipped in `lib/content.ts` and `lib/regions/czechia.ts` ahead of the design source, on the
+owner's instruction. `tests/unit/content.test.ts` (CI-1) and `tests/unit/regions.test.ts` (RC-1)
+accept the four strings through `tests/unit/pending-copy.ts`, which lists each one against the
+wording the design still carries.
 
 Four strings change. Everything else in the bundle stays as exported. Each replacement is
 verbatim — the tests compare character for character, including the em dash.
@@ -178,6 +178,7 @@ with:
 
 ## When the handoff lands
 
-Unzip it over `design/` as usual, then run the unit suite. CI-1 and RC-1 pass only when the
-README carries the four strings above exactly. Then diff the rest of `design/` by hand, as
-CLAUDE.md says.
+Unzip it over `design/` as usual, then run the unit suite. CI-1 and RC-1 fail for each string the
+handoff has adopted, naming the entry to delete from `PENDING_COPY` in
+`tests/unit/pending-copy.ts`. Once the map is empty the copy is frozen against the README again.
+Then diff the rest of `design/` by hand, as CLAUDE.md says.
