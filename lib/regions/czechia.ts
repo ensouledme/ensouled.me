@@ -28,12 +28,7 @@ export const CZECHIA_CONTENT: RegionalContent = {
     name: 'Oduševnělí',
     beforeLink: ' budou česká část otevřené komunity ',
     link: 'ensouled',
-    afterLink:
-      '. Pojďme začít v naší společnosti, organizacích a prostředí využívat nástroje,' +
-      ' principy a technologie, které nás nerozdělují, ale spojují. Ukažme novou cestu' +
-      ' k opravdovému světu a jako první vybudujme šťastnější a lépe spolupracující' +
-      ' českou společnost založenou na osobní energii každého člověka, uvědomění' +
-      ' a pochopení, která se stane inspirací pro ostatní země, společnosti a komunity.',
+    afterLink: '.',
   },
   join: {
     label: '/ zapojte se',
