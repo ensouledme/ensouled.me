@@ -138,15 +138,13 @@ verbatim — the tests compare character for character, including the em dash.
 
 ## 1. Homepage intro (`Ensouled Site.dc.html`, README §Screens 1 item 2)
 
-Replace:
-
-> **ensouled** is an open community contributing to a new era of humanity.
-
-with:
+Replace the whole paragraph with one sentence:
 
 > **ensouled** will be an open community contributing to a new era of humanity.
 
-The rest of the paragraph is unchanged.
+Everything after the first sentence is removed for now — "Today's world is built by someone else"
+through "This site is text. It will grow." The owner intends to come back to that text, so it may
+return in a later request.
 
 ## 2. Homepage join paragraph (same file, README §Screens 1 item 5)
 

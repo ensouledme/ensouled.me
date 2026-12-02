@@ -11,13 +11,7 @@
 
 export const INTRO = {
   brand: 'ensouled',
-  rest:
-    " will be an open community contributing to a new era of humanity. Today's world is built by" +
-    " someone else, and it doesn't ask for our feedback. We are building one that does — a world" +
-    ' shaped by your views, so it makes sense to you, yet one of shared' +
-    ' understanding where people are united in their differences.' +
-    ' Step by step, in the open.' +
-    ' This site is text. It will grow.',
+  rest: ' will be an open community contributing to a new era of humanity.',
 } as const
 
 /**
